@@ -55,6 +55,7 @@ function cleanLook(raw: unknown): PlayerLook {
     hat: LOOKS.HATS.includes(l.hat as never) ? (l.hat as PlayerLook['hat']) : 'none',
     hair: idx(l.hair, LOOKS.HAIRS.length),
     build: LOOKS.BUILDS.includes(l.build as never) ? (l.build as PlayerLook['build']) : 'guy',
+    piece: LOOKS.PIECES.includes(l.piece as never) ? (l.piece as PlayerLook['piece']) : 'joint',
   };
 }
 
