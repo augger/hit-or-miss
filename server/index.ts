@@ -11,6 +11,8 @@ import { cleanSeen } from '../shared/qid';
 import { Server } from 'socket.io';
 import { attachRooms, type IO } from './rooms';
 import { addHits, totalHits } from './hits';
+import { DailyError, answer as dailyAnswer, progress as dailyProgress, publicQuestions, summary as dailySummary, validUid } from './daily';
+import { dailyDay, dailyNumber } from '../shared/daily';
 import { EVENTS, bump, bumpGame, report, seen, type StatEvent } from './stats';
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -68,6 +70,48 @@ app.post('/api/event', express.json({ limit: '2kb' }), (req, res) => {
     bump('correct', Math.max(0, Math.min(answers, Number(body.correct) || 0)));
   }
   res.status(204).end();
+});
+
+/** Daily Sesh: today's questions (no answers), plus your progress or result. */
+app.get('/api/daily', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const day = dailyDay();
+  const uid = validUid(req.query.uid) ? req.query.uid : undefined;
+  try {
+    const sum = await dailySummary(day, uid);
+    res.json({ day, number: dailyNumber(day), questions: publicQuestions(day), progress: uid ? dailyProgress(day, uid) : null, summary: sum });
+  } catch (err) {
+    res.status(502).json({ error: (err as Error).message });
+  }
+});
+/** Lock in one Daily Sesh answer; returns the right answer + your running score. */
+const dailyBudget = new Map<string, { n: number; reset: number }>();
+app.post('/api/daily/answer', express.json({ limit: '1kb' }), async (req, res) => {
+  const ip = req.ip ?? 'x';
+  const now = Date.now();
+  const b = dailyBudget.get(ip);
+  if (!b || now > b.reset) dailyBudget.set(ip, { n: 1, reset: now + 60_000 });
+  else if (++b.n > 60) return res.status(429).json({ error: 'Slow down.' });
+  if (dailyBudget.size > 10000) dailyBudget.clear();
+  const body = (req.body ?? {}) as { uid?: unknown; day?: unknown; i?: unknown; choice?: unknown; msLeft?: unknown };
+  if (!validUid(body.uid) || typeof body.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(body.day)) return res.status(400).json({ error: 'Bad request.' });
+  try {
+    const r = await dailyAnswer(body.day, body.uid, Number(body.i), Number(body.choice ?? -1), Number(body.msLeft));
+    res.json(r.done ? { ...r, summary: await dailySummary(body.day, body.uid) } : r);
+  } catch (err) {
+    if (err instanceof DailyError) return res.status(err.status).json({ error: err.message });
+    res.status(502).json({ error: (err as Error).message });
+  }
+});
+/** Fresh comparison numbers for a day you played. */
+app.get('/api/daily/summary', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const day = typeof req.query.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.day) ? req.query.day : dailyDay();
+  try {
+    res.json(await dailySummary(day, validUid(req.query.uid) ? req.query.uid : undefined));
+  } catch (err) {
+    res.status(502).json({ error: (err as Error).message });
+  }
 });
 
 /** Numbers for the /stats page. Set STATS_KEY on the server to password-protect it. */

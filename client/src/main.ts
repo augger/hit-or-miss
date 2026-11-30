@@ -15,8 +15,11 @@ import { galleryScreen } from './screens/gallery';
 import { homeScreen } from './screens/home';
 import { hooks } from './screens/hooks';
 import { hostParty, joinScreen, tryRejoin } from './screens/party';
+import { dailyScreen } from './screens/daily';
+import { soloSetupScreen } from './screens/solo';
 
 hooks.home = () => show(homeScreen);
+hooks.solo = () => show(soloSetupScreen);
 hooks.host = () => void hostParty();
 hooks.join = (code?: string) => show(joinScreen(code ?? ''));
 
@@ -47,6 +50,7 @@ async function start() {
   const saved = store.session();
   if (saved && (!invite || invite === saved.code) && (await tryRejoin())) return;
   if (invite) hooks.join(invite);
+  else if (params.get('ref') === 'daily' || params.has('daily')) show(dailyScreen); // shared Daily Sesh links open it directly
   else hooks.home();
 }
 

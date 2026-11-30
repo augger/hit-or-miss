@@ -4,7 +4,7 @@
  */
 const KEY = 'hom.uid';
 
-function uid(): string {
+export function uid(): string {
   try {
     let id = localStorage.getItem(KEY);
     if (!id) {

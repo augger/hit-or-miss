@@ -23,6 +23,8 @@ export interface GameViewOptions {
   onTick?: (secondsLeft: number) => void;
   /** Exit button confirmed: leave the game and go back to the menu. */
   onExit?: () => void;
+  /** Custom line in the exit confirm. */
+  exitNote?: string;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -94,7 +96,7 @@ export class GameView {
     this.confirmEl.innerHTML = `
       <div class="panel confirm-panel" role="dialog" aria-modal="true">
         <h3>${opts.multiplayer ? 'LEAVE THE PARTY?' : 'QUIT THIS GAME?'}</h3>
-        <p>${opts.multiplayer ? 'You can rejoin later with the room code.' : "Your score from this game won't be saved."}</p>
+        <p>${opts.exitNote ?? (opts.multiplayer ? 'You can rejoin later with the room code.' : "Your score from this game won't be saved.")}</p>
         <div class="menu">
           <button type="button" class="btn big green stay-btn">KEEP PLAYING</button>
           <button type="button" class="btn big pink quit-btn">${opts.multiplayer ? 'LEAVE' : 'QUIT TO MENU'}</button>

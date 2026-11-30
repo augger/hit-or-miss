@@ -2,6 +2,15 @@
 import { LOOKS } from '../../shared/config';
 import type { PlayerLook } from '../../shared/types';
 
+export interface DailyLocal {
+  day: string;
+  number: number;
+  correct: number;
+  score: number;
+  peakMeter: number;
+  marks: boolean[];
+}
+
 const KEYS = {
   age: 'hom.ageOk',
   best: 'hom.best',
@@ -10,6 +19,8 @@ const KEYS = {
   mute: 'hom.mute',
   session: 'hom.session',
   seen: 'hom.seen',
+  daily: 'hom.daily',
+  dailyStreak: 'hom.dailyStreak',
 } as const;
 
 function read<T>(key: string, fallback: T): T {
@@ -47,6 +58,24 @@ export interface Session {
 export const store = {
   ageOk: () => read<boolean>(KEYS.age, false),
   setAgeOk: () => write(KEYS.age, true),
+  /** Your Daily Sesh result for a day (if you finished it on this device). */
+  daily: (day: string): DailyLocal | null => {
+    const v = read<DailyLocal | null>(KEYS.daily, null);
+    return v && v.day === day ? v : null;
+  },
+  setDaily: (r: DailyLocal) => {
+    write(KEYS.daily, r);
+    // Day streak: played yesterday too? keep it going.
+    const s = read<{ last: string; count: number }>(KEYS.dailyStreak, { last: '', count: 0 });
+    if (s.last === r.day) return;
+    const y = new Date(Date.parse(r.day + 'T12:00:00Z') - 86_400_000).toISOString().slice(0, 10);
+    write(KEYS.dailyStreak, { last: r.day, count: s.last === y ? s.count + 1 : 1 });
+  },
+  dailyStreak: (today: string): number => {
+    const s = read<{ last: string; count: number }>(KEYS.dailyStreak, { last: '', count: 0 });
+    const y = new Date(Date.parse(today + 'T12:00:00Z') - 86_400_000).toISOString().slice(0, 10);
+    return s.last === today || s.last === y ? s.count : 0;
+  },
   /** Ids of the last ~600 questions this browser was asked (so games skip repeats). */
   seen: (): string[] => {
     const v = read<unknown>(KEYS.seen, []);

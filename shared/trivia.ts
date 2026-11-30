@@ -79,6 +79,11 @@ export function normalize(raw: RawQuestion): Question | null {
 
 const FALLBACK = [...(fallbackRaw as RawQuestion[]), ...(customRaw as RawQuestion[])];
 
+/** Every bundled question, tagged with its category (used by the Daily Sesh picker). */
+export function bundledQuestions(): (Question & { categoryId?: number })[] {
+  return FALLBACK.map(normalizeTagged).filter((q): q is TaggedQuestion => q !== null);
+}
+
 const EASIEST_FIRST = ['easy', 'medium', 'hard'];
 
 /** Soccer detector for OpenTDB's soccer-heavy Sports category. */

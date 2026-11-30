@@ -748,3 +748,42 @@ body.wide .total-hits b { font-size: calc(var(--s) * 17px); }
 .share-text span { color: var(--green); }
 .share-loading { color: var(--yellow); margin: calc(var(--s) * 40px) 0; animation: flicker 1s steps(2) infinite; }
 .share-panel .menu { gap: calc(var(--s) * 8px); }
+
+/* ---------- Daily Sesh ---------- */
+.daily-btn { width: 100%; display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 6px); color: var(--yellow); border-color: var(--yellow); background: linear-gradient(180deg, #3a2e0a, #241c06); margin: calc(var(--s) * 4px) 0 calc(var(--s) * 10px); animation: dailyGlow 2.4s ease-in-out infinite; }
+.daily-btn small { font-size: calc(var(--s) * 8px); color: var(--text); opacity: 0.8; }
+.daily-btn.done { animation: none; color: var(--green); border-color: var(--green); background: var(--panel2); }
+@keyframes dailyGlow { 0%, 100% { box-shadow: var(--shadow), 0 0 calc(var(--s) * 6px) rgba(255, 210, 63, 0.3); } 50% { box-shadow: var(--shadow), 0 0 calc(var(--s) * 18px) rgba(255, 210, 63, 0.7); } }
+body.wide .home .daily-btn { margin: 0; flex: 1.6 !important; padding: calc(var(--s) * 8px); }
+body.wide .home .daily-btn small { font-size: calc(var(--s) * 6px); }
+.home .daily-btn { margin: 0; }
+.screen-title .num { color: var(--yellow); }
+.daily-rules p { margin: calc(var(--s) * 8px) 0; font-size: calc(var(--s) * 11px); line-height: 1.8; }
+.daily-results { max-width: calc(var(--s) * 640px); }
+.daily-top { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--s) * 12px); align-items: center; }
+.daily-top .char-card.big .char-canvas { height: calc(var(--s) * 200px); width: auto; }
+.daily-score .marks { display: flex; gap: calc(var(--s) * 5px); justify-content: center; margin-bottom: calc(var(--s) * 8px); }
+.marks i, .qrow i { display: inline-block; width: calc(var(--s) * 18px); height: calc(var(--s) * 18px); border: calc(var(--s) * 2px) solid #000; flex: none; }
+.marks i.ok, .qrow i.ok { background: var(--green); }
+.marks i.no, .qrow i.no { background: var(--red); }
+.daily-score .big-num { text-align: center; font-size: calc(var(--s) * 40px); color: var(--yellow); text-shadow: calc(var(--s) * 3px) calc(var(--s) * 3px) 0 #000; margin: calc(var(--s) * 6px) 0 calc(var(--s) * 10px); }
+.daily-score .big-num small { font-size: calc(var(--s) * 16px); color: var(--muted); }
+.daily-score .row { display: flex; justify-content: space-between; font-size: calc(var(--s) * 10px); margin: calc(var(--s) * 6px) 0; }
+.daily-score .row span { color: var(--muted); }
+.beat { text-align: center; }
+.beat-num { font-size: calc(var(--s) * 44px); color: var(--green); text-shadow: calc(var(--s) * 3px) calc(var(--s) * 3px) 0 #0a4d00; margin-bottom: calc(var(--s) * 8px); }
+.beat .sub { margin: calc(var(--s) * 8px) 0 0; }
+.est { display: inline-block; font-size: calc(var(--s) * 7px); color: #000; background: var(--yellow); padding: calc(var(--s) * 3px) calc(var(--s) * 5px); vertical-align: middle; margin-left: calc(var(--s) * 4px); cursor: help; }
+.dist h3, .qlist h3 { margin: 0 0 calc(var(--s) * 12px); font-size: calc(var(--s) * 11px); color: var(--yellow); }
+.drow { display: grid; grid-template-columns: calc(var(--s) * 18px) 1fr calc(var(--s) * 44px); gap: calc(var(--s) * 8px); align-items: center; font-size: calc(var(--s) * 9px); margin: calc(var(--s) * 5px) 0; }
+.drow b { text-align: right; color: var(--muted); }
+.dbar { height: calc(var(--s) * 14px); background: #000; border: calc(var(--s) * 2px) solid var(--line); }
+.dbar div { height: 100%; background: var(--purple); }
+.drow.me .dbar div { background: var(--green); }
+.drow.me span, .drow.me b { color: var(--green); }
+.qrow { display: flex; align-items: center; gap: calc(var(--s) * 10px); font-size: calc(var(--s) * 9px); line-height: 1.6; padding: calc(var(--s) * 7px) 0; border-bottom: calc(var(--s) * 2px) dashed var(--line); }
+.qrow span { flex: 1; }
+.qrow b { color: var(--yellow); white-space: nowrap; }
+.next { text-align: center; color: var(--muted); font-size: calc(var(--s) * 10px); }
+.next b { color: var(--yellow); }
+@media (max-width: 480px) { .daily-top { grid-template-columns: 1fr; } }

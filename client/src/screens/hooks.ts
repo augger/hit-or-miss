@@ -6,6 +6,7 @@
 
 export const hooks = {
   home: () => {},
+  solo: () => {},
   host: () => {},
   join: (_code?: string) => {},
 };

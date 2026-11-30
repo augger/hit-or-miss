@@ -1,5 +1,6 @@
 /** Title screen: customize your character, pick solo or party. */
 import { countHit } from '../hits';
+import { dailyButtonInfo, dailyScreen } from './daily';
 import { HAT_LABELS, LOOKS, PIECE_LABELS, ROOMS } from '../../../shared/config';
 import { tierFor } from '../../../shared/scoring';
 import type { PlayerLook } from '../../../shared/types';
@@ -13,6 +14,7 @@ import { charSound, sfx } from '../audio';
 
 export function homeScreen(app: HTMLElement) {
   const look = store.look();
+  const daily = dailyButtonInfo();
   const best = store.best();
   app.className = 'home';
   app.innerHTML = `
@@ -55,6 +57,7 @@ export function homeScreen(app: HTMLElement) {
       </div>
     </div>
     <div class="menu">
+      <button class="btn big daily-btn ${daily.done ? 'done' : ''}"><span class="daily-label">${daily.done ? '✓ ' : ''}${daily.label}</span><small>${esc(daily.sub)}</small></button>
       <button class="btn big green solo-btn">SOLO</button>
       <button class="btn big purple host-btn">HOST PARTY</button>
       <button class="btn big pink join-btn">JOIN PARTY</button>
@@ -127,6 +130,7 @@ export function homeScreen(app: HTMLElement) {
   });
 
   $('.solo-btn', app).addEventListener('click', () => show(soloSetupScreen));
+  $('.daily-btn', app).addEventListener('click', () => show(dailyScreen));
   $('.host-btn', app).addEventListener('click', () => hooks.host());
   $('.join-btn', app).addEventListener('click', () => hooks.join());
 
