@@ -11,6 +11,7 @@ export interface PlayerLook {
   /** Index into LOOKS.HAIRS. */
   hair: number;
   build: (typeof LOOKS.BUILDS)[number];
+  piece: (typeof LOOKS.PIECES)[number];
 }
 
 /** A normalized trivia question (always 4 options). */

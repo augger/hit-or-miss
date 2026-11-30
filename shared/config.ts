@@ -65,11 +65,12 @@ export const METER = {
 /** Tiers in ascending order. `min` is the inclusive lower bound of the meter. */
 export const TIERS = [
   { id: 0, name: 'Sober', min: 0, color: '#9aa0b4' },
-  { id: 1, name: 'Buzzed', min: 20, color: '#7dffb0' },
-  { id: 2, name: 'Lifted', min: 40, color: '#39ff14' },
-  { id: 3, name: 'Baked', min: 60, color: '#ffd23f' },
-  { id: 4, name: 'Cooked', min: 80, color: '#ff6ec7' },
-  { id: 5, name: 'Astral Plane', min: 100, color: '#b388ff' },
+  { id: 1, name: 'Buzzed', min: 17, color: '#7dffb0' },
+  { id: 2, name: 'Geeked', min: 34, color: '#39ff14' },
+  { id: 3, name: 'Baked', min: 50, color: '#ffd23f' },
+  { id: 4, name: 'Cooked', min: 67, color: '#ff6ec7' },
+  { id: 5, name: 'Greened Out', min: 84, color: '#7bd36a' },
+  { id: 6, name: 'Astral Plane', min: 100, color: '#b388ff' },
 ] as const;
 
 export type TierId = (typeof TIERS)[number]['id'];
@@ -104,6 +105,7 @@ export const TRIVIA = {
 export const CATEGORIES = [
   { id: 0, name: 'Anything Goes' },
   { id: 1001, name: 'Brain Rot & Memes', local: true },
+  { id: 1002, name: '420 Culture', local: true },
   { id: 9, name: 'General Knowledge' },
   { id: 11, name: 'Film' },
   { id: 12, name: 'Music' },
@@ -142,6 +144,8 @@ export const LOOKS = {
     'beanie', 'cap', 'bucket', 'headband', 'wizard', 'flowers', 'crown', 'cowboy', 'tophat', 'propeller',
     'party', 'viking', 'halo', 'chef', 'cone', 'frog', 'headphones', 'mushroom', 'bow', 'none',
   ] as const,
+  /** What your character smokes out of. */
+  PIECES: ['joint', 'blunt', 'beaker', 'tube', 'spoon', 'sherlock', 'pen', 'disposable'] as const,
 } as const;
 
 export const HAT_LABELS: Record<(typeof LOOKS.HATS)[number], string> = {
@@ -149,4 +153,9 @@ export const HAT_LABELS: Record<(typeof LOOKS.HATS)[number], string> = {
   flowers: 'Flower crown', crown: 'Crown', cowboy: 'Cowboy', tophat: 'Top hat', propeller: 'Propeller',
   party: 'Party hat', viking: 'Viking', halo: 'Halo', chef: 'Chef', cone: 'Traffic cone', frog: 'Froggy',
   headphones: 'Headphones', mushroom: 'Shroom cap', bow: 'Bow',
+};
+
+export const PIECE_LABELS: Record<(typeof LOOKS.PIECES)[number], string> = {
+  joint: 'Joint', blunt: 'Blunt', beaker: 'Beaker bong', tube: 'Straight tube', spoon: 'Spoon pipe',
+  sherlock: 'Sherlock pipe', pen: 'Vape pen', disposable: 'Disposable',
 };
