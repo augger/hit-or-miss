@@ -24,7 +24,7 @@ export interface Pose {
   floatY: number;
   /** Joint arm: 0 = resting at side, 1 = joint at the lips. */
   armT: number;
-  mouth: 'idle' | 'inhale' | 'hold' | 'exhale' | 'cough';
+  mouth: 'idle' | 'inhale' | 'hold' | 'exhale' | 'cough' | 'laugh' | 'yawn';
   /** 0..1 how much the ember glows. */
   ember: number;
   blink: boolean;
@@ -32,10 +32,21 @@ export interface Pose {
   shake: number;
   /** 0..1 red-faced from coughing. */
   flush: number;
+  /** Where the pupils point: -1..1 each way (idle glances). */
+  lookX: number;
+  lookY: number;
+  /** Extra head offset (nodding, giggling). */
+  headY: number;
+  /** Lighter flame at the bowl (pipes + bongs). */
+  flame: boolean;
+  /** Thought bubble (munchies daydreams) and how open it is 0..1. */
+  bubble: 'pizza' | 'donut' | 'taco' | 'chips' | null;
+  bubbleK: number;
 }
 
 export const defaultPose = (): Pose => ({
   t: 0, tier: 0, bob: 0, sway: 0, floatY: 0, armT: 0, mouth: 'idle', ember: 0.2, blink: false, shake: 0, flush: 0,
+  lookX: 0, lookY: 0, headY: 0, flame: false, bubble: null, bubbleK: 0,
 });
 
 /** Points other systems need (smoke comes out of the mouth, wisps from the ember). */
@@ -43,6 +54,10 @@ export interface Anchors {
   mouth: { x: number; y: number };
   ember: { x: number; y: number };
   head: { x: number; y: number };
+  /** Inside a bong, for bubbles. */
+  chamber: { x: number; y: number } | null;
+  /** Does the piece give off a lazy smoke wisp when idle? (not vapes) */
+  wisp: boolean;
 }
 
 // Fixed palette.
@@ -75,7 +90,8 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   const hoodShade = darken(hoodie, 0.32);
   const hoodLight = lighten(hoodie, 0.25);
   const baseSkin = LOOKS.SKINS[look.skin] ?? LOOKS.SKINS[0];
-  const skin = pose.flush > 0 ? mix(baseSkin, '#ff5a5a', pose.flush * 0.45) : baseSkin;
+  const greenSkin = pose.tier === 5 ? mix(baseSkin, '#8fd17a', 0.38 + Math.sin(pose.t * 2) * 0.06) : baseSkin;
+  const skin = pose.flush > 0 ? mix(greenSkin, '#ff5a5a', pose.flush * 0.45) : greenSkin;
   const skinShade = darken(skin, 0.18);
   const hair = LOOKS.HAIRS[look.hair] ?? LOOKS.HAIRS[0];
   const girl = look.build === 'girl';
@@ -137,22 +153,15 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
 
   // ---- Head (a touch more sway when baked so it lolls) ----
   const headSway = pose.tier >= 3 ? Math.round(pose.sway * 0.5) : 0;
+  const hy = uy + Math.round(pose.headY);
   p.ox = ux + headSway;
-  if (girl) {
-    // Long hair falling behind the head and over the shoulders
-    p.oround(17, 10, 30, 33, hair, OUT, 5);
-    p.rect(18, 16, 1, 22, lighten(hair, 0.18));
-    p.rect(44, 16, 2, 24, darken(hair, 0.2));
-    for (const x of [18, 23, 39, 44]) p.px(x, 43, hair); // uneven ends
-    p.px(20, 43, OUT);
-    p.px(42, 43, OUT);
-  } else {
-    // Ears
-    p.orect(19, 21, 2, 5, skin, OUT);
-    p.orect(43, 21, 2, 5, skin, OUT);
-    p.px(19, 23, skinShade);
-    p.px(44, 23, skinShade);
-  }
+  p.oy = hy;
+  // Ears
+  p.orect(19, 21, 2, 5, skin, OUT);
+  p.orect(43, 21, 2, 5, skin, OUT);
+  p.px(19, 23, skinShade);
+  p.px(44, 23, skinShade);
+  if (girl) drawLongHair(p, hair);
   // Face
   p.oround(21, 12, 22, 22, skin, OUT, 3);
   p.rect(39, 15, 3, 17, skinShade); // side shading
@@ -171,23 +180,37 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   }
 
   // Blush when cooked or coughing
-  if (pose.tier >= 4 || pose.flush > 0.3) {
+  if (pose.tier === 4 || pose.tier === 6 || pose.flush > 0.3) {
     p.alpha(0.7);
     p.rect(23, 26, 3, 1, BLUSH);
     p.rect(38, 26, 3, 1, BLUSH);
     p.alpha(1);
   }
 
+  // Greened out: cold sweat
+  if (pose.tier === 5) {
+    const d1 = (pose.t * 5) % 9;
+    const d2 = (pose.t * 4 + 4) % 9;
+    p.rect(40, 13 + d1, 1, 2, '#9fe3ff');
+    p.px(40, 15 + d1, '#ffffff');
+    p.rect(23, 14 + d2, 1, 2, '#9fe3ff');
+  }
+
   drawEyes(p, pose, skin, skinShade, hair, girl);
   drawMouth(p, pose, girl);
   drawHat(p, look.hat, pose.t);
+  if (pose.bubble && pose.bubbleK > 0) drawBubble(p, pose.bubble, pose.bubbleK);
 
-  // ---- Joint arm (in front of everything) ----
+  // ---- Smoking arm (in front of everything) ----
   p.ox = ux;
+  p.oy = uy;
   const a = easeInOut(pose.armT);
+  const piece = look.piece ?? 'joint';
+  const bong = piece === 'beaker' || piece === 'tube';
   const shoulder = { x: 43, y: 39 };
-  const elbow = { x: lerp(46, 49, a), y: lerp(46, 35, a) };
-  const hand = { x: lerp(47, 39, a), y: lerp(52, 29, a) };
+  // Bongs are held lower down the tube so the mouthpiece reaches the lips.
+  const elbow = { x: lerp(46, 49, a), y: lerp(46, bong ? 39 : 35, a) };
+  const hand = { x: lerp(47, bong ? 37 : 39, a), y: lerp(52, bong ? 33 : 29, a) };
   // Sleeve: outline pass then color pass
   p.line(shoulder.x, shoulder.y, elbow.x, elbow.y, OUT, 6);
   p.line(elbow.x, elbow.y, hand.x, hand.y, OUT, 5);
@@ -195,35 +218,214 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   p.line(elbow.x, elbow.y, hand.x, hand.y, hoodie, 3);
   p.line(elbow.x + 1, elbow.y, elbow.x + 1, elbow.y + 1, hoodShade, 1);
 
-  // Joint: filter end near the fingers, lit end pointing away
-  const jA = { x: hand.x + lerp(-1, -4, a), y: hand.y };
-  const jB = { x: hand.x + lerp(7, 5, a), y: hand.y + lerp(-3, 0, a) };
-  p.line(jA.x, jA.y, jB.x, jB.y, OUT, 2);
-  p.line(jA.x, jA.y - 0.5, jB.x, jB.y - 0.5, PAPER, 1);
-  p.px(jA.x, jA.y - 0.5, CRUTCH);
-  p.px(jB.x - 1, jB.y - 0.5, ASH);
+  const held = drawPiece(p, piece, hand, a, pose);
 
-  // Hand pinching it
+  // Hand gripping it
   p.disc(hand.x, hand.y + 1, 2.4, OUT);
   p.disc(hand.x, hand.y + 1, 1.6, skin);
   p.px(hand.x + 1, hand.y + 2, darken(skin, 0.12));
 
-  // Ember + glow
-  const e = Math.max(0, Math.min(1, pose.ember));
-  const ember = { x: Math.round(jB.x), y: Math.round(jB.y - 0.5) };
-  if (e > 0.05) {
-    p.alpha(0.18 + e * 0.35);
-    p.disc(ember.x, ember.y, 1 + e * 2.6, '#ff9d2e');
-    p.alpha(1);
+  // Lighter for pipes + bongs (the other hand sneaks in)
+  if (pose.flame && held.bowl) {
+    const lx = held.bowl.x + 1;
+    const ly = held.bowl.y + 4;
+    p.orect(lx - 1, ly, 3, 4, '#ff4d6d', OUT);
+    p.disc(lx, ly + 5, 1.8, OUT);
+    p.disc(lx, ly + 5, 1.1, skin);
+    const fl = Math.sin(pose.t * 40) > 0;
+    p.px(held.bowl.x, held.bowl.y + 2, '#ffd23f');
+    p.px(held.bowl.x, held.bowl.y + 1, fl ? '#ff7a3f' : '#fff3a0');
+    p.px(held.bowl.x + (fl ? 1 : 0), held.bowl.y, '#ff7a3f');
   }
-  p.px(ember.x, ember.y, e > 0.55 ? '#fff3a0' : '#ff5a00');
-  p.px(ember.x + 1, ember.y, e > 0.3 ? '#ffb347' : '#c43d00');
 
   return {
-    mouth: { x: 32 + ux + headSway, y: 29 + uy },
-    ember: { x: ember.x + ux + 1, y: ember.y + uy - 1 },
-    head: { x: 32 + ux + headSway, y: 12 + uy },
+    mouth: { x: 32 + ux + headSway, y: 29 + hy },
+    ember: { x: held.ember.x + ux + 1, y: held.ember.y + uy - 1 },
+    head: { x: 32 + ux + headSway, y: 12 + hy },
+    chamber: held.chamber ? { x: held.chamber.x + ux, y: held.chamber.y + uy } : null,
+    wisp: held.wisp,
   };
+}
+
+// ---------- Pieces ----------
+
+interface Held {
+  ember: { x: number; y: number };
+  bowl: { x: number; y: number } | null;
+  chamber: { x: number; y: number } | null;
+  wisp: boolean;
+}
+
+type Pt = { x: number; y: number };
+const at = (h: Pt, dx: number, dy: number): Pt => ({ x: h.x + dx, y: h.y + dy });
+
+/** Glowing ember (or LED) at a point. */
+function glow(p: Painter, pt: Pt, e: number, hot: string, warm: string, halo: string) {
+  if (e > 0.05) {
+    p.alpha(0.18 + e * 0.35);
+    p.disc(pt.x, pt.y, 1 + e * 2.6, halo);
+    p.alpha(1);
+  }
+  p.px(pt.x, pt.y, e > 0.55 ? hot : warm);
+}
+
+function drawPiece(p: Painter, piece: PlayerLook['piece'], hand: Pt, a: number, pose: Pose): Held {
+  const e = Math.max(0, Math.min(1, pose.ember));
+  switch (piece) {
+    case 'blunt': {
+      const A = at(hand, lerp(-2, -5, a), 0);
+      const B = at(hand, lerp(9, 7, a), lerp(-4, 0, a));
+      p.line(A.x, A.y, B.x, B.y, OUT, 3);
+      p.line(A.x, A.y - 0.5, B.x, B.y - 0.5, '#7a4a2a', 2);
+      p.line(A.x + 2, A.y - 1, B.x - 2, B.y - 1, '#9a6a3a', 1);
+      p.px(B.x - 1, B.y - 0.5, ASH);
+      p.px(B.x - 2, B.y - 0.5, ASH);
+      const em = { x: Math.round(B.x), y: Math.round(B.y - 0.5) };
+      glow(p, em, e, '#fff3a0', '#ff5a00', '#ff9d2e');
+      p.px(em.x + 1, em.y, e > 0.3 ? '#ffb347' : '#c43d00');
+      return { ember: em, bowl: null, chamber: null, wisp: true };
+    }
+    case 'spoon':
+    case 'sherlock': {
+      const glass = piece === 'spoon' ? '#3fd0ff' : '#b388ff';
+      const M = at(hand, lerp(-2, -6, a), lerp(-1, 0, a));
+      let bowl: Pt;
+      if (piece === 'spoon') {
+        const B = at(hand, lerp(6, 4, a), lerp(-3, -1, a));
+        p.line(M.x, M.y, B.x, B.y, OUT, 3);
+        p.line(M.x, M.y, B.x, B.y, glass, 2);
+        p.line(M.x + 1, M.y - 0.5, B.x - 2, B.y - 0.5, '#ffffff', 1);
+        bowl = at(B, 1, -2);
+      } else {
+        // Sherlock: stem dips down, bowl curls back up
+        const K = at(hand, 3, 3);
+        p.line(M.x, M.y, K.x, K.y, OUT, 3);
+        p.line(M.x, M.y, K.x, K.y, glass, 2);
+        bowl = at(K, 3, -3);
+        p.line(K.x, K.y, bowl.x, bowl.y + 2, OUT, 3);
+        p.line(K.x, K.y, bowl.x, bowl.y + 2, glass, 2);
+      }
+      p.disc(bowl.x, bowl.y + 1, 3, OUT);
+      p.disc(bowl.x, bowl.y + 1, 2.2, glass);
+      p.px(bowl.x - 1, bowl.y, '#ffffff');
+      p.px(bowl.x + 1, bowl.y + 2, '#ff6ec7'); // color swirl
+      p.px(bowl.x, bowl.y + 2, '#ffd23f');
+      p.rect(bowl.x - 1, bowl.y - 1, 3, 1, OUT); // bowl opening
+      const em = { x: Math.round(bowl.x), y: Math.round(bowl.y - 1) };
+      glow(p, em, e, '#fff3a0', e > 0.3 ? '#ff5a00' : '#5a2a1a', '#ff9d2e');
+      return { ember: em, bowl: em, chamber: null, wisp: e > 0.3 };
+    }
+    case 'beaker':
+    case 'tube': {
+      const T = at(hand, lerp(1, -3, a), lerp(-3, -6, a));
+      const Bs = at(hand, lerp(2, 4, a), lerp(12, 9, a));
+      const glass = piece === 'beaker' ? '#bfe9ff' : '#ffb3e6';
+      p.line(T.x, T.y, Bs.x, Bs.y, OUT, 5);
+      if (piece === 'beaker') {
+        // Flared beaker base
+        for (let r = 0; r < 6; r++) {
+          const half = 2 + r;
+          p.rect(Bs.x - half - 1, Bs.y - 3 + r, half * 2 + 3, 1, OUT);
+        }
+        for (let r = 0; r < 5; r++) {
+          const half = 2 + r;
+          p.rect(Bs.x - half, Bs.y - 2 + r, half * 2 + 1, 1, r >= 2 ? '#6fc3ff' : glass);
+        }
+      } else {
+        p.disc(Bs.x, Bs.y + 1, 4, OUT);
+        p.disc(Bs.x, Bs.y + 1, 3, glass);
+        p.rect(Bs.x - 2, Bs.y + 1, 5, 2, '#ff8fd0');
+      }
+      p.line(T.x, T.y, Bs.x, Bs.y, glass, 3);
+      p.line(T.x - 1, T.y + 1, lerp(T.x, Bs.x, 0.7) - 1, lerp(T.y, Bs.y, 0.7), '#ffffff', 1); // shine
+      p.rect(T.x - 2, T.y - 1, 5, 1, OUT); // mouthpiece lip
+      // Downstem + bowl sticking out the side
+      const D = { x: lerp(T.x, Bs.x, 0.72), y: lerp(T.y, Bs.y, 0.72) };
+      const bowl = at(D, 4, -3);
+      p.line(D.x, D.y, bowl.x, bowl.y + 1, OUT, 3);
+      p.line(D.x, D.y, bowl.x, bowl.y + 1, '#39ff14', 1);
+      p.disc(bowl.x, bowl.y + 1, 2.4, OUT);
+      p.disc(bowl.x, bowl.y + 1, 1.6, '#39ff14');
+      p.rect(bowl.x - 1, bowl.y - 1, 3, 1, OUT);
+      const em = { x: Math.round(bowl.x), y: Math.round(bowl.y - 1) };
+      glow(p, em, e, '#fff3a0', e > 0.3 ? '#ff5a00' : '#5a2a1a', '#ff9d2e');
+      return { ember: em, bowl: em, chamber: { x: Bs.x, y: Bs.y }, wisp: e > 0.3 };
+    }
+    case 'pen':
+    case 'disposable': {
+      const M = at(hand, lerp(-1, -5, a), lerp(-1, 0, a));
+      const E = at(hand, lerp(6, 4, a), lerp(-5, -1, a));
+      if (piece === 'pen') {
+        p.line(M.x, M.y, E.x, E.y, OUT, 3);
+        p.line(M.x, M.y, E.x, E.y, '#4a4a5e', 1);
+        p.line(M.x, M.y, lerp(M.x, E.x, 0.35), lerp(M.y, E.y, 0.35), '#ffd23f', 1); // cart oil
+      } else {
+        p.line(M.x, M.y, E.x, E.y, OUT, 4);
+        p.line(M.x, M.y, E.x, E.y, '#ff6ec7', 2);
+        p.line(lerp(M.x, E.x, 0.5), lerp(M.y, E.y, 0.5), E.x, E.y, '#3fd0ff', 2);
+      }
+      p.px(M.x, M.y, '#111111');
+      const led = { x: Math.round(E.x), y: Math.round(E.y) };
+      glow(p, led, e > 0.5 ? e : 0, '#e0ffff', '#2a6a7a', '#3fd0ff');
+      return { ember: led, bowl: null, chamber: null, wisp: false };
+    }
+    default: {
+      // Joint: filter end near the fingers, lit end pointing away
+      const jA = at(hand, lerp(-1, -4, a), 0);
+      const jB = at(hand, lerp(7, 5, a), lerp(-3, 0, a));
+      p.line(jA.x, jA.y, jB.x, jB.y, OUT, 2);
+      p.line(jA.x, jA.y - 0.5, jB.x, jB.y - 0.5, PAPER, 1);
+      p.px(jA.x, jA.y - 0.5, CRUTCH);
+      p.px(jB.x - 1, jB.y - 0.5, ASH);
+      const em = { x: Math.round(jB.x), y: Math.round(jB.y - 0.5) };
+      glow(p, em, e, '#fff3a0', '#ff5a00', '#ff9d2e');
+      p.px(em.x + 1, em.y, e > 0.3 ? '#ffb347' : '#c43d00');
+      return { ember: em, bowl: null, chamber: null, wisp: true };
+    }
+  }
+}
+
+/** Munchies daydream in a thought bubble, top right. */
+function drawBubble(p: Painter, kind: NonNullable<Pose['bubble']>, k: number) {
+  p.ox = 0;
+  p.oy = 0;
+  const s = Math.min(1, k * 1.5);
+  p.alpha(Math.min(1, k * 3));
+  p.disc(46, 15, 1, '#ffffff');
+  if (s > 0.3) p.disc(49, 11, 1.5, '#ffffff');
+  if (s > 0.6) {
+    p.disc(56, 6, 7 * s, OUT);
+    p.disc(56, 6, 6 * s, '#ffffff');
+  }
+  if (s >= 1) {
+    switch (kind) {
+      case 'pizza':
+        for (let r = 0; r < 7; r++) p.rect(53 + Math.floor(r / 2), 3 + r, 7 - r, 1, r === 0 ? '#c68642' : '#ffd23f');
+        p.px(55, 5, '#ff4d6d');
+        p.px(57, 4, '#ff4d6d');
+        p.px(56, 7, '#ff4d6d');
+        break;
+      case 'donut':
+        p.disc(56, 6, 3.5, '#c68642');
+        p.disc(56, 6, 2.8, '#ff6ec7');
+        p.disc(56, 6, 1, '#ffffff');
+        p.px(54, 5, '#3fd0ff');
+        p.px(58, 7, '#ffd23f');
+        break;
+      case 'taco':
+        for (let r = 0; r < 4; r++) p.rect(52 + r, 4 + r, 9 - r * 2, 1, '#ffd23f');
+        p.rect(53, 3, 7, 1, '#39ff14');
+        p.px(55, 4, '#ff4d6d');
+        p.px(57, 4, '#ff4d6d');
+        break;
+      case 'chips':
+        p.rect(53, 2, 7, 8, '#ff4d6d');
+        p.rect(53, 2, 7, 1, '#ffd23f');
+        p.rect(54, 5, 5, 2, '#ffd23f');
+        break;
+    }
+  }
+  p.alpha(1);
 }
 
 // ---------- Face ----------
@@ -231,6 +433,8 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
 function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair: string, girl: boolean) {
   const lid = darken(skin, 0.1);
   const eyes = [25, 35];
+  const lx = Math.max(-1, Math.min(1, Math.round(pose.lookX)));
+  const ly = Math.max(-1, Math.min(1, Math.round(pose.lookY)));
 
   // Coughing: squeezed shut > <
   if (pose.mouth === 'cough') {
@@ -252,13 +456,13 @@ function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair:
     p.rect(x, browY, 4, 1, darken(hair, 0.15));
     if (girl) {
       // Lashes flick out at the outer corners
-      const lashY = [20, 21, 21, 22, 23, 20][pose.tier];
+      const lashY = [20, 21, 21, 22, 23, 21, 20][pose.tier];
       const ox = x === eyes[0] ? x - 1 : x + 4;
       p.px(ox, lashY, OUT);
       p.px(ox + (x === eyes[0] ? -1 : 1), lashY - 1, OUT);
     }
 
-    if (pose.blink && pose.tier < 5) {
+    if (pose.blink && pose.tier < 6) {
       p.rect(x, 22, 4, 1, OUT);
       continue;
     }
@@ -266,29 +470,29 @@ function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair:
     switch (pose.tier) {
       case 0: // Sober: wide open
         p.rect(x, 20, 4, 4, EYE_WHITE);
-        p.rect(x + 1, 21, 2, 2, PUPIL);
-        p.px(x + 1, 21, '#ffffff');
+        p.rect(x + 1 + lx, 21 + ly, 2, 2, PUPIL);
+        p.px(x + 1 + lx, 21 + ly, '#ffffff');
         break;
       case 1: // Buzzed: half-lidded
         p.rect(x, 20, 4, 1, lid);
         p.rect(x, 21, 4, 1, OUT);
         p.rect(x, 22, 4, 2, EYE_WHITE);
-        p.rect(x + 1, 22, 2, 2, PUPIL);
+        p.rect(x + 1 + lx, 22, 2, 2, PUPIL);
         break;
-      case 2: // Lifted: red, half-lidded, bags
+      case 2: // Geeked: red, half-lidded, bags
         p.rect(x, 20, 4, 1, lid);
         p.rect(x, 21, 4, 1, OUT);
         p.rect(x, 22, 4, 2, RED_EYE);
         p.px(x, 23, VEIN);
         p.px(x + 3, 22, VEIN);
-        p.rect(x + 1, 22, 2, 2, PUPIL);
+        p.rect(x + 1 + lx, 22, 2, 2, PUPIL);
         p.rect(x, 24, 4, 1, skinShade);
         break;
       case 3: // Baked: heavy squint
         p.rect(x, 20, 4, 2, lid);
         p.rect(x, 22, 4, 1, OUT);
         p.rect(x, 23, 4, 1, RED_EYE);
-        p.rect(x + 1, 23, 2, 1, PUPIL);
+        p.rect(x + 1 + lx, 23, 2, 1, PUPIL);
         p.rect(x, 24, 4, 1, skinShade);
         break;
       case 4: // Cooked: barely open slits, droopy, one lower than the other
@@ -301,7 +505,19 @@ function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair:
           p.rect(x, 25, 4, 1, skinShade);
         }
         break;
-      case 5: // Astral: glowing third-dimension eyes
+      case 5: // Greened out: dizzy spinning eyes, heavy lids, green bags
+        {
+          p.rect(x, 20, 4, 4, EYE_WHITE);
+          const ring: [number, number][] = [[1, 1], [2, 1], [2, 2], [1, 2]];
+          const k = Math.floor(pose.t * 9 + (x === eyes[0] ? 0 : 2)) % 4;
+          for (const [i, [dx, dy]] of ring.entries()) p.px(x + dx, 20 + dy, i === k ? PUPIL : '#9aa0b4');
+          p.px(x, 20, OUT);
+          p.px(x + 3, 23, OUT);
+          p.rect(x, 20, 4, 1, lid);
+          p.rect(x, 24, 4, 1, '#6aa85a');
+        }
+        break;
+      case 6: // Astral: glowing third-dimension eyes
         {
           const hue = (pose.t * 120 + x * 8) % 360;
           p.ctx.save();
@@ -331,6 +547,17 @@ function drawMouth(p: Painter, pose: Pose, girl: boolean) {
       p.rect(29, 28, 6, 4, OUT);
       p.rect(30, 29, 4, 2, MOUTH);
       return;
+    case 'laugh': // wide open giggle
+      p.rect(27, 27, 10, 5, OUT);
+      p.rect(28, 28, 8, 1, '#ffffff');
+      p.rect(28, 29, 8, 2, MOUTH);
+      p.rect(30, 30, 4, 1, TONGUE);
+      return;
+    case 'yawn':
+      p.rect(29, 26, 6, 7, OUT);
+      p.rect(30, 27, 4, 5, MOUTH);
+      p.rect(31, 30, 2, 2, TONGUE);
+      return;
     case 'cough':
       p.rect(28, 27, 8, 5, OUT);
       p.rect(29, 28, 6, 3, MOUTH);
@@ -358,8 +585,11 @@ function drawMouth(p: Painter, pose: Pose, girl: boolean) {
       p.px(35, 29, line);
       p.px(36, 28, line);
       break;
+    case 5: // queasy wavy mouth
+      for (let i = 0; i < 8; i++) p.px(28 + i, 29 + ((i + Math.floor(pose.t * 4)) % 2), OUT);
+      break;
     case 4: // big dopey grin with teeth and tongue
-    case 5:
+    case 6:
       p.rect(26, 27, 12, 1, OUT);
       p.rect(27, 28, 10, 4, OUT);
       p.rect(28, 28, 8, 1, '#ffffff');
@@ -373,16 +603,43 @@ function drawMouth(p: Painter, pose: Pose, girl: boolean) {
 
 // ---------- Hair + hats ----------
 
+/** Girl: long hair hanging down from the temples to past the shoulders (drawn before the face). */
+function drawLongHair(p: Painter, hair: string) {
+  const dark = darken(hair, 0.22);
+  const light = lighten(hair, 0.2);
+  for (const side of [0, 1]) {
+    // Each side is a slightly wavy, tapering curtain with strand lines.
+    for (let y = 14; y <= 44; y++) {
+      const wave = Math.round(Math.sin(y * 0.45) * 0.8);
+      const taper = y > 38 ? Math.floor((y - 38) / 2) : 0;
+      const w = 6 - taper;
+      const x = side === 0 ? 17 + wave + taper : 41 - wave;
+      p.rect(x - 1, y, w + 2, 1, OUT);
+    }
+    for (let y = 14; y <= 43; y++) {
+      const wave = Math.round(Math.sin(y * 0.45) * 0.8);
+      const taper = y > 38 ? Math.floor((y - 38) / 2) : 0;
+      const w = 6 - taper;
+      const x = side === 0 ? 17 + wave + taper : 41 - wave;
+      p.rect(x, y, w, 1, hair);
+      p.px(x + 2, y, y % 5 === 0 ? light : dark); // strand line
+      if (side === 0) p.px(x + 1, y, light);
+    }
+  }
+}
+
 function drawHair(p: Painter, hat: PlayerLook['hat'], hair: string, girl: boolean) {
   if (SHOWS_HAIR.has(hat)) {
     if (girl) {
-      // Full top with a side-swept fringe
-      p.round(20, 8, 24, 8, hair, 3);
-      p.rect(22, 15, 17, 1, hair);
+      // Rounded top with a side part and a swoopy fringe
+      p.round(20, 8, 24, 9, hair, 3);
+      p.rect(33, 8, 1, 4, darken(hair, 0.25)); // part line
+      p.rect(24, 9, 7, 1, lighten(hair, 0.22));
+      p.rect(35, 9, 5, 1, lighten(hair, 0.22));
       p.rect(22, 16, 12, 1, hair);
       p.rect(22, 17, 7, 1, hair);
       p.rect(22, 18, 3, 1, hair);
-      p.rect(27, 9, 8, 1, lighten(hair, 0.2));
+      p.rect(39, 16, 3, 2, hair);
     } else {
       // Messy top
       p.round(20, 9, 24, 7, hair, 2);
@@ -395,13 +652,7 @@ function drawHair(p: Painter, hat: PlayerLook['hat'], hair: string, girl: boolea
     // Bangs peeking under the hat
     for (const x of girl ? [22, 24, 26, 37, 39] : [22, 25, 36, 39]) p.rect(x, 16, 2, girl ? 3 : 2, hair);
   }
-  if (girl) {
-    // Locks framing the face
-    p.rect(21, 16, 2, 15, hair);
-    p.rect(41, 16, 2, 15, hair);
-    p.px(23, 17, hair);
-    p.px(40, 17, hair);
-  } else {
+  if (!girl) {
     // Sideburns
     p.rect(21, 16, 1, 6, hair);
     p.rect(42, 16, 1, 6, hair);

@@ -16,13 +16,17 @@ import { NEON, Particles, SMOKE, pick, rand } from './particles';
 
 /** Things the outside world may want to react to (sounds, UI pops). */
 export type CharEvent =
-  | { type: 'inhale' }
+  | { type: 'inhale'; bong: boolean }
+  | { type: 'light' }
   | { type: 'exhale'; big: boolean }
   | { type: 'cough' }
   | { type: 'meter'; meter: number; tier: TierId; prevTier: TierId }
   | { type: 'astral' };
 
-type SegName = 'raise' | 'inhale' | 'pause' | 'lower' | 'hold' | 'exhale' | 'cough' | 'ascend';
+type SegName =
+  | 'raise' | 'light' | 'inhale' | 'pause' | 'lower' | 'hold' | 'exhale' | 'cough' | 'ascend'
+  // idle animations
+  | 'glance' | 'giggle' | 'nod' | 'yawn' | 'munchies' | 'dance' | 'zoneout' | 'queasy';
 interface Segment {
   name: SegName;
   dur: number;
@@ -36,31 +40,53 @@ interface Action {
   seg: number;
   t: number;
   started: boolean;
+  /** Idle fidget: gets cancelled the moment a real action arrives. */
+  idle?: boolean;
 }
 
+type Piece = PlayerLook['piece'];
+const isBong = (p: Piece) => p === 'beaker' || p === 'tube';
+const needsLighter = (p: Piece) => isBong(p) || p === 'spoon' || p === 'sherlock';
+const isVape = (p: Piece) => p === 'pen' || p === 'disposable';
+
 const ACTIONS = {
-  hit: (): Segment[] => [
+  hit: (piece: Piece): Segment[] => [
     { name: 'raise', dur: 0.35 },
-    { name: 'inhale', dur: 0.9 },
+    ...(needsLighter(piece) ? [{ name: 'light' as const, dur: 0.4 }] : []),
+    { name: 'inhale', dur: isBong(piece) ? 1.2 : isVape(piece) ? 0.8 : 0.9 },
     { name: 'lower', dur: 0.3, apply: true },
     { name: 'hold', dur: 0.25 },
-    { name: 'exhale', dur: 1.1 },
+    { name: 'exhale', dur: isBong(piece) ? 1.5 : 1.1 },
   ],
-  double: (): Segment[] => [
+  double: (piece: Piece): Segment[] => [
     { name: 'raise', dur: 0.3 },
+    ...(needsLighter(piece) ? [{ name: 'light' as const, dur: 0.35 }] : []),
     { name: 'inhale', dur: 0.6 },
     { name: 'pause', dur: 0.18 },
-    { name: 'inhale', dur: 0.6 },
+    { name: 'inhale', dur: isBong(piece) ? 0.9 : 0.6 },
     { name: 'lower', dur: 0.3, apply: true },
     { name: 'hold', dur: 0.35 },
-    { name: 'exhale', dur: 1.5 },
+    { name: 'exhale', dur: 1.6 },
   ],
   cough: (): Segment[] => [{ name: 'cough', dur: 1.4, apply: true }],
   astral: (): Segment[] => [{ name: 'ascend', dur: 3.2 }],
 };
 
+/** Idle fidgets each tier can pick from (the character gets sillier as he gets higher). */
+const IDLES: Record<number, [SegName, number][]> = {
+  0: [['glance', 2], ['nod', 2.4], ['yawn', 1.8]],
+  1: [['glance', 2], ['giggle', 1.6], ['nod', 2.4], ['yawn', 1.8]],
+  2: [['glance', 2], ['giggle', 1.6], ['nod', 2.4], ['munchies', 2.8]],
+  3: [['giggle', 1.8], ['munchies', 2.8], ['dance', 2.4], ['zoneout', 3]],
+  4: [['giggle', 1.8], ['munchies', 2.8], ['dance', 2.4], ['zoneout', 3]],
+  5: [['queasy', 2.2], ['zoneout', 3], ['queasy', 2.2]],
+  6: [['giggle', 1.8], ['dance', 2.4], ['zoneout', 3]],
+};
+const SNACKS = ['pizza', 'donut', 'taco', 'chips'] as const;
+
 /** Haze puffs kept around the character per tier. */
-const HAZE_BY_TIER = [0, 0, 4, 7, 10, 7];
+const HAZE_BY_TIER = [0, 0, 4, 7, 10, 13, 7];
+const SICK_SMOKE = ['#d4eccb', '#bde0ae', '#a6d495'];
 
 export class Character {
   /** Current (applied) meter value. */
@@ -84,6 +110,9 @@ export class Character {
   private astralDone = false;
   private astralBoost = 0;
   private coughFx = { flush: 0, shake: 0 };
+  private nextIdle = rand(3, 6);
+  private hop = 0;
+  private snack: (typeof SNACKS)[number] = 'pizza';
 
   constructor(public canvas: HTMLCanvasElement, private look: PlayerLook, meter = 0) {
     this.buf.width = SPRITE_W;
@@ -113,12 +142,12 @@ export class Character {
 
   /** Correct answer: single puff. */
   hit(newMeter: number) {
-    this.enqueue(ACTIONS.hit(), newMeter, false);
+    this.enqueue(ACTIONS.hit(this.look.piece), newMeter, isBong(this.look.piece));
   }
 
   /** Streak answer: two pulls and a huge cloud. */
   doubleHit(newMeter: number) {
-    this.enqueue(ACTIONS.double(), newMeter, true);
+    this.enqueue(ACTIONS.double(this.look.piece), newMeter, true);
   }
 
   /** Wrong answer or timeout: coughing fit, sober up a bit. */
@@ -128,7 +157,7 @@ export class Character {
 
   /** True while an action is playing or waiting. */
   get busy() {
-    return !!this.current || this.queue.length > 0;
+    return (!!this.current && !this.current.idle) || this.queue.length > 0;
   }
 
   destroy() {
@@ -136,7 +165,15 @@ export class Character {
   }
 
   private enqueue(segs: Segment[], meter: number, big: boolean) {
+    if (this.current?.idle) this.current = null; // drop the fidget, real action now
     this.queue.push({ segs, meter, big, seg: 0, t: 0, started: false });
+  }
+
+  /** Pick a random fidget for the current tier. */
+  private startIdle(tier: TierId) {
+    const [name, dur] = pick(IDLES[tier] ?? IDLES[0]);
+    if (name === 'munchies') this.snack = pick(SNACKS);
+    this.current = { segs: [{ name, dur }], meter: this.meter, big: false, seg: 0, t: 0, started: false, idle: true };
   }
 
   // ---------- Per-frame ----------
@@ -152,15 +189,22 @@ export class Character {
     // ---- Idle baseline ----
     const breathPeriod = tier >= 2 ? 3.8 : 2.6;
     pose.bob = Math.sin((pose.t * Math.PI * 2) / breathPeriod) > 0 ? 1 : 0;
-    const swayAmp = [0, 0, 0.4, 1.6, 2.2, 1.2][tier];
-    const swaySpeed = [1, 1, 0.8, 1.1, 0.9, 0.7][tier];
+    const swayAmp = [0, 0, 0.4, 1.6, 2.2, 2.6, 1.2][tier];
+    const swaySpeed = [1, 1, 0.8, 1.1, 0.9, 0.45, 0.7][tier];
     pose.sway = Math.sin(pose.t * swaySpeed) * swayAmp;
     pose.armT = 0;
     pose.mouth = 'idle';
+    pose.lookX = 0;
+    pose.lookY = 0;
+    pose.headY = 0;
+    pose.flame = false;
+    pose.bubble = null;
+    pose.bubbleK = 0;
+    this.hop = 0;
     pose.ember = 0.22 + 0.1 * Math.sin(pose.t * 3.1) + (Math.random() < 0.05 ? 0.15 : 0);
 
     // Floating: drifts toward its target so it doesn't snap.
-    let floatTarget = tier === 5 ? -6 + Math.sin(pose.t * 1.6) * 2 : 0;
+    let floatTarget = tier === 6 ? -6 + Math.sin(pose.t * 1.6) * 2 : 0;
     floatTarget -= this.astralBoost;
     this.floatY += (floatTarget - this.floatY) * Math.min(1, dt * 3);
     pose.floatY = this.floatY;
@@ -178,7 +222,12 @@ export class Character {
 
     // ---- Actions ----
     if (!this.current && this.queue.length) this.current = this.queue.shift()!;
+    if (!this.current && pose.t > this.nextIdle) {
+      this.startIdle(tier);
+      this.nextIdle = pose.t + rand(4, 8);
+    }
     if (this.current) this.runAction(this.current, dt * speed);
+    pose.floatY = this.floatY - this.hop;
 
     pose.flush = this.coughFx.flush;
     pose.shake = this.coughFx.shake;
@@ -215,11 +264,25 @@ export class Character {
       case 'raise':
         pose.armT = p;
         break;
+      case 'light': // flick the lighter, bowl starts to catch
+        pose.armT = 1;
+        pose.mouth = 'inhale';
+        pose.flame = Math.sin(a.t * 30) > -0.6;
+        pose.ember = 0.2 + p * 0.3;
+        break;
       case 'inhale':
         pose.armT = 1;
         pose.mouth = 'inhale';
         pose.ember = 0.4 + p * 0.6 + Math.random() * 0.15; // ember flares as he pulls
         pose.blink = p > 0.3; // eyes close while pulling
+        if (needsLighter(this.look.piece)) pose.flame = p < 0.85;
+        // Bong water bubbling
+        if (anchors?.chamber && Math.random() < dt * 40) {
+          this.fx.add({
+            x: anchors.chamber.x + rand(-2, 2), y: anchors.chamber.y + rand(0, 2), vx: rand(-2, 2), vy: rand(-14, -8),
+            life: rand(0.2, 0.45), color: pick(['#ffffff', '#bfe9ff']), alpha: 1, fade: 'out',
+          });
+        }
         break;
       case 'pause':
         pose.armT = 1;
@@ -238,9 +301,61 @@ export class Character {
       case 'exhale':
         pose.mouth = p < 0.75 ? 'exhale' : 'idle';
         if (anchors && p < 0.7) {
-          // Pour out a cloud: more puffs for a double hit.
+          // Pour out a cloud: more puffs for a double hit or a bong rip.
           const rate = a.big ? 2.2 : 1.2;
           if (Math.random() < rate * dt * 30) this.puff(anchors.mouth.x, anchors.mouth.y, a.big);
+        }
+        break;
+      // ---------- Idle fidgets ----------
+      case 'glance': // eyes dart left, then right
+        pose.lookX = p < 0.4 ? -1 : p < 0.8 ? 1 : 0;
+        break;
+      case 'giggle': // shoulders bounce, can't stop laughing
+        pose.mouth = 'laugh';
+        pose.headY = Math.floor(a.t * 12) % 2 ? -1 : 0;
+        pose.blink = true;
+        break;
+      case 'nod': // vibing to music in his head
+        pose.headY = Math.floor(a.t * 5) % 2;
+        if (anchors && Math.random() < dt * 2.5) {
+          this.fx.add({
+            x: anchors.head.x + rand(10, 16), y: anchors.head.y + 4, vx: rand(2, 6), vy: rand(-10, -6), life: 1.2,
+            color: pick(NEON), alpha: 1, r0: 0.5, r1: 0.8, wob: 4,
+          });
+        }
+        break;
+      case 'yawn':
+        pose.mouth = p > 0.15 && p < 0.85 ? 'yawn' : 'idle';
+        pose.blink = p > 0.2 && p < 0.8;
+        pose.headY = p > 0.2 && p < 0.8 ? -1 : 0;
+        break;
+      case 'munchies': // daydreaming about snacks
+        pose.bubble = this.snack;
+        pose.bubbleK = p < 0.2 ? p / 0.2 : p > 0.85 ? (1 - p) / 0.15 : 1;
+        pose.lookX = 1;
+        pose.lookY = -1;
+        break;
+      case 'dance': // little hop-sway dance
+        pose.sway += Math.sin(a.t * 9) * 2;
+        this.hop = Math.abs(Math.sin(a.t * 9)) * 2;
+        pose.mouth = 'laugh';
+        break;
+      case 'zoneout': // stares into space, mouth hanging open, sparkles
+        pose.lookY = -1;
+        pose.mouth = p > 0.2 ? 'yawn' : 'idle';
+        if (anchors && Math.random() < dt * 4) {
+          this.fx.add({
+            x: anchors.head.x + rand(-14, 14), y: anchors.head.y + rand(-2, 6), life: rand(0.6, 1.2), color: pick(NEON), fade: 'twinkle',
+          });
+        }
+        break;
+      case 'queasy': // greened out: cheeks puff like he's gonna hurl
+        pose.mouth = Math.sin(a.t * 6) > 0 ? 'hold' : 'idle';
+        this.coughFx.shake = Math.random() < 0.3 ? 1 : 0;
+        if (anchors && Math.random() < dt * 6) {
+          this.fx.add({
+            x: anchors.head.x + rand(-10, 10), y: anchors.head.y + rand(4, 10), vy: rand(4, 10), life: 0.7, color: '#9fe3ff', alpha: 1,
+          });
         }
         break;
       case 'cough': {
@@ -278,7 +393,8 @@ export class Character {
 
   /** Fired once when a segment begins: sounds + meter changes. */
   private segStart(a: Action, seg: Segment) {
-    if (seg.name === 'inhale') this.onEvent?.({ type: 'inhale' });
+    if (seg.name === 'inhale') this.onEvent?.({ type: 'inhale', bong: isBong(this.look.piece) });
+    if (seg.name === 'light') this.onEvent?.({ type: 'light' });
     if (seg.name === 'exhale') this.onEvent?.({ type: 'exhale', big: a.big });
     if (seg.name === 'cough') this.onEvent?.({ type: 'cough' });
     if (seg.name === 'ascend') this.onEvent?.({ type: 'astral' });
@@ -302,7 +418,8 @@ export class Character {
       vx: rand(2, big ? 14 : 9), vy: rand(-16, -8),
       life: rand(1.8, big ? 3.6 : 2.8),
       r0: rand(1, 2), r1: rand(big ? 5 : 3.5, big ? 8 : 6),
-      color: pick(SMOKE), alpha: rand(0.55, 0.85), wob: rand(2, 5), drag: 0.35,
+      color: isVape(this.look.piece) ? pick(['#ffffff', '#f4f2ff']) : pick(tierIdFor(this.meter) === 5 ? SICK_SMOKE : SMOKE),
+      alpha: rand(0.55, 0.85), wob: rand(2, 5), drag: 0.35,
     });
   }
 
@@ -312,7 +429,7 @@ export class Character {
     if (!a) return;
     // Thin smoke wisp curling off the ember
     this.wispTimer -= dt;
-    if (this.wispTimer <= 0) {
+    if (this.wispTimer <= 0 && a.wisp) {
       this.wispTimer = 0.16;
       this.fx.add({
         x: a.ember.x, y: a.ember.y, vx: rand(-1, 1), vy: rand(-9, -6), life: rand(1.2, 1.9),
@@ -325,15 +442,15 @@ export class Character {
     if (have < want && Math.random() < dt * 3) {
       this.fx.add({
         x: rand(6, SPRITE_W - 6), y: rand(10, SPRITE_H - 14), vx: rand(-2, 2), vy: rand(-2.5, -0.5),
-        life: rand(4, 7), r0: rand(3, 5), r1: rand(6, 9), color: pick(SMOKE),
+        life: rand(4, 7), r0: rand(3, 5), r1: rand(6, 9), color: pick(tier === 5 ? SICK_SMOKE : SMOKE),
         alpha: tier >= 4 ? 0.22 : 0.16, fade: 'inout', wob: 1.5,
       });
     }
     // Floating sparkles when cooked+
-    if (tier >= 4) {
+    if (tier === 4 || tier === 6) {
       this.sparkTimer -= dt;
       if (this.sparkTimer <= 0) {
-        this.sparkTimer = tier === 5 ? 0.08 : 0.16;
+        this.sparkTimer = tier === 6 ? 0.08 : 0.16;
         this.fx.add({
           x: rand(2, SPRITE_W - 2), y: rand(20, SPRITE_H), vx: rand(-3, 3), vy: rand(-10, -4),
           life: rand(1.5, 3), color: pick(NEON), alpha: 1, fade: 'twinkle', wob: 3,
@@ -341,7 +458,7 @@ export class Character {
       }
     }
     // Astral: background stars
-    if (tier === 5 && Math.random() < dt * 6) {
+    if (tier === 6 && Math.random() < dt * 6) {
       this.fx.add({
         x: rand(0, SPRITE_W), y: rand(0, SPRITE_H - 10), life: rand(1, 2.5), color: '#ffffff',
         fade: 'twinkle', layer: 'back',
@@ -385,6 +502,27 @@ export class Character {
         ctx.fillStyle = `hsl(${(t * 30 + y * 2.5) % 360} 45% 16%)`;
         ctx.fillRect(0, y, SPRITE_W, 4);
       }
+    } else if (tier === 5) {
+      // Greened out: sickly green, the whole room slowly spinning
+      const d = this.img.data;
+      const cx = SPRITE_W / 2;
+      const cy = SPRITE_H / 2 - 4;
+      for (let y = 0; y < SPRITE_H; y++) {
+        for (let x = 0; x < SPRITE_W; x++) {
+          const dx = x - cx;
+          const dy = y - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const ang = Math.atan2(dy, dx);
+          const spiral = Math.sin(ang * 2 + dist * 0.25 - t * 1.6) > 0.35 ? 1 : 0;
+          const [r, g, b] = hsl(105 + Math.sin(t * 0.7) * 15, 0.45, 0.13 + spiral * 0.05);
+          const i = (y * SPRITE_W + x) * 4;
+          d[i] = r;
+          d[i + 1] = g;
+          d[i + 2] = b;
+          d[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(this.img, 0, 0);
     } else {
       // Astral: swirling psychedelic rings, written straight into pixels
       const d = this.img.data;
