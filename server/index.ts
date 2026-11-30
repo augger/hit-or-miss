@@ -94,7 +94,7 @@ app.get('/api/daily', async (req, res) => {
   const uid = validUid(req.query.uid) ? req.query.uid : undefined;
   try {
     const sum = await dailySummary(day, uid);
-    res.json({ day, number: dailyNumber(day), questions: publicQuestions(day), progress: uid ? dailyProgress(day, uid) : null, summary: sum });
+    res.json({ day, number: dailyNumber(day), questions: await publicQuestions(day), progress: uid ? dailyProgress(day, uid) : null, summary: sum });
   } catch (err) {
     res.status(502).json({ error: (err as Error).message });
   }

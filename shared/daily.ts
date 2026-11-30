@@ -15,6 +15,13 @@ export const DAILY = {
   PRIOR: { easy: 0.8, medium: 0.58, hard: 0.36 } as Record<string, number>,
   /** Weight of the estimate vs real answers (like 10 imaginary players). */
   PRIOR_WEIGHT: 10,
+  /**
+   * Days up to `until` pick from the bank as it was (first `size` entries),
+   * so adding questions never changes a day that already started.
+   * From then on, each day's 7 questions are saved in Redis the first time
+   * they're picked, so later additions can't change them either.
+   */
+  LEGACY_POOL: { until: '2026-11-30', size: 647 },
 } as const;
 
 /** YYYY-MM-DD for a moment, in US Eastern time. */

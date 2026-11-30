@@ -50,22 +50,38 @@ function seededShuffle<T>(arr: T[], seed: number): T[] {
 // ---------- Today's questions ----------
 
 /** Each difficulty's bucket in one fixed shuffled order; days walk through it. */
-let buckets: Record<string, Question[]> | null = null;
-function getBuckets() {
-  if (buckets) return buckets;
+const bucketCache = new Map<number, Record<string, Question[]>>();
+function getBuckets(limit?: number) {
+  const key = limit ?? -1;
+  const hit = bucketCache.get(key);
+  if (hit) return hit;
   // Stable order first (by text), so adding questions later doesn't reshuffle past days much.
-  const all = bundledQuestions().sort((a, b) => a.question.localeCompare(b.question));
-  buckets = {};
+  // The current pool skips questions already used on legacy-pool days.
+  const used = limit === undefined ? legacyUsed() : new Set<string>();
+  const all = bundledQuestions(limit)
+    .filter((q) => !used.has(q.question))
+    .sort((a, b) => a.question.localeCompare(b.question));
+  const buckets: Record<string, Question[]> = {};
   for (const d of ['easy', 'medium', 'hard']) buckets[d] = seededShuffle(all.filter((q) => q.difficulty === d), hash('hom-daily-' + d));
+  bucketCache.set(key, buckets);
   return buckets;
 }
 
-const cache = new Map<string, Question[]>();
-export function dailyQuestions(day: string): Question[] {
-  const hit = cache.get(day);
-  if (hit) return hit;
+/** Questions shown on days that used the legacy pool (EPOCH .. LEGACY_POOL.until). */
+function legacyUsed() {
+  const out = new Set<string>();
+  for (let t = Date.parse(DAILY.EPOCH + 'T12:00:00Z'); ; t += 86_400_000) {
+    const day = new Date(t).toISOString().slice(0, 10);
+    if (day > DAILY.LEGACY_POOL.until) break;
+    for (const q of pickQuestions(day)) out.add(q.question);
+  }
+  return out;
+}
+
+/** Pick a day's questions from the bank (pure, no storage). */
+export function pickQuestions(day: string): Question[] {
   const n = dailyNumber(day);
-  const b = getBuckets();
+  const b = getBuckets(day <= DAILY.LEGACY_POOL.until ? DAILY.LEGACY_POOL.size : undefined);
   const perDay: Record<string, number> = {};
   for (const d of DAILY.PLAN) perDay[d] = (perDay[d] ?? 0) + 1;
   const used: Record<string, number> = {};
@@ -79,13 +95,45 @@ export function dailyQuestions(day: string): Question[] {
     const answers = seededShuffle([...q.answers].sort(), hash(day + q.question));
     return { ...q, answers, correctIndex: answers.indexOf(correct) };
   });
+  return out;
+}
+
+/**
+ * The day's questions, locked in: the first pick of a day is saved in Redis
+ * and everyone (every server instance, after restarts, after new questions
+ * are added) gets that same set for the rest of the day.
+ */
+const cache = new Map<string, Question[]>();
+const loading = new Map<string, Promise<Question[]>>();
+export function dailyQuestions(day: string): Promise<Question[]> {
+  const hit = cache.get(day);
+  if (hit) return Promise.resolve(hit);
+  let p = loading.get(day);
+  if (!p) {
+    p = loadDay(day).finally(() => loading.delete(day));
+    loading.set(day, p);
+  }
+  return p;
+}
+async function loadDay(day: string): Promise<Question[]> {
+  let out = pickQuestions(day);
+  if (upstashOn) {
+    const key = `daily:${day}:qs`;
+    try {
+      await redis(['SET', key, JSON.stringify(out), 'NX', 'EX', 400 * 86_400]);
+      const saved = await redis<string | null>(['GET', key]);
+      if (saved) out = JSON.parse(saved) as Question[];
+    } catch {
+      return out; // Redis hiccup: use the pick, but don't cache so we retry next time
+    }
+  }
   cache.set(day, out);
   if (cache.size > 5) cache.delete(cache.keys().next().value!);
   return out;
 }
 
-export const publicQuestions = (day: string): DailyQuestion[] =>
-  dailyQuestions(day).map((q, i) => ({ i, category: q.category, difficulty: q.difficulty, question: q.question, answers: q.answers }));
+export const publicQuestions = async (day: string): Promise<DailyQuestion[]> =>
+  (await dailyQuestions(day)).map((q, i) => ({ i, category: q.category, difficulty: q.difficulty, question: q.question, answers: q.answers }));
 
 // ---------- Runs in progress (memory) ----------
 
@@ -175,7 +223,7 @@ export async function answer(day: string, uid: string, i: number, choice: number
     runs.set(key, run);
     bump('daily_start');
   }
-  const qs = dailyQuestions(day);
+  const qs = await dailyQuestions(day);
   if (!Number.isInteger(i) || i < 0 || i >= qs.length) throw new DailyError(400, 'Bad question.');
   if (i < run.marks.length) throw new DailyError(409, 'Already answered.');
   if (i > run.marks.length) throw new DailyError(409, 'Answer the questions in order.');
@@ -249,7 +297,7 @@ function nextReset(): number {
 }
 
 export async function summary(day: string, uid?: string): Promise<DailySummary> {
-  const qs = dailyQuestions(day);
+  const qs = await dailyQuestions(day);
   const agg = await aggregates(day);
   const n = agg.n ?? 0;
   const W = DAILY.PRIOR_WEIGHT;

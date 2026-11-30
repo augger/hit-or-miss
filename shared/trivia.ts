@@ -79,9 +79,13 @@ export function normalize(raw: RawQuestion): Question | null {
 
 const FALLBACK = [...(fallbackRaw as RawQuestion[]), ...(customRaw as RawQuestion[])];
 
-/** Every bundled question, tagged with its category (used by the Daily Sesh picker). */
-export function bundledQuestions(): (Question & { categoryId?: number })[] {
-  return FALLBACK.map(normalizeTagged).filter((q): q is TaggedQuestion => q !== null);
+/**
+ * Every bundled question, tagged with its category (used by the Daily Sesh picker).
+ * `limit` = only the first N raw entries (the bank is append-only, so this
+ * reproduces the bank as it was when it had N questions).
+ */
+export function bundledQuestions(limit?: number): (Question & { categoryId?: number })[] {
+  return FALLBACK.slice(0, limit).map(normalizeTagged).filter((q): q is TaggedQuestion => q !== null);
 }
 
 const EASIEST_FIRST = ['easy', 'medium', 'hard'];
