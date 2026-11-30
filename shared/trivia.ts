@@ -114,7 +114,10 @@ export function selectQuestions<T extends Question>(pool: T[], count: number, ca
     const medium = Math.min(Math.ceil(count * 0.4), mediumAvail);
     quota.set('medium', medium).set('easy', count - medium);
   } else if (difficulty === 'brainy') {
-    for (const d of allow) quota.set(d, count); // free mix
+    // Free mix, but lean hard: at least ~40% hard when there are enough.
+    const hard = Math.min(Math.ceil(count * 0.4), buckets.get('hard')?.length ?? 0);
+    const medium = Math.min(Math.ceil(count * 0.4), buckets.get('medium')?.length ?? 0);
+    quota.set('hard', hard).set('medium', medium).set('easy', count - hard - medium);
   } else {
     quota.set('easy', count);
   }

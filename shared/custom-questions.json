@@ -4330,5 +4330,593 @@
    "Ice Cube",
    "Wiz Khalifa"
   ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Who co-founded Microsoft with Paul Allen?",
+  "correct": "Bill Gates",
+  "incorrect": [
+   "Steve Jobs",
+   "Larry Page",
+   "Mark Zuckerberg"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Who founded Amazon?",
+  "correct": "Jeff Bezos",
+  "incorrect": [
+   "Elon Musk",
+   "Bill Gates",
+   "Larry Ellison"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "What does CEO stand for?",
+  "correct": "Chief Executive Officer",
+  "incorrect": [
+   "Chief Earnings Officer",
+   "Central Executive Owner",
+   "Company Equity Officer"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "What did Amazon sell when it first started?",
+  "correct": "Books",
+  "incorrect": [
+   "Shoes",
+   "Electronics",
+   "Groceries"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Which company owns Instagram?",
+  "correct": "Meta",
+  "incorrect": [
+   "Google",
+   "Microsoft",
+   "Snap"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "What color is the Starbucks logo?",
+  "correct": "Green",
+  "incorrect": [
+   "Red",
+   "Blue",
+   "Brown"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Which fast-food chain is known for the Golden Arches?",
+  "correct": "McDonald's",
+  "incorrect": [
+   "Burger King",
+   "Wendy's",
+   "Arby's"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "What is the currency of Japan?",
+  "correct": "Yen",
+  "incorrect": [
+   "Won",
+   "Yuan",
+   "Ringgit"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Which brand's slogan is \"Just Do It\"?",
+  "correct": "Nike",
+  "incorrect": [
+   "Adidas",
+   "Under Armour",
+   "Puma"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Which company owns YouTube?",
+  "correct": "Google",
+  "incorrect": [
+   "Meta",
+   "Microsoft",
+   "Amazon"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Which car company is headquartered in Dearborn, Michigan?",
+  "correct": "Ford",
+  "incorrect": [
+   "General Motors",
+   "Stellantis",
+   "Tesla"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "On \"Shark Tank\", what are the investors called?",
+  "correct": "Sharks",
+  "incorrect": [
+   "Dragons",
+   "Tigers",
+   "Whales"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "The money a company brings in before costs is called...",
+  "correct": "Revenue",
+  "incorrect": [
+   "Profit",
+   "Equity",
+   "Debt"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "What does \"M&A\" stand for in business?",
+  "correct": "Mergers and acquisitions",
+  "incorrect": [
+   "Money and assets",
+   "Markets and analysis",
+   "Management and accounting"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Which company makes the Big Mac?",
+  "correct": "McDonald's",
+  "incorrect": [
+   "Burger King",
+   "Wendy's",
+   "Jack in the Box"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "What stock ticker symbol belongs to Apple?",
+  "correct": "AAPL",
+  "incorrect": [
+   "APPL",
+   "APLE",
+   "APL"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What does IPO stand for?",
+  "correct": "Initial public offering",
+  "incorrect": [
+   "Internal profit order",
+   "Investor payout option",
+   "International purchase order"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What did Facebook rename its parent company to in 2021?",
+  "correct": "Meta",
+  "incorrect": [
+   "Alphabet",
+   "Horizon",
+   "Verse"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What does ROI stand for?",
+  "correct": "Return on investment",
+  "incorrect": [
+   "Rate of interest",
+   "Revenue over income",
+   "Risk of inflation"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Which investor is nicknamed the \"Oracle of Omaha\"?",
+  "correct": "Warren Buffett",
+  "incorrect": [
+   "Charlie Munger",
+   "Ray Dalio",
+   "Carl Icahn"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What does \"S&P\" stand for in the S&P 500?",
+  "correct": "Standard & Poor's",
+  "incorrect": [
+   "Stocks & Profits",
+   "Sales & Purchases",
+   "Shares & Prices"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "A market where prices keep rising is called a what?",
+  "correct": "Bull market",
+  "incorrect": [
+   "Bear market",
+   "Flat market",
+   "Wolf market"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What is a startup worth over $1 billion called?",
+  "correct": "A unicorn",
+  "incorrect": [
+   "A dragon",
+   "A whale",
+   "A rocket"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Which company bought Whole Foods in 2017?",
+  "correct": "Amazon",
+  "incorrect": [
+   "Walmart",
+   "Kroger",
+   "Target"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Which coffee chain was founded in Seattle in 1971?",
+  "correct": "Starbucks",
+  "incorrect": [
+   "Dunkin'",
+   "Peet's",
+   "Tim Hortons"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Google's search engine was originally called what?",
+  "correct": "BackRub",
+  "incorrect": [
+   "Searchly",
+   "PageFind",
+   "Googol"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "In 2022, Elon Musk bought Twitter for about how much?",
+  "correct": "$44 billion",
+  "incorrect": [
+   "$10 billion",
+   "$100 billion",
+   "$4 billion"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What does GDP stand for?",
+  "correct": "Gross domestic product",
+  "incorrect": [
+   "General debt payment",
+   "Global development plan",
+   "Gross dividend payout"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What is a \"hostile takeover\"?",
+  "correct": "A buyout the target company's leaders don't want",
+  "incorrect": [
+   "A company going bankrupt",
+   "Two companies merging as equals",
+   "A CEO getting fired"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "In a deal, what is \"due diligence\"?",
+  "correct": "Researching a company before buying it",
+  "incorrect": [
+   "Paying the deal on time",
+   "The final contract signing",
+   "A tax on mergers"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "In a merger, \"synergies\" are...",
+  "correct": "Extra value from combining the companies",
+  "incorrect": [
+   "Legal fees",
+   "Layoffs only",
+   "The stock price on day one"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Which economist wrote \"The Wealth of Nations\"?",
+  "correct": "Adam Smith",
+  "incorrect": [
+   "John Maynard Keynes",
+   "Karl Marx",
+   "Milton Friedman"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "In 2023, Microsoft bought which gaming company for about $69 billion?",
+  "correct": "Activision Blizzard",
+  "incorrect": [
+   "Electronic Arts",
+   "Ubisoft",
+   "Take-Two"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "General Motors is headquartered in which city?",
+  "correct": "Detroit",
+  "incorrect": [
+   "Chicago",
+   "Dearborn",
+   "Lansing"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "A \"bear market\" means prices are...",
+  "correct": "Falling a lot",
+  "incorrect": [
+   "Rising fast",
+   "Staying flat",
+   "Frozen by regulators"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "What does EBITDA stand for?",
+  "correct": "Earnings before interest, taxes, depreciation and amortization",
+  "incorrect": [
+   "Equity before income tax and debt adjustments",
+   "Earnings before income, trading, debt and assets",
+   "Expected business income after taxes and debt"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Which US company was the first to reach a $1 trillion market value?",
+  "correct": "Apple",
+  "incorrect": [
+   "Amazon",
+   "Microsoft",
+   "Google"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Which company had the largest IPO in history, in 2019?",
+  "correct": "Saudi Aramco",
+  "incorrect": [
+   "Alibaba",
+   "Facebook",
+   "Visa"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Which of these is NOT one of the Big Four accounting firms?",
+  "correct": "Accenture",
+  "incorrect": [
+   "Deloitte",
+   "KPMG",
+   "EY"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "The stock market crash that kicked off the Great Depression happened in which year?",
+  "correct": "1929",
+  "incorrect": [
+   "1919",
+   "1933",
+   "1941"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "A P/E ratio compares a stock's price to its...",
+  "correct": "Earnings per share",
+  "incorrect": [
+   "Total revenue",
+   "Dividend",
+   "Debt"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "What does WACC stand for in finance?",
+  "correct": "Weighted average cost of capital",
+  "incorrect": [
+   "Weighted annual cash credit",
+   "Working assets and current capital",
+   "Weekly average capital cost"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "In 2019, Disney bought most of which company for about $71 billion?",
+  "correct": "21st Century Fox",
+  "incorrect": [
+   "Pixar",
+   "Marvel",
+   "Lucasfilm"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "The Nikkei is the main stock index of which country?",
+  "correct": "Japan",
+  "incorrect": [
+   "China",
+   "South Korea",
+   "Germany"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Which bank's 2008 collapse was the largest bankruptcy in US history?",
+  "correct": "Lehman Brothers",
+  "incorrect": [
+   "Bear Stearns",
+   "Washington Mutual",
+   "Merrill Lynch"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Which investment bank was famously nicknamed the \"vampire squid\"?",
+  "correct": "Goldman Sachs",
+  "incorrect": [
+   "Morgan Stanley",
+   "JPMorgan",
+   "Citigroup"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "An \"accretive\" acquisition does what for the buyer?",
+  "correct": "Raises its earnings per share",
+  "incorrect": [
+   "Lowers its debt to zero",
+   "Doubles its stock price",
+   "Avoids all taxes"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Nike was originally founded under what name?",
+  "correct": "Blue Ribbon Sports",
+  "incorrect": [
+   "Swoosh Inc.",
+   "Track Star",
+   "Oregon Runners"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Hewlett-Packard was famously started in a garage in which city?",
+  "correct": "Palo Alto",
+  "incorrect": [
+   "Cupertino",
+   "San Jose",
+   "Mountain View"
+  ]
  }
 ]

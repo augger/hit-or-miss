@@ -37,7 +37,7 @@ function fitScreen() {
 }
 fitScreen();
 addEventListener('resize', fitScreen);
-if (import.meta.env.DEV) (window as unknown as { __sfx: unknown }).__sfx = sfx;
+(window as unknown as { __sfx: unknown }).__sfx = sfx; // handy for checking audio state from devtools
 
 async function start() {
   const params = new URLSearchParams(location.search);

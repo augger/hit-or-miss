@@ -16,7 +16,12 @@ class Sfx {
   private noise: AudioBuffer | null = null;
   muted = store.muted();
 
-  /** Create / resume the audio context (must run inside a user gesture). */
+  private silentEl: HTMLAudioElement | null = null;
+
+  /**
+   * Create / resume the audio context. Must run inside a real user gesture:
+   * on phones that means touchend / click (NOT pointerdown or touchstart).
+   */
   unlock() {
     if (!this.ctx) {
       const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
@@ -30,8 +35,39 @@ class Sfx {
       this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
       const d = this.noise.getChannelData(0);
       for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      // Old iOS only fully wakes up after a sound starts inside the gesture.
+      const blip = this.ctx.createBufferSource();
+      blip.buffer = this.ctx.createBuffer(1, 1, 22050);
+      blip.connect(this.ctx.destination);
+      blip.start(0);
     }
-    if (this.ctx.state === 'suspended') void this.ctx.resume();
+    this.playThroughSilentSwitch();
+    // iOS uses 'interrupted' after calls / locking the phone, not just 'suspended'.
+    if (this.ctx.state !== 'running') void this.ctx.resume().catch(() => {});
+  }
+
+  /**
+   * iPhones mute web audio when the ringer switch is on silent. Telling Safari
+   * this is "playback" audio (like a video) makes it play anyway. Older iOS
+   * gets the same effect from a tiny silent <audio> clip played in the gesture.
+   */
+  private playThroughSilentSwitch() {
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession) {
+      try {
+        nav.audioSession.type = 'playback';
+      } catch {
+        /* ignore */
+      }
+      return;
+    }
+    if (!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return;
+    if (!this.silentEl) {
+      this.silentEl = new Audio(silentWavUrl());
+      this.silentEl.setAttribute('playsinline', '');
+      this.silentEl.loop = false;
+    }
+    void this.silentEl.play().catch(() => {});
   }
 
   setMuted(m: boolean) {
@@ -42,7 +78,12 @@ class Sfx {
 
   play(name: SfxName) {
     const ctx = this.ctx;
-    if (!ctx || !this.master || this.muted || ctx.state !== 'running') return;
+    if (!ctx || !this.master || this.muted) return;
+    if (ctx.state !== 'running') {
+      // Woke up suspended (tab switch, phone lock): try again, play once it's back.
+      void ctx.resume().then(() => ctx.state === 'running' && this.play(name)).catch(() => {});
+      return;
+    }
     const t = ctx.currentTime + 0.01;
     switch (name) {
       case 'inhale': {
@@ -185,9 +226,38 @@ export function initAudio() {
     sfx.play('tap');
   });
   render();
+  // Phones only count touchend / click as permission to start audio.
   const unlock = () => sfx.unlock();
-  window.addEventListener('pointerdown', unlock, { capture: true });
-  window.addEventListener('keydown', unlock, { capture: true });
+  for (const ev of ['touchend', 'click', 'pointerup', 'keydown']) window.addEventListener(ev, unlock, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) sfx.unlock();
+  });
+}
+
+/** A 0.1s silent WAV, built in memory (no audio files shipped). */
+let silentUrl = '';
+function silentWavUrl() {
+  if (silentUrl) return silentUrl;
+  const rate = 8000;
+  const n = rate / 10;
+  const buf = new ArrayBuffer(44 + n);
+  const v = new DataView(buf);
+  const str = (o: number, t: string) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  str(0, 'RIFF');
+  v.setUint32(4, 36 + n, true);
+  str(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); // PCM
+  v.setUint16(22, 1, true); // mono
+  v.setUint32(24, rate, true);
+  v.setUint32(28, rate, true);
+  v.setUint16(32, 1, true);
+  v.setUint16(34, 8, true); // 8-bit
+  str(36, 'data');
+  v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128); // 8-bit silence
+  silentUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  return silentUrl;
 }
 
 /** Sounds for *your* character's animation events. */

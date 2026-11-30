@@ -108,6 +108,7 @@ export const CATEGORIES = [
   { id: 0, name: 'Anything Goes' },
   { id: 1001, name: 'Brain Rot & Memes', local: true },
   { id: 1002, name: '420 Culture', local: true },
+  { id: 1003, name: 'Business & Money', local: true },
   { id: 9, name: 'General Knowledge' },
   { id: 11, name: 'Film' },
   { id: 12, name: 'Music' },
