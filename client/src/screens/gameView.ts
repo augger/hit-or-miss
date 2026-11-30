@@ -9,6 +9,8 @@ import { CharacterCard } from '../character/card';
 import { $, $$, replayClass } from '../ui';
 import { charSound, sfx } from '../audio';
 import { burstFrom } from '../bgfx';
+import { store } from '../storage';
+import { qid } from '../../../shared/qid';
 
 export interface GameViewOptions {
   look: PlayerLook;
@@ -145,6 +147,7 @@ export class GameView {
 
   /** Show a new question and start the countdown. */
   showQuestion(q: PublicQuestion, remainingMs: number, durationMs = TIMING.QUESTION_SECONDS * 1000) {
+    store.addSeen(qid(q.question)); // remember it so future games skip it
     $('.q-meta', this.el).textContent = `${q.category} · ${q.difficulty}`;
     const text = $('.q-text', this.el);
     text.textContent = q.question;

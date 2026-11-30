@@ -10,6 +10,7 @@ import { CATEGORIES, DIFFICULTIES, LOOKS, ROOMS, SCORING, TIMING } from '../shar
 import { scoreAnswer } from '../shared/scoring';
 import { addHits } from './hits';
 import { bump, bumpGame } from './stats';
+import { cleanSeen, qid } from '../shared/qid';
 import { loadQuestions } from '../shared/trivia';
 import type {
   AnswerResult, ClientToServer, GameSettings, JoinAck, PlayerLook, Question, RevealInfo, RoomPhase, RoomSnapshot, ServerToClient,
@@ -77,6 +78,13 @@ export class Room {
   settings: GameSettings = { category: 0, difficulty: 'chill', count: 10 };
   players = new Map<string, Player>();
   questions: Question[] = [];
+  /** Question ids anyone in this room has seen (from their browsers + earlier games here). */
+  seen = new Set<string>();
+
+  addSeen(ids: string[]) {
+    for (const id of ids) this.seen.add(id);
+    if (this.seen.size > 3000) this.seen = new Set([...this.seen].slice(-2000));
+  }
   questionSource = '';
   qIndex = 0;
   reveal: RevealInfo | null = null;
@@ -149,7 +157,8 @@ export class Room {
     this.reveal = null;
     this.qIndex = 0;
     this.setPhase('loading');
-    const { questions, source } = await loadQuestions(this.settings.count, this.settings.category, this.settings.difficulty);
+    const { questions, source } = await loadQuestions(this.settings.count, this.settings.category, this.settings.difficulty, undefined, this.seen);
+    this.addSeen(questions.map((q) => qid(q.question)));
     if (gameId !== this.gameId || (this.phase as RoomPhase) !== 'loading') return; // room changed meanwhile
     this.questions = questions;
     this.questionSource = source;
@@ -358,6 +367,7 @@ export function attachRooms(io: IO) {
       rooms.set(room.code, room);
       const player = room.addPlayer(name, cleanLook(p?.look));
       room.attach(player, socket);
+      room.addSeen(cleanSeen(p?.seen));
       console.log(`[rooms] ${room.code} created by ${name} (${rooms.size} open)`);
       bump('party_host');
       reply(ack, { ok: true, code: room.code, playerId: player.id, token: player.token, snapshot: room.snapshot() });
@@ -377,6 +387,7 @@ export function attachRooms(io: IO) {
       leaveCurrent(socket, true);
       const player = room.addPlayer(name, cleanLook(p?.look));
       room.attach(player, socket);
+      room.addSeen(cleanSeen(p?.seen));
       bump('party_join');
       reply(ack, { ok: true, code: room.code, playerId: player.id, token: player.token, snapshot: room.snapshot() });
       room.broadcast();

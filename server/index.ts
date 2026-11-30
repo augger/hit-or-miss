@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CATEGORIES, DIFFICULTIES, SCORING, TRIVIA, type Difficulty } from '../shared/config';
 import { loadQuestions } from '../shared/trivia';
+import { cleanSeen } from '../shared/qid';
 import { Server } from 'socket.io';
 import { attachRooms, type IO } from './rooms';
 import { addHits, totalHits } from './hits';
@@ -100,7 +101,8 @@ app.get('/api/questions', async (req, res) => {
   const count = (SCORING.QUESTION_COUNTS as readonly number[]).includes(amount) ? amount : 10;
   const cat = CATEGORIES.some((c) => c.id === category) ? category : 0;
   const diff = DIFFICULTIES.includes(difficulty) ? difficulty : 'chill';
-  const result = await loadQuestions(count, cat, diff, OPENTDB_URL);
+  const seen = new Set(cleanSeen(req.query.seen));
+  const result = await loadQuestions(count, cat, diff, OPENTDB_URL, seen);
   res.json(result);
 });
 

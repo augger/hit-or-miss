@@ -9,6 +9,7 @@ const KEYS = {
   name: 'hom.name',
   mute: 'hom.mute',
   session: 'hom.session',
+  seen: 'hom.seen',
 } as const;
 
 function read<T>(key: string, fallback: T): T {
@@ -46,6 +47,16 @@ export interface Session {
 export const store = {
   ageOk: () => read<boolean>(KEYS.age, false),
   setAgeOk: () => write(KEYS.age, true),
+  /** Ids of the last ~600 questions this browser was asked (so games skip repeats). */
+  seen: (): string[] => {
+    const v = read<unknown>(KEYS.seen, []);
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  },
+  addSeen: (id: string) => {
+    const list = store.seen().filter((x) => x !== id);
+    list.push(id);
+    write(KEYS.seen, list.slice(-600));
+  },
 
   best: () => read<BestRecord | null>(KEYS.best, null),
   /** Saves if it's a new high score. Returns true when it was. */

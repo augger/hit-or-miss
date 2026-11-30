@@ -27,7 +27,7 @@ export async function hostParty() {
     return;
   }
   toast('Rolling a room…', 1500);
-  const ack = await request('room:create', { name, look: store.look() });
+  const ack = await request('room:create', { name, look: store.look(), seen: store.seen() });
   if (!ack.ok) return toast(ack.error ?? 'Could not create a room.');
   sfx.play('join');
   show(partyScreen(ack));
@@ -71,7 +71,7 @@ export function joinScreen(prefill = ''): Screen {
       store.setName(name);
       const btn = $<HTMLButtonElement>('.join-go', app);
       btn.disabled = true;
-      const ack = await request('room:join', { code, name, look: store.look() });
+      const ack = await request('room:join', { code, name, look: store.look(), seen: store.seen() });
       btn.disabled = false;
       if (!ack.ok) return toast(ack.error ?? 'Could not join.');
       sfx.play('join');

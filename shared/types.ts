@@ -101,8 +101,8 @@ export interface JoinAck {
 
 /** Socket.IO event maps (typed on both ends). */
 export interface ClientToServer {
-  'room:create': (p: { name: string; look: PlayerLook }, ack: (a: JoinAck) => void) => void;
-  'room:join': (p: { code: string; name: string; look: PlayerLook }, ack: (a: JoinAck) => void) => void;
+  'room:create': (p: { name: string; look: PlayerLook; seen?: string[] }, ack: (a: JoinAck) => void) => void;
+  'room:join': (p: { code: string; name: string; look: PlayerLook; seen?: string[] }, ack: (a: JoinAck) => void) => void;
   'room:rejoin': (p: { code: string; playerId: string; token: string }, ack: (a: JoinAck) => void) => void;
   'room:leave': () => void;
   'room:settings': (s: Partial<GameSettings>) => void;

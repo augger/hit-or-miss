@@ -7,6 +7,7 @@ import { CATEGORIES, DIFFICULTY_INFO, SPORTS, TRIVIA, type Difficulty } from './
 import type { Question } from './types';
 import fallbackRaw from './fallback-questions.json';
 import customRaw from './custom-questions.json';
+import { qid } from './qid';
 
 /** Raw question shape (OpenTDB and our fallback file share it). */
 interface RawQuestion {
@@ -147,8 +148,16 @@ export function selectQuestions<T extends Question>(pool: T[], count: number, ca
  * then relaxes: other difficulties in the category (easiest first), then
  * other categories, so a game always gets its full count.
  */
-export function pickFallback(count: number, category = 0, difficulty: Difficulty = 'chill', exclude: Set<string> = new Set()): Question[] {
-  const all = FALLBACK.map(normalizeTagged).filter((q): q is TaggedQuestion => q !== null && !exclude.has(q.question));
+export function pickFallback(
+  count: number,
+  category = 0,
+  difficulty: Difficulty = 'chill',
+  exclude: Set<string> = new Set(),
+  seen: Set<string> = new Set(),
+): Question[] {
+  const everything = FALLBACK.map(normalizeTagged).filter((q): q is TaggedQuestion => q !== null && !exclude.has(q.question));
+  // Questions this player/room hasn't seen yet come first; seen ones only if we run out.
+  const all = everything.filter((q) => !seen.has(qid(q.question)));
   const inCat = all.filter((q) => category === 0 || q.categoryId === category);
   const chosen = selectQuestions(inCat, count, category, difficulty);
   const relax = (pool: TaggedQuestion[]) => {
@@ -160,7 +169,18 @@ export function pickFallback(count: number, category = 0, difficulty: Difficulty
   };
   relax(inCat.filter((q) => category !== SPORTS.ID || !isSoccer(q)));
   relax(inCat);
+  // Ran out of new ones in this category: repeat the ones seen longest ago (stay on topic).
+  const order = new Map([...seen].map((id, i) => [id, i]));
+  const oldestFirst = (pool: TaggedQuestion[]) => {
+    const sorted = [...pool].sort((a, b) => (order.get(qid(a.question)) ?? -1) - (order.get(qid(b.question)) ?? -1));
+    for (const q of sorted) {
+      if (chosen.length >= count) break;
+      if (!chosen.some((c) => c.question === q.question)) chosen.push(q);
+    }
+  };
+  if (category !== 0) oldestFirst(everything.filter((q) => q.categoryId === category));
   relax(all.filter((q) => !isLocalCategory(q.categoryId ?? 0)));
+  oldestFirst(everything);
   return chosen.slice(0, count).map(({ categoryId: _c, ...q }) => q as Question);
 }
 
@@ -175,13 +195,45 @@ function normalizeTagged(raw: RawQuestion): TaggedQuestion | null {
 let lastRequestAt = 0;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** One OpenTDB call, respecting its one-request-per-5-seconds limit. */
-async function callOpenTdb(params: Record<string, string>, baseUrl: string): Promise<{ code: number; results: RawQuestion[] }> {
+/**
+ * OpenTDB session token: OpenTDB never serves the same question twice to one
+ * token until that category runs dry (then we reset it). Tokens die after
+ * 6 hours idle, so we refresh after 5.
+ */
+let token = '';
+let tokenUsedAt = 0;
+const tokenUrl = (base: string) => (/api\.php$/.test(base) ? base.replace(/api\.php$/, 'api_token.php') : '');
+
+async function throttle() {
   const wait = lastRequestAt + TRIVIA.OPENTDB_MIN_INTERVAL_MS - Date.now();
   lastRequestAt = Date.now() + Math.max(0, wait);
   if (wait > 0) await sleep(wait);
+}
 
-  const url = `${baseUrl}?${new URLSearchParams(params)}`;
+async function getToken(base: string, reset = false): Promise<string> {
+  const url = tokenUrl(base);
+  if (!url) return '';
+  if (!reset && token && Date.now() - tokenUsedAt < 5 * 3600_000) return token;
+  try {
+    await throttle();
+    const q = reset && token ? `?command=reset&token=${token}` : '?command=request';
+    const res = await fetch(url + q, { signal: AbortSignal.timeout(TRIVIA.OPENTDB_TIMEOUT_MS) });
+    const data = (await res.json()) as { response_code: number; token?: string };
+    if (data.response_code === 0) token = data.token ?? token;
+    else token = '';
+  } catch {
+    token = '';
+  }
+  tokenUsedAt = Date.now();
+  return token;
+}
+
+/** One OpenTDB call, respecting its one-request-per-5-seconds limit. */
+async function callOpenTdb(params: Record<string, string>, baseUrl: string): Promise<{ code: number; results: RawQuestion[] }> {
+  const tok = await getToken(baseUrl);
+  await throttle();
+  const url = `${baseUrl}?${new URLSearchParams(tok ? { ...params, token: tok } : params)}`;
+  tokenUsedAt = Date.now();
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TRIVIA.OPENTDB_TIMEOUT_MS);
   try {
@@ -210,8 +262,9 @@ export async function loadQuestions(
   category = 0,
   difficulty: Difficulty = 'chill',
   baseUrl: string = TRIVIA.OPENTDB_URL,
+  seen: Set<string> = new Set(),
 ): Promise<LoadedQuestions> {
-  if (isLocalCategory(category)) return { questions: pickFallback(count, category, difficulty), source: 'fallback' };
+  if (isLocalCategory(category)) return { questions: pickFallback(count, category, difficulty, new Set(), seen), source: 'fallback' };
 
   const sports = category === SPORTS.ID;
   const params: Record<string, string> = { type: 'multiple' };
@@ -227,6 +280,14 @@ export async function loadQuestions(
   try {
     let r = await callOpenTdb(params, baseUrl);
     if (r.code === 5) r = await callOpenTdb(params, baseUrl); // rate limited: wait our turn, retry once
+    if (r.code === 3) {
+      token = ''; // token expired: get a fresh one
+      r = await callOpenTdb(params, baseUrl);
+    }
+    if (r.code === 4) {
+      await getToken(baseUrl, true); // we've seen every question for this request: start over
+      r = await callOpenTdb(params, baseUrl);
+    }
     if (r.code === 1) {
       // Not enough questions for that request: ask for a big mixed batch and filter ourselves.
       delete params.difficulty;
@@ -237,20 +298,24 @@ export async function loadQuestions(
         r = await callOpenTdb(params, baseUrl);
       }
     }
-    if (r.code === 0) pool = r.results.map(normalize).filter((q): q is Question => q !== null);
+    if (r.code === 0) pool = r.results.map(normalize).filter((q): q is Question => q !== null && !seen.has(qid(q.question)));
     else console.warn(`[trivia] OpenTDB response_code ${r.code}, using fallback`);
   } catch (err) {
     console.warn('[trivia] OpenTDB failed, using fallback:', (err as Error).message);
   }
 
   // Mix in our own bundled questions (about 30% of the game) so they show up even when OpenTDB works.
-  const ours = selectQuestions(bundledIn(category), Math.round(count * TRIVIA.BUNDLED_SHARE), category, difficulty);
-  const seen = new Set(ours.map((q) => q.question));
-  const fetched = selectQuestions(pool.filter((q) => !seen.has(q.question)), count - ours.length, category, difficulty);
+  const ours = selectQuestions(
+    bundledIn(category).filter((q) => !seen.has(qid(q.question))),
+    Math.round(count * TRIVIA.BUNDLED_SHARE),
+    category,
+    difficulty,
+  );
+  const used = new Set(ours.map((q) => q.question));
+  const fetched = selectQuestions(pool.filter((q) => !used.has(q.question)), count - ours.length, category, difficulty);
   const mixed = [...ours, ...fetched];
   if (mixed.length >= count) return { questions: shuffle(mixed).slice(0, count), source: fetched.length ? 'mixed' : 'fallback' };
-  for (const q of mixed) seen.add(q.question);
-  const topUp = pickFallback(count - mixed.length, category, difficulty, seen);
+  const topUp = pickFallback(count - mixed.length, category, difficulty, new Set([...mixed.map((q) => q.question)]), seen);
   return { questions: shuffle([...mixed, ...topUp]), source: fetched.length ? 'mixed' : 'fallback' };
 }
 
