@@ -33,10 +33,10 @@ app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.get('/api/questions', async (req, res) => {
   const amount = Number(req.query.amount);
   const category = Number(req.query.category ?? 0);
-  const difficulty = String(req.query.difficulty ?? 'any') as Difficulty;
+  const difficulty = String(req.query.difficulty ?? 'chill') as Difficulty;
   const count = (SCORING.QUESTION_COUNTS as readonly number[]).includes(amount) ? amount : 10;
   const cat = CATEGORIES.some((c) => c.id === category) ? category : 0;
-  const diff = DIFFICULTIES.includes(difficulty) ? difficulty : 'any';
+  const diff = DIFFICULTIES.includes(difficulty) ? difficulty : 'chill';
   const result = await loadQuestions(count, cat, diff, OPENTDB_URL);
   res.json(result);
 });

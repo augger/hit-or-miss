@@ -53,6 +53,8 @@ function cleanLook(raw: unknown): PlayerLook {
     color: idx(l.color, LOOKS.COLORS.length),
     skin: idx(l.skin, LOOKS.SKINS.length),
     hat: LOOKS.HATS.includes(l.hat as never) ? (l.hat as PlayerLook['hat']) : 'none',
+    hair: idx(l.hair, LOOKS.HAIRS.length),
+    build: LOOKS.BUILDS.includes(l.build as never) ? (l.build as PlayerLook['build']) : 'guy',
   };
 }
 
@@ -69,7 +71,7 @@ function cleanSettings(raw: Partial<GameSettings>, prev: GameSettings): GameSett
 export class Room {
   hostId = '';
   phase: RoomPhase = 'lobby';
-  settings: GameSettings = { category: 0, difficulty: 'any', count: 10 };
+  settings: GameSettings = { category: 0, difficulty: 'chill', count: 10 };
   players = new Map<string, Player>();
   questions: Question[] = [];
   questionSource = '';
