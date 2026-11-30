@@ -8,7 +8,7 @@ import type { CharEvent } from './character/Character';
 
 export type SfxName =
   | 'inhale' | 'exhale' | 'bigExhale' | 'cough' | 'correct' | 'wrong'
-  | 'tierUp' | 'astral' | 'tick' | 'tap' | 'join' | 'go';
+  | 'tierUp' | 'astral' | 'tick' | 'tap' | 'join' | 'go' | 'flick' | 'bubble' | 'greenOut';
 
 class Sfx {
   private ctx: AudioContext | null = null;
@@ -86,6 +86,19 @@ class Sfx {
         break;
       case 'tick':
         this.tone(t, 0.04, 'square', 880, 880, 0.08);
+        break;
+      case 'flick': // lighter: scratch then whoosh
+        this.noiseSweep(t, 0.06, 'highpass', 4000, 3000, 0.4, 0.1, 0.001);
+        this.noiseSweep(t + 0.08, 0.3, 'bandpass', 900, 1400, 0.05, 0.15, 0.001);
+        break;
+      case 'bubble': // bong gurgle
+        for (let i = 0; i < 12; i++) {
+          const f = 180 + Math.random() * 260;
+          this.tone(t + i * 0.08 + Math.random() * 0.03, 0.05, 'sine', f, f * 1.8, 0.12);
+        }
+        break;
+      case 'greenOut': // woozy descending wobble
+        for (let i = 0; i < 4; i++) this.tone(t + i * 0.22, 0.3, 'triangle', 330 - i * 40, 280 - i * 40, 0.1);
         break;
       case 'tap':
         this.tone(t, 0.05, 'square', 660, 990, 0.08);
@@ -179,9 +192,10 @@ export function initAudio() {
 
 /** Sounds for *your* character's animation events. */
 export function charSound(e: CharEvent) {
-  if (e.type === 'inhale') sfx.play('inhale');
+  if (e.type === 'light') sfx.play('flick');
+  else if (e.type === 'inhale') sfx.play(e.bong ? 'bubble' : 'inhale');
   else if (e.type === 'exhale') sfx.play(e.big ? 'bigExhale' : 'exhale');
   else if (e.type === 'cough') sfx.play('cough');
   else if (e.type === 'astral') sfx.play('astral');
-  else if (e.type === 'meter' && e.tier > e.prevTier) sfx.play('tierUp');
+  else if (e.type === 'meter' && e.tier > e.prevTier) sfx.play(e.tier === 5 ? 'greenOut' : 'tierUp');
 }

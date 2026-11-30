@@ -7,7 +7,8 @@
  *   2    + smoke rings
  *   3    + lava-lamp color blobs
  *   4    + floating eyes that watch your cursor, bobbing mushrooms
- *   5    + hyperspace warp, rainbow shockwaves, orbiting planets,
+ *   5    Greened Out: sickly green spiral, swaying fog, pulsing vignette
+ *   6    Astral: hyperspace warp, rainbow shockwaves, orbiting planets,
  *          spinning kaleidoscope rays and a giant third eye
  *
  * Front layer (over the UI, never blocks clicks): confetti bursts and
@@ -115,7 +116,34 @@ function drawBack(dt: number, tr: number) {
   const cy = H / 2;
 
   // ---- Astral: kaleidoscope rays + shockwave rings behind everything ----
-  if (tr >= 5 && !reduced) {
+  // ---- Greened out: slow nauseous spiral + green fog ----
+  if (tr === 5) {
+    const arms = 5;
+    const rot = t * 0.35;
+    for (let i = 0; i < arms; i++) {
+      c.globalAlpha = 0.1;
+      c.strokeStyle = i % 2 ? '#7bd36a' : '#3f8a35';
+      c.lineWidth = 6;
+      c.beginPath();
+      for (let k = 0; k < 60; k++) {
+        const r = k * Math.max(W, H) * 0.012;
+        const a = rot + (i / arms) * Math.PI * 2 + k * 0.12;
+        const x = cx + Math.cos(a) * r;
+        const y = cy + Math.sin(a) * r * 0.8;
+        if (k === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.stroke();
+    }
+    const v = c.createRadialGradient(cx, cy, Math.min(W, H) * 0.25, cx, cy, Math.max(W, H) * 0.7);
+    v.addColorStop(0, 'rgba(40, 90, 30, 0)');
+    v.addColorStop(1, `rgba(40, 110, 30, ${0.35 + Math.sin(t * 1.8) * 0.12})`);
+    c.globalAlpha = 1;
+    c.fillStyle = v;
+    c.fillRect(0, 0, W, H);
+  }
+
+  if (tr >= 6 && !reduced) {
     const rays = 12;
     const rot = t * 0.25;
     const len = Math.hypot(W, H);
@@ -163,14 +191,14 @@ function drawBack(dt: number, tr: number) {
     if (b.y < -b.r || b.y > H + b.r) b.vy *= -1;
     const r = b.r * (1 + Math.sin(t * 0.7 + b.hue) * 0.15);
     c.globalAlpha = tr >= 5 ? 0.2 : 0.13;
-    c.fillStyle = `hsl(${(b.hue + t * (tr >= 4 ? 30 : 12)) % 360} 90% 55%)`;
+    c.fillStyle = tr === 5 ? `hsl(${100 + (b.hue % 40)} 60% 40%)` : `hsl(${(b.hue + t * (tr >= 4 ? 30 : 12)) % 360} 90% 55%)`;
     c.beginPath();
     c.arc(b.x, b.y, r, 0, Math.PI * 2);
     c.fill();
   }
 
   // ---- Stars (warp speed at astral) ----
-  const warp = tr >= 5 && !reduced;
+  const warp = tr >= 6 && !reduced;
   for (const s of stars) {
     if (warp) {
       // Fly outward from the center, leaving streaks
@@ -207,14 +235,14 @@ function drawBack(dt: number, tr: number) {
   }
 
   // ---- Smoke puffs and rings rising from the bottom ----
-  const rate = [0.4, 0.9, 1.6, 2.2, 2.8, 3.5][tr] ?? 0.4;
+  const rate = [0.4, 0.9, 1.6, 2.2, 2.8, 3.2, 3.5][tr] ?? 0.4;
   puffTimer -= dt * (reduced ? 0.3 : 1);
   if (puffTimer <= 0) {
     puffTimer = 1 / rate;
     const ring = tr >= 2 && Math.random() < 0.35;
     puffs.push({
       x: rand(0, W), y: H + 8, vx: rand(-2, 2), vy: rand(-9, -4), r: ring ? rand(4, 7) : rand(3, 8),
-      age: 0, life: rand(6, 11), color: tr >= 5 ? pick(NEON) : pick(SMOKE), ring,
+      age: 0, life: rand(6, 11), color: tr >= 6 ? pick(NEON) : tr === 5 ? pick(['#bde0ae', '#7bd36a', '#d4eccb']) : pick(SMOKE), ring,
     });
   }
   for (const p of puffs) {
@@ -240,7 +268,7 @@ function drawBack(dt: number, tr: number) {
   prune(puffs);
 
   // ---- Floating eyes + mushrooms (cooked+) ----
-  const wantFloat = tr >= 4 ? (tr === 4 ? 4 : 8) : 0;
+  const wantFloat = tr >= 4 ? (tr === 6 ? 8 : 4) : 0;
   while (floaters.length < wantFloat) {
     const left = Math.random() < 0.5;
     floaters.push({
@@ -264,7 +292,7 @@ function drawBack(dt: number, tr: number) {
   }
 
   // ---- Astral: orbiting planets + giant third eye ----
-  if (tr >= 5) {
+  if (tr >= 6) {
     const R = Math.min(W, H) * 0.42;
     for (let i = 0; i < 3; i++) {
       const a = t * (0.25 + i * 0.12) + (i * Math.PI * 2) / 3;

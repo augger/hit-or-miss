@@ -67,6 +67,7 @@ export const store = {
       hat: LOOKS.HATS.includes(l.hat as never) ? (l.hat as PlayerLook['hat']) : 'beanie',
       hair: typeof l.hair === 'number' && l.hair < LOOKS.HAIRS.length ? l.hair : 0,
       build: LOOKS.BUILDS.includes(l.build as never) ? (l.build as PlayerLook['build']) : 'guy',
+      piece: LOOKS.PIECES.includes(l.piece as never) ? (l.piece as PlayerLook['piece']) : 'joint',
     };
   },
   setLook: (l: PlayerLook) => write(KEYS.look, l),

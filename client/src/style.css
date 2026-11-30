@@ -502,13 +502,13 @@ body[data-tier='4']::before {
   animation: huecycle 7s linear infinite;
 }
 /* Astral Plane: full psychedelic swirl */
-body[data-tier='5']::before {
+body[data-tier='6']::before {
   opacity: 0.5;
   background: conic-gradient(from 0deg, #ff6ec7, #ffd23f, #39ff14, #3fd0ff, #b388ff, #ff6ec7);
   animation: spin 18s linear infinite, huecycle 5s linear infinite;
 }
 body[data-tier='4'] #app { animation: wobble 5s ease-in-out infinite; }
-body[data-tier='5'] #app { animation: wobble 3.5s ease-in-out infinite; }
+body[data-tier='6'] #app { animation: wobble 3.5s ease-in-out infinite; }
 
 .astral-splash {
   position: fixed;
@@ -573,7 +573,7 @@ body[data-tier='5'] #app { animation: wobble 3.5s ease-in-out infinite; }
 body[data-tier='2'] .game .answer:not(:disabled) { animation: drift2 3.4s ease-in-out infinite; }
 body[data-tier='3'] .game .answer:not(:disabled) { animation: drift3 3.8s ease-in-out infinite; }
 body[data-tier='4'] .game .answer:not(:disabled) { animation: drift4 2.9s ease-in-out infinite; }
-body[data-tier='5'] .game .answer:not(:disabled) { animation: drift5 2.2s ease-in-out infinite, huecycle 3s linear infinite; }
+body[data-tier='6'] .game .answer:not(:disabled) { animation: drift5 2.2s ease-in-out infinite, huecycle 3s linear infinite; }
 body[data-tier] .game .answer:nth-child(2):not(:disabled) { animation-delay: -0.9s, -0.7s; }
 body[data-tier] .game .answer:nth-child(3):not(:disabled) { animation-delay: -1.7s, -1.4s; }
 body[data-tier] .game .answer:nth-child(4):not(:disabled) { animation-delay: -2.4s, -2.1s; }
@@ -595,28 +595,28 @@ body[data-tier] .game .answer:nth-child(4):not(:disabled) { animation-delay: -2.
 }
 
 body[data-tier='4'] .game .q-text { animation: textwave 3.6s ease-in-out infinite; }
-body[data-tier='5'] .game .q-text { animation: textwave 2.2s ease-in-out infinite; }
-body[data-tier='5'] .game .question-card { animation: qtilt 3.4s ease-in-out infinite, huecycle 4s linear infinite; }
-body[data-tier='5'] .game .timer-fill { background: linear-gradient(90deg, #ff6ec7, #ffd23f, #39ff14, #3fd0ff, #b388ff); animation: huecycle 1.5s linear infinite; }
-body[data-tier='5'] .hud-score b { color: #fff; text-shadow: calc(var(--s) * 2px) calc(var(--s) * 2px) 0 #ff6ec7, calc(var(--s) * -2px) calc(var(--s) * -2px) 0 #3fd0ff; }
+body[data-tier='6'] .game .q-text { animation: textwave 2.2s ease-in-out infinite; }
+body[data-tier='6'] .game .question-card { animation: qtilt 3.4s ease-in-out infinite, huecycle 4s linear infinite; }
+body[data-tier='6'] .game .timer-fill { background: linear-gradient(90deg, #ff6ec7, #ffd23f, #39ff14, #3fd0ff, #b388ff); animation: huecycle 1.5s linear infinite; }
+body[data-tier='6'] .hud-score b { color: #fff; text-shadow: calc(var(--s) * 2px) calc(var(--s) * 2px) 0 #ff6ec7, calc(var(--s) * -2px) calc(var(--s) * -2px) 0 #3fd0ff; }
 @keyframes textwave { 0%, 100% { transform: skewX(-3deg) translateX(calc(var(--s) * -2px)); } 50% { transform: skewX(3deg) translateX(calc(var(--s) * 2px)); } }
 @keyframes qtilt { 0%, 100% { transform: rotate(-1.2deg) scale(1); } 50% { transform: rotate(1.2deg) scale(1.02); } }
 
 /* Character glow when cooked, rainbow aura at astral */
 .char-card[data-tier='4'] .char-canvas { box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 #000, 0 0 calc(var(--s) * 16px) calc(var(--s) * 3px) rgba(255, 110, 199, 0.55); }
-.char-card[data-tier='5'] .char-canvas { border-color: #fff; animation: aura 1.6s linear infinite; }
+.char-card[data-tier='6'] .char-canvas { border-color: #fff; animation: aura 1.6s linear infinite; }
 @keyframes aura {
   0%, 100% { box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 #000, 0 0 calc(var(--s) * 22px) calc(var(--s) * 6px) #ff6ec7; }
   25% { box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 #000, 0 0 calc(var(--s) * 22px) calc(var(--s) * 6px) #ffd23f; }
   50% { box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 #000, 0 0 calc(var(--s) * 22px) calc(var(--s) * 6px) #39ff14; }
   75% { box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 #000, 0 0 calc(var(--s) * 22px) calc(var(--s) * 6px) #3fd0ff; }
 }
-body[data-tier='5'] #app { animation: wobble5 3.2s ease-in-out infinite; }
+body[data-tier='6'] #app { animation: wobble5 3.2s ease-in-out infinite; }
 @keyframes wobble5 {
   0%, 100% { transform: rotate(-1deg) skewX(1deg) scale(1); }
   50% { transform: rotate(1deg) skewX(-1deg) scale(1.01); }
 }
-body[data-tier='5']::before { opacity: 0.6; animation: spin 10s linear infinite, huecycle 3s linear infinite; }
+body[data-tier='6']::before { opacity: 0.6; animation: spin 10s linear infinite, huecycle 3s linear infinite; }
 
 /* ---------- Big screens: side-by-side layout ---------- */
 body.wide #app { max-width: calc(var(--s) * 1100px); padding: calc(var(--s) * 14px) calc(var(--s) * 24px) calc(var(--s) * 20px); }
@@ -679,5 +679,43 @@ body.wide:has(.game) { overflow-y: clip; }
 body.wide .answer { min-height: calc(var(--s) * 112px); font-size: calc(var(--s) * 14px); }
 body.wide .q-text { font-size: calc(var(--s) * 18px); }
 @media (max-width: 600px) {
-  body[data-tier='5'] .game .answer:not(:disabled) { animation: drift4 2.2s ease-in-out infinite, huecycle 3s linear infinite; }
+  body[data-tier='6'] .game .answer:not(:disabled) { animation: drift4 2.2s ease-in-out infinite, huecycle 3s linear infinite; }
 }
+
+/* ---------- Greened Out (tier 5): seasick ---------- */
+body[data-tier='5']::before {
+  opacity: 0.55;
+  background: radial-gradient(circle at 50% 50%, #2f6a25 0, transparent 45%), radial-gradient(circle at 30% 70%, #1f4a1a 0, transparent 35%);
+  animation: spin 40s linear infinite;
+}
+body[data-tier='5'] #app { animation: seasick 4.5s ease-in-out infinite; }
+body[data-tier='5'] .game .answer:not(:disabled) { animation: seasickAns 3s ease-in-out infinite; filter: saturate(0.7) hue-rotate(40deg); }
+body[data-tier='5'] .game .q-text { animation: textwave 3s ease-in-out infinite; filter: blur(calc(var(--s) * 0.4px)); }
+body[data-tier='5'] .game .question-card { border-color: #7bd36a; }
+body[data-tier='5'] .game .timer-fill { background: #7bd36a; box-shadow: 0 0 calc(var(--s) * 10px) #7bd36a; }
+.char-card[data-tier='5'] .char-canvas { border-color: #7bd36a; box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 #000, 0 0 calc(var(--s) * 18px) calc(var(--s) * 4px) rgba(123, 211, 106, 0.6); }
+@keyframes seasick {
+  0%, 100% { transform: rotate(-1.5deg) translateY(0); }
+  50% { transform: rotate(1.5deg) translateY(calc(var(--s) * 6px)); }
+}
+@keyframes seasickAns {
+  0%, 100% { transform: translate(calc(var(--s) * -10px), calc(var(--s) * 4px)) rotate(-4deg); }
+  50% { transform: translate(calc(var(--s) * 10px), calc(var(--s) * -4px)) rotate(4deg); }
+}
+@media (max-width: 600px) {
+  body[data-tier='5'] .game .answer:not(:disabled) { animation: drift3 3s ease-in-out infinite; }
+}
+
+/* Credit line */
+.credit { text-align: center; margin: 0; font-size: calc(var(--s) * 9px); color: var(--green); text-shadow: 0 0 calc(var(--s) * 8px) rgba(57, 255, 20, 0.5); letter-spacing: calc(var(--s) * 1px); }
+body.wide .credit { font-size: calc(var(--s) * 10px); }
+
+/* Home: compact two-column customizer on big screens */
+body.wide .customize { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--s) * 16px); grid-template-areas: 'name build' 'hoodie hoodie' 'hair hair' 'skin skin' 'hat piece'; }
+body.wide .customize .field { margin-bottom: calc(var(--s) * 8px); }
+body.wide .f-name { grid-area: name; } body.wide .f-build { grid-area: build; } body.wide .f-hoodie { grid-area: hoodie; }
+body.wide .f-skin { grid-area: skin; } body.wide .f-hair { grid-area: hair; } body.wide .f-hat { grid-area: hat; } body.wide .f-piece { grid-area: piece; }
+body.wide .customize .swatch { width: calc(var(--s) * 32px); height: calc(var(--s) * 32px); }
+body.wide .home .logo { font-size: calc(var(--s) * 50px); margin-top: 0; }
+body.wide .home .credit { margin-top: calc(var(--s) * -8px); }
+.credit { margin-top: -6px; }
