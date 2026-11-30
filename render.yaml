@@ -1,0 +1,12 @@
+# Render Blueprint: New > Blueprint > pick this repo, and Render does the rest.
+services:
+  - type: web
+    name: hit-or-miss
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
