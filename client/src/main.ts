@@ -8,6 +8,7 @@ import './style.css';
 import { show } from './router';
 import { store } from './storage';
 import { initAudio, sfx } from './audio';
+import { startFx } from './bgfx';
 import { ageGateScreen } from './screens/ageGate';
 import { galleryScreen } from './screens/gallery';
 import { homeScreen } from './screens/home';
@@ -19,6 +20,23 @@ hooks.host = () => void hostParty();
 hooks.join = (code?: string) => show(joinScreen(code ?? ''));
 
 initAudio();
+startFx();
+
+/**
+ * Scale the whole UI to the screen. Everything in style.css is sized as
+ * calc(var(--s) * Npx), so one number grows the game on big screens.
+ * "wide" switches to the side-by-side layout on laptops / monitors / TVs.
+ */
+function fitScreen() {
+  const w = innerWidth;
+  const h = innerHeight;
+  const wide = w >= 900 && w / h >= 1.2;
+  document.body.classList.toggle('wide', wide);
+  const s = wide ? Math.min(w / 1100, h / 690) : Math.min(w / 600, h / 900);
+  document.documentElement.style.setProperty('--s', Math.max(1, Math.min(2.4, s)).toFixed(3));
+}
+fitScreen();
+addEventListener('resize', fitScreen);
 if (import.meta.env.DEV) (window as unknown as { __sfx: unknown }).__sfx = sfx;
 
 async function start() {

@@ -65,6 +65,8 @@ export const store = {
       color: typeof l.color === 'number' && l.color < LOOKS.COLORS.length ? l.color : Math.floor(Math.random() * LOOKS.COLORS.length),
       skin: typeof l.skin === 'number' && l.skin < LOOKS.SKINS.length ? l.skin : 0,
       hat: LOOKS.HATS.includes(l.hat as never) ? (l.hat as PlayerLook['hat']) : 'beanie',
+      hair: typeof l.hair === 'number' && l.hair < LOOKS.HAIRS.length ? l.hair : 0,
+      build: LOOKS.BUILDS.includes(l.build as never) ? (l.build as PlayerLook['build']) : 'guy',
     };
   },
   setLook: (l: PlayerLook) => write(KEYS.look, l),
