@@ -1,5 +1,5 @@
 /** Title screen: customize your character, pick solo or party. */
-import { LOOKS, ROOMS } from '../../../shared/config';
+import { HAT_LABELS, LOOKS, ROOMS } from '../../../shared/config';
 import { tierFor } from '../../../shared/scoring';
 import type { PlayerLook } from '../../../shared/types';
 import { CharacterCard } from '../character/card';
@@ -9,10 +9,6 @@ import { $, $$, esc } from '../ui';
 import { soloSetupScreen } from './solo';
 import { hooks } from './hooks';
 import { charSound, sfx } from '../audio';
-
-const HAT_LABELS: Record<PlayerLook['hat'], string> = {
-  none: 'No hat', beanie: 'Beanie', cap: 'Cap', bucket: 'Bucket', headband: 'Headband', wizard: 'Wizard', flowers: 'Flowers',
-};
 
 export function homeScreen(app: HTMLElement) {
   const look = store.look();
@@ -27,11 +23,17 @@ export function homeScreen(app: HTMLElement) {
         <label class="field"><span>Nickname</span>
           <input class="name-input" maxlength="${ROOMS.NAME_MAX_LENGTH}" placeholder="Your name" autocomplete="off" value="${esc(store.name())}" />
         </label>
+        <div class="field"><span>Character</span>
+          <div class="seg seg-build">${LOOKS.BUILDS.map((b) => `<button type="button" data-v="${b}">${b === 'guy' ? 'Guy' : 'Girl'}</button>`).join('')}</div>
+        </div>
         <div class="field"><span>Hoodie</span>
           <div class="swatches colors">${LOOKS.COLORS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hoodie color ${i + 1}"></button>`).join('')}</div>
         </div>
         <div class="field"><span>Skin</span>
           <div class="swatches skins">${LOOKS.SKINS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Skin tone ${i + 1}"></button>`).join('')}</div>
+        </div>
+        <div class="field"><span>Hair</span>
+          <div class="swatches hairs">${LOOKS.HAIRS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hair color ${i + 1}"></button>`).join('')}</div>
         </div>
         <div class="field"><span>Hat</span>
           <div class="cycler">
@@ -58,6 +60,8 @@ export function homeScreen(app: HTMLElement) {
     sfx.play('tap');
     $$('.colors .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.color));
     $$('.skins .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.skin));
+    $$('.hairs .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.hair));
+    $$('.seg-build button', app).forEach((b) => b.classList.toggle('on', b.dataset.v === look.build));
     $('.hat-name', app).textContent = HAT_LABELS[look.hat];
     card.character.setLook(look);
     store.setLook(look);
@@ -69,6 +73,14 @@ export function homeScreen(app: HTMLElement) {
   $('.skins', app).addEventListener('click', (e) => {
     const i = (e.target as HTMLElement).closest<HTMLElement>('.swatch')?.dataset.i;
     if (i !== undefined) { look.skin = Number(i); sync(); }
+  });
+  $('.hairs', app).addEventListener('click', (e) => {
+    const i = (e.target as HTMLElement).closest<HTMLElement>('.swatch')?.dataset.i;
+    if (i !== undefined) { look.hair = Number(i); sync(); }
+  });
+  $('.seg-build', app).addEventListener('click', (e) => {
+    const v = (e.target as HTMLElement).closest<HTMLElement>('button')?.dataset.v;
+    if (v) { look.build = v as PlayerLook['build']; sync(); }
   });
   const cycleHat = (dir: number) => {
     const i = LOOKS.HATS.indexOf(look.hat);

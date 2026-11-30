@@ -1,5 +1,5 @@
 /** Category / difficulty / question-count picker (solo setup + host lobby). */
-import { CATEGORIES, DIFFICULTIES, SCORING } from '../../../shared/config';
+import { CATEGORIES, DIFFICULTIES, DIFFICULTY_INFO, SCORING } from '../../../shared/config';
 import type { GameSettings } from '../../../shared/types';
 import { $, $$ } from '../ui';
 
@@ -14,7 +14,7 @@ export function settingsForm(initial: GameSettings, onChange: (s: GameSettings) 
       </select>
     </label>
     <div class="field"><span>Difficulty</span>
-      <div class="seg seg-diff">${DIFFICULTIES.map((d) => `<button type="button" data-v="${d}" ${editable ? '' : 'disabled'}>${d}</button>`).join('')}</div>
+      <div class="seg seg-diff">${DIFFICULTIES.map((d) => `<button type="button" data-v="${d}" ${editable ? '' : 'disabled'}>${DIFFICULTY_INFO[d].label}</button>`).join('')}</div>
     </div>
     <div class="field"><span>Questions</span>
       <div class="seg seg-count">${SCORING.QUESTION_COUNTS.map((n) => `<button type="button" data-v="${n}" ${editable ? '' : 'disabled'}>${n}</button>`).join('')}</div>
@@ -56,4 +56,4 @@ export function settingsForm(initial: GameSettings, onChange: (s: GameSettings) 
   };
 }
 
-export const DEFAULT_SETTINGS: GameSettings = { category: 0, difficulty: 'any', count: 10 };
+export const DEFAULT_SETTINGS: GameSettings = { category: 0, difficulty: 'chill', count: 10 };

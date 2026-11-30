@@ -7,7 +7,8 @@ import { TIMING } from '../../../shared/config';
 import type { PlayerLook, PublicQuestion } from '../../../shared/types';
 import { CharacterCard } from '../character/card';
 import { $, $$, replayClass } from '../ui';
-import { charSound } from '../audio';
+import { charSound, sfx } from '../audio';
+import { burstFrom } from '../bgfx';
 
 export interface GameViewOptions {
   look: PlayerLook;
@@ -36,6 +37,7 @@ export class GameView {
   private locked = true;
   private overlayEl: HTMLElement;
   private wakeLock: { release(): Promise<void> } | null = null;
+  private shuffleTimer = 0;
 
   constructor(app: HTMLElement, private opts: GameViewOptions) {
     this.el = document.createElement('section');
@@ -107,9 +109,12 @@ export class GameView {
     $$<HTMLButtonElement>('.answer', this.el).forEach((b, i) => {
       b.className = 'answer';
       b.disabled = false;
+      b.style.order = '';
+      b.style.translate = '';
       $('.label', b).textContent = q.answers[i] ?? '';
     });
     this.locked = false;
+    this.scheduleShuffle();
     this.setStatus('');
     this.startTimer(remainingMs, durationMs);
   }
@@ -117,6 +122,7 @@ export class GameView {
   /** Mark the player's pick and stop accepting taps. */
   lock(choice: number | null) {
     this.locked = true;
+    clearTimeout(this.shuffleTimer);
     $$<HTMLButtonElement>('.answer', this.el).forEach((b, i) => {
       b.disabled = true;
       if (i === choice) b.classList.add('picked');
@@ -131,7 +137,10 @@ export class GameView {
     this.lock(null);
     $$<HTMLButtonElement>('.answer', this.el).forEach((b, i) => {
       b.classList.remove('picked');
-      if (i === correctIndex) b.classList.add('correct');
+      if (i === correctIndex) {
+        b.classList.add('correct');
+        if (myChoice === correctIndex) burstFrom(b, 46);
+      }
       else if (i === myChoice) b.classList.add('wrong');
       else b.classList.add('dim');
     });
@@ -168,11 +177,13 @@ export class GameView {
   /** Clear question area (between rounds / during get-ready). */
   clearQuestion(text = '') {
     this.stopTimer();
+    clearTimeout(this.shuffleTimer);
     $('.q-meta', this.el).textContent = '';
     $('.q-text', this.el).innerHTML = text;
     $$<HTMLButtonElement>('.answer', this.el).forEach((b) => {
       b.className = 'answer blank';
       b.disabled = true;
+      b.style.order = '';
       $('.label', b).textContent = '';
     });
     this.timerFill.style.width = '100%';
@@ -231,7 +242,45 @@ export class GameView {
     }
   }
 
+  // ---------- Too high to read: answers swap places ----------
+
+  /** At Cooked the answers occasionally trade places; at Astral they won't sit still. */
+  private scheduleShuffle() {
+    clearTimeout(this.shuffleTimer);
+    const tier = Number(document.body.dataset.tier ?? 0);
+    const every = tier >= 5 ? 2600 : tier === 4 ? 4500 : 0;
+    this.shuffleTimer = window.setTimeout(() => {
+      if (this.locked) return;
+      if (every) this.shuffleAnswers();
+      this.scheduleShuffle();
+    }, every ? every * (0.75 + Math.random() * 0.5) : 1000);
+  }
+
+  private shuffleAnswers() {
+    const btns = $$<HTMLButtonElement>('.answer', this.el);
+    const before = btns.map((b) => b.getBoundingClientRect());
+    // Random new order that actually moves at least two buttons.
+    let order = [0, 1, 2, 3];
+    while (order.every((v, i) => String(v) === (btns[i].style.order || String(i)))) {
+      order = [...order].sort(() => Math.random() - 0.5);
+    }
+    btns.forEach((b, i) => (b.style.order = String(order[i])));
+    // FLIP: jump back to the old spot, then glide to the new one.
+    btns.forEach((b, i) => {
+      const after = b.getBoundingClientRect();
+      b.style.transition = 'none';
+      b.style.translate = `${before[i].left - after.left}px ${before[i].top - after.top}px`;
+    });
+    void this.el.offsetWidth;
+    btns.forEach((b) => {
+      b.style.transition = 'translate 0.55s cubic-bezier(0.5, 1.5, 0.4, 1)';
+      b.style.translate = '0px 0px';
+    });
+    sfx.play('tap');
+  }
+
   destroy() {
+    clearTimeout(this.shuffleTimer);
     void this.wakeLock?.release().catch(() => {});
     this.wakeLock = null;
     this.stopTimer();
