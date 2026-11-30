@@ -1,0 +1,95 @@
+/** Title screen: customize your character, pick solo or party. */
+import { LOOKS, ROOMS } from '../../../shared/config';
+import { tierFor } from '../../../shared/scoring';
+import type { PlayerLook } from '../../../shared/types';
+import { CharacterCard } from '../character/card';
+import { show } from '../router';
+import { store } from '../storage';
+import { $, $$, esc } from '../ui';
+import { soloSetupScreen } from './solo';
+import { hooks } from './hooks';
+import { charSound, sfx } from '../audio';
+
+const HAT_LABELS: Record<PlayerLook['hat'], string> = {
+  none: 'No hat', beanie: 'Beanie', cap: 'Cap', bucket: 'Bucket', headband: 'Headband', wizard: 'Wizard', flowers: 'Flowers',
+};
+
+export function homeScreen(app: HTMLElement) {
+  const look = store.look();
+  const best = store.best();
+  app.className = 'home';
+  app.innerHTML = `
+    <h1 class="logo"><span class="l1">HIT</span><span class="l2">or</span><span class="l3">MISS</span></h1>
+    <p class="tagline">trivia that hits different</p>
+    <div class="home-grid">
+      <div class="preview"></div>
+      <div class="customize panel">
+        <label class="field"><span>Nickname</span>
+          <input class="name-input" maxlength="${ROOMS.NAME_MAX_LENGTH}" placeholder="Your name" autocomplete="off" value="${esc(store.name())}" />
+        </label>
+        <div class="field"><span>Hoodie</span>
+          <div class="swatches colors">${LOOKS.COLORS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hoodie color ${i + 1}"></button>`).join('')}</div>
+        </div>
+        <div class="field"><span>Skin</span>
+          <div class="swatches skins">${LOOKS.SKINS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Skin tone ${i + 1}"></button>`).join('')}</div>
+        </div>
+        <div class="field"><span>Hat</span>
+          <div class="cycler">
+            <button type="button" class="btn small prev" aria-label="Previous hat">&lt;</button>
+            <span class="hat-name"></span>
+            <button type="button" class="btn small next" aria-label="Next hat">&gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="btn big green solo-btn">SOLO</button>
+      <button class="btn big purple host-btn">HOST PARTY</button>
+      <button class="btn big pink join-btn">JOIN PARTY</button>
+    </div>
+    <p class="best">${best ? `HIGH SCORE <b>${best.score}</b> · PEAK <b style="color:${tierFor(best.peakMeter).color}">${tierFor(best.peakMeter).name}</b>` : 'No high score yet. Go get lifted.'}</p>
+    <p class="fineprint">Fictional cartoon. Not an endorsement. Play responsibly.</p>`;
+
+  const card = new CharacterCard(look, { size: 'big', meter: 0 });
+  card.listeners.push(charSound);
+  $('.preview', app).appendChild(card.el);
+
+  const sync = () => {
+    sfx.play('tap');
+    $$('.colors .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.color));
+    $$('.skins .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.skin));
+    $('.hat-name', app).textContent = HAT_LABELS[look.hat];
+    card.character.setLook(look);
+    store.setLook(look);
+  };
+  $('.colors', app).addEventListener('click', (e) => {
+    const i = (e.target as HTMLElement).closest<HTMLElement>('.swatch')?.dataset.i;
+    if (i !== undefined) { look.color = Number(i); sync(); }
+  });
+  $('.skins', app).addEventListener('click', (e) => {
+    const i = (e.target as HTMLElement).closest<HTMLElement>('.swatch')?.dataset.i;
+    if (i !== undefined) { look.skin = Number(i); sync(); }
+  });
+  const cycleHat = (dir: number) => {
+    const i = LOOKS.HATS.indexOf(look.hat);
+    look.hat = LOOKS.HATS[(i + dir + LOOKS.HATS.length) % LOOKS.HATS.length];
+    sync();
+  };
+  $('.prev', app).addEventListener('click', () => cycleHat(-1));
+  $('.next', app).addEventListener('click', () => cycleHat(1));
+  sync();
+
+  const nameInput = $<HTMLInputElement>('.name-input', app);
+  nameInput.addEventListener('input', () => store.setName(nameInput.value.trim()));
+
+  // Tapping your character on the home screen makes him take a hit (because why not).
+  card.el.addEventListener('click', () => {
+    if (!card.character.busy) card.character.hit(card.character.meter);
+  });
+
+  $('.solo-btn', app).addEventListener('click', () => show(soloSetupScreen));
+  $('.host-btn', app).addEventListener('click', () => hooks.host());
+  $('.join-btn', app).addEventListener('click', () => hooks.join());
+
+  return () => card.destroy();
+}

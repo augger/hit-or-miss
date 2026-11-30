@@ -1,0 +1,243 @@
+/**
+ * The in-game screen: HUD, your character, timer, question and answers.
+ * Solo and multiplayer both drive this same view; it doesn't know the
+ * rules, it just displays what it's told and reports taps.
+ */
+import { TIMING } from '../../../shared/config';
+import type { PlayerLook, PublicQuestion } from '../../../shared/types';
+import { CharacterCard } from '../character/card';
+import { $, $$, replayClass } from '../ui';
+import { charSound } from '../audio';
+
+export interface GameViewOptions {
+  look: PlayerLook;
+  meter: number;
+  multiplayer?: boolean;
+  onAnswer: (choice: number) => void;
+  /** Solo: called once when the timer runs out. */
+  onTimeout?: () => void;
+  /** Called once per second during the warning window (for tick sounds). */
+  onTick?: (secondsLeft: number) => void;
+}
+
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+export class GameView {
+  el: HTMLElement;
+  card: CharacterCard;
+  private answersEl: HTMLElement;
+  private timerFill: HTMLElement;
+  private timerNum: HTMLElement;
+  private raf = 0;
+  private deadline = 0;
+  private duration = 1;
+  private timedOut = false;
+  private lastTick = -1;
+  private locked = true;
+  private overlayEl: HTMLElement;
+  private wakeLock: { release(): Promise<void> } | null = null;
+
+  constructor(app: HTMLElement, private opts: GameViewOptions) {
+    this.el = document.createElement('section');
+    this.el.className = `game ${opts.multiplayer ? 'mp' : 'solo'}`;
+    this.el.innerHTML = `
+      <header class="hud">
+        <div class="hud-q">Q<b class="q-num">1</b>/<span class="q-total">10</span></div>
+        <div class="hud-score"><b class="score">0</b><small>PTS</small></div>
+        <div class="hud-streak" hidden>STREAK x<b class="streak">0</b></div>
+      </header>
+      <div class="stage">
+        <div class="stage-char"></div>
+        ${opts.multiplayer ? '<div class="minis" aria-label="Players"></div>' : ''}
+        <div class="banner" aria-live="polite"></div>
+      </div>
+      <div class="timer"><div class="timer-fill"></div><span class="timer-num"></span></div>
+      <div class="question-card">
+        <div class="q-meta"></div>
+        <div class="q-text"></div>
+      </div>
+      <div class="answers">
+        ${LETTERS.map((l, i) => `<button class="answer" data-i="${i}" disabled><span class="letter">${l}</span><span class="label"></span></button>`).join('')}
+      </div>
+      <div class="status"></div>`;
+    app.appendChild(this.el);
+    // Overlay lives on <body> so the "cooked" screen wobble can't displace it.
+    this.overlayEl = document.createElement('div');
+    this.overlayEl.className = 'overlay';
+    this.overlayEl.hidden = true;
+    document.body.appendChild(this.overlayEl);
+
+    this.card = new CharacterCard(opts.look, { size: 'big', meter: opts.meter, own: true });
+    this.card.listeners.push(charSound);
+    $('.stage-char', this.el).appendChild(this.card.el);
+    this.answersEl = $('.answers', this.el);
+    this.timerFill = $('.timer-fill', this.el);
+    this.timerNum = $('.timer-num', this.el);
+
+    this.keepAwake();
+
+    this.answersEl.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.answer');
+      if (!btn || this.locked) return;
+      const choice = Number(btn.dataset.i);
+      this.lock(choice);
+      this.opts.onAnswer(choice);
+    });
+  }
+
+  setHud(h: { index: number; total: number; score: number; streak: number }) {
+    $('.q-num', this.el).textContent = String(Math.min(h.index + 1, h.total));
+    $('.q-total', this.el).textContent = String(h.total);
+    const scoreEl = $('.score', this.el);
+    if (scoreEl.textContent !== String(h.score)) {
+      scoreEl.textContent = String(h.score);
+      replayClass(scoreEl, 'pop');
+    }
+    const streakBox = $('.hud-streak', this.el);
+    streakBox.hidden = h.streak < 2;
+    $('.streak', this.el).textContent = String(h.streak);
+  }
+
+  /** Show a new question and start the countdown. */
+  showQuestion(q: PublicQuestion, remainingMs: number, durationMs = TIMING.QUESTION_SECONDS * 1000) {
+    $('.q-meta', this.el).textContent = `${q.category} · ${q.difficulty}`;
+    const text = $('.q-text', this.el);
+    text.textContent = q.question;
+    replayClass($('.question-card', this.el), 'slide-in');
+    $$<HTMLButtonElement>('.answer', this.el).forEach((b, i) => {
+      b.className = 'answer';
+      b.disabled = false;
+      $('.label', b).textContent = q.answers[i] ?? '';
+    });
+    this.locked = false;
+    this.setStatus('');
+    this.startTimer(remainingMs, durationMs);
+  }
+
+  /** Mark the player's pick and stop accepting taps. */
+  lock(choice: number | null) {
+    this.locked = true;
+    $$<HTMLButtonElement>('.answer', this.el).forEach((b, i) => {
+      b.disabled = true;
+      if (i === choice) b.classList.add('picked');
+    });
+  }
+
+  /** Highlight the right answer (and the player's wrong pick). */
+  revealAnswer(correctIndex: number, myChoice: number | null) {
+    this.stopTimer();
+    this.timerNum.textContent = '';
+    this.el.querySelector('.timer')!.classList.remove('warn');
+    this.lock(null);
+    $$<HTMLButtonElement>('.answer', this.el).forEach((b, i) => {
+      b.classList.remove('picked');
+      if (i === correctIndex) b.classList.add('correct');
+      else if (i === myChoice) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+  }
+
+  /** Big popping text over the character ("DOUBLE HIT!", "*COUGH*"). */
+  banner(text: string, color = 'var(--green)') {
+    const b = $('.banner', this.el);
+    b.textContent = text;
+    b.style.color = color;
+    replayClass(b, 'show');
+  }
+
+  setStatus(html: string) {
+    $('.status', this.el).innerHTML = html;
+  }
+
+  get minisEl() {
+    return $('.minis', this.el);
+  }
+
+  overlay(html: string | null) {
+    const o = this.overlayEl;
+    if (html === null) {
+      o.hidden = true;
+      o.innerHTML = '';
+      return;
+    }
+    o.innerHTML = html;
+    o.hidden = false;
+    replayClass(o, 'fade-in');
+  }
+
+  /** Clear question area (between rounds / during get-ready). */
+  clearQuestion(text = '') {
+    this.stopTimer();
+    $('.q-meta', this.el).textContent = '';
+    $('.q-text', this.el).innerHTML = text;
+    $$<HTMLButtonElement>('.answer', this.el).forEach((b) => {
+      b.className = 'answer blank';
+      b.disabled = true;
+      $('.label', b).textContent = '';
+    });
+    this.timerFill.style.width = '100%';
+    this.timerNum.textContent = '';
+    this.el.querySelector('.timer')!.classList.remove('warn');
+  }
+
+  // ---------- Timer ----------
+
+  private startTimer(remainingMs: number, durationMs: number) {
+    this.stopTimer();
+    this.duration = durationMs;
+    this.deadline = performance.now() + remainingMs;
+    this.timedOut = false;
+    this.lastTick = -1;
+    const timerBox = this.el.querySelector('.timer')!;
+    const frame = () => {
+      const left = Math.max(0, this.deadline - performance.now());
+      this.timerFill.style.width = `${(left / this.duration) * 100}%`;
+      const secs = Math.ceil(left / 1000);
+      this.timerNum.textContent = String(secs);
+      const warn = secs <= TIMING.WARNING_SECONDS;
+      timerBox.classList.toggle('warn', warn);
+      if (warn && secs !== this.lastTick && secs > 0) {
+        this.lastTick = secs;
+        this.opts.onTick?.(secs);
+      }
+      if (left <= 0) {
+        if (!this.timedOut) {
+          this.timedOut = true;
+          this.opts.onTimeout?.();
+        }
+        return;
+      }
+      this.raf = requestAnimationFrame(frame);
+    };
+    this.raf = requestAnimationFrame(frame);
+  }
+
+  /** Ms left on the current question (for scoring in solo). */
+  msLeft() {
+    return Math.max(0, this.deadline - performance.now());
+  }
+
+  stopTimer() {
+    cancelAnimationFrame(this.raf);
+  }
+
+  /** Stop phones from dimming/locking mid-game (where supported). */
+  private async keepAwake() {
+    try {
+      const nav = navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } };
+      this.wakeLock = (await nav.wakeLock?.request('screen')) ?? null;
+    } catch {
+      /* not supported or denied: no big deal */
+    }
+  }
+
+  destroy() {
+    void this.wakeLock?.release().catch(() => {});
+    this.wakeLock = null;
+    this.stopTimer();
+    this.card.destroy();
+    this.overlayEl.remove();
+    this.el.remove();
+  }
+}
+
