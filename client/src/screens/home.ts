@@ -1,5 +1,5 @@
 /** Title screen: customize your character, pick solo or party. */
-import { HAT_LABELS, LOOKS, ROOMS } from '../../../shared/config';
+import { HAT_LABELS, LOOKS, PIECE_LABELS, ROOMS } from '../../../shared/config';
 import { tierFor } from '../../../shared/scoring';
 import type { PlayerLook } from '../../../shared/types';
 import { CharacterCard } from '../character/card';
@@ -17,29 +17,37 @@ export function homeScreen(app: HTMLElement) {
   app.innerHTML = `
     <h1 class="logo"><span class="l1">HIT</span><span class="l2">or</span><span class="l3">MISS</span></h1>
     <p class="tagline">trivia that hits different</p>
+    <p class="credit">cooked up by oscar</p>
     <div class="home-grid">
       <div class="preview"></div>
       <div class="customize panel">
-        <label class="field"><span>Nickname</span>
+        <label class="field f-name"><span>Nickname</span>
           <input class="name-input" maxlength="${ROOMS.NAME_MAX_LENGTH}" placeholder="Your name" autocomplete="off" value="${esc(store.name())}" />
         </label>
-        <div class="field"><span>Character</span>
+        <div class="field f-build"><span>Character</span>
           <div class="seg seg-build">${LOOKS.BUILDS.map((b) => `<button type="button" data-v="${b}">${b === 'guy' ? 'Guy' : 'Girl'}</button>`).join('')}</div>
         </div>
-        <div class="field"><span>Hoodie</span>
+        <div class="field f-hoodie"><span>Hoodie</span>
           <div class="swatches colors">${LOOKS.COLORS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hoodie color ${i + 1}"></button>`).join('')}</div>
         </div>
-        <div class="field"><span>Skin</span>
+        <div class="field f-skin"><span>Skin</span>
           <div class="swatches skins">${LOOKS.SKINS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Skin tone ${i + 1}"></button>`).join('')}</div>
         </div>
-        <div class="field"><span>Hair</span>
+        <div class="field f-hair"><span>Hair</span>
           <div class="swatches hairs">${LOOKS.HAIRS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hair color ${i + 1}"></button>`).join('')}</div>
         </div>
-        <div class="field"><span>Hat</span>
+        <div class="field f-hat"><span>Hat</span>
           <div class="cycler">
             <button type="button" class="btn small prev" aria-label="Previous hat">&lt;</button>
             <span class="hat-name"></span>
             <button type="button" class="btn small next" aria-label="Next hat">&gt;</button>
+          </div>
+        </div>
+        <div class="field f-piece"><span>Piece</span>
+          <div class="cycler">
+            <button type="button" class="btn small pprev" aria-label="Previous piece">&lt;</button>
+            <span class="hat-name piece-name"></span>
+            <button type="button" class="btn small pnext" aria-label="Next piece">&gt;</button>
           </div>
         </div>
       </div>
@@ -49,7 +57,7 @@ export function homeScreen(app: HTMLElement) {
       <button class="btn big purple host-btn">HOST PARTY</button>
       <button class="btn big pink join-btn">JOIN PARTY</button>
     </div>
-    <p class="best">${best ? `HIGH SCORE <b>${best.score}</b> · PEAK <b style="color:${tierFor(best.peakMeter).color}">${tierFor(best.peakMeter).name}</b>` : 'No high score yet. Go get lifted.'}</p>
+    <p class="best">${best ? `HIGH SCORE <b>${best.score}</b> · PEAK <b style="color:${tierFor(best.peakMeter).color}">${tierFor(best.peakMeter).name}</b>` : 'No high score yet. Go get geeked.'}</p>
     <p class="fineprint">Fictional cartoon. Not an endorsement. Play responsibly.</p>`;
 
   const card = new CharacterCard(look, { size: 'big', meter: 0 });
@@ -63,6 +71,7 @@ export function homeScreen(app: HTMLElement) {
     $$('.hairs .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.hair));
     $$('.seg-build button', app).forEach((b) => b.classList.toggle('on', b.dataset.v === look.build));
     $('.hat-name', app).textContent = HAT_LABELS[look.hat];
+    $('.piece-name', app).textContent = PIECE_LABELS[look.piece];
     card.character.setLook(look);
     store.setLook(look);
   };
@@ -87,6 +96,14 @@ export function homeScreen(app: HTMLElement) {
     look.hat = LOOKS.HATS[(i + dir + LOOKS.HATS.length) % LOOKS.HATS.length];
     sync();
   };
+  const cyclePiece = (dir: number) => {
+    const i = LOOKS.PIECES.indexOf(look.piece);
+    look.piece = LOOKS.PIECES[(i + dir + LOOKS.PIECES.length) % LOOKS.PIECES.length];
+    sync();
+    if (!card.character.busy) card.character.hit(card.character.meter); // show it off
+  };
+  $('.pprev', app).addEventListener('click', () => cyclePiece(-1));
+  $('.pnext', app).addEventListener('click', () => cyclePiece(1));
   $('.prev', app).addEventListener('click', () => cycleHat(-1));
   $('.next', app).addEventListener('click', () => cycleHat(1));
   sync();

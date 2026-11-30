@@ -18,15 +18,21 @@ export function galleryScreen(app: HTMLElement) {
       <button class="btn small up">+20 METER</button>
     </div>
     <div class="gal-grid tiers"></div>
+    <div class="gal-grid pieces"></div>
     <div class="gal-grid hats"></div>`;
   const cards: CharacterCard[] = [];
   TIERS.forEach((t, i) => {
-    const c = new CharacterCard({ color: i % LOOKS.COLORS.length, skin: i % LOOKS.SKINS.length, hat: LOOKS.HATS[i % LOOKS.HATS.length], hair: i % LOOKS.HAIRS.length, build: i % 2 ? 'girl' : 'guy' }, { size: 'mini', meter: t.min, name: t.name });
+    const c = new CharacterCard({ color: i % LOOKS.COLORS.length, skin: i % LOOKS.SKINS.length, hat: LOOKS.HATS[i % LOOKS.HATS.length], hair: i % LOOKS.HAIRS.length, build: i % 2 ? 'girl' : 'guy', piece: LOOKS.PIECES[i % LOOKS.PIECES.length] }, { size: 'mini', meter: t.min, name: t.name });
     $('.tiers', app).appendChild(c.el);
     cards.push(c);
   });
+  LOOKS.PIECES.forEach((piece, i) => {
+    const c = new CharacterCard({ color: (i + 1) % LOOKS.COLORS.length, skin: i % LOOKS.SKINS.length, hat: 'none', hair: (i + 2) % LOOKS.HAIRS.length, build: i % 2 ? 'girl' : 'guy', piece }, { size: 'mini', meter: 40, name: piece });
+    $('.pieces', app).appendChild(c.el);
+    cards.push(c);
+  });
   LOOKS.HATS.forEach((hat, i) => {
-    const c = new CharacterCard({ color: (i + 3) % LOOKS.COLORS.length, skin: (i + 2) % LOOKS.SKINS.length, hat, hair: i % LOOKS.HAIRS.length, build: i % 2 ? 'girl' : 'guy' }, { size: 'mini', meter: 0, name: hat });
+    const c = new CharacterCard({ color: (i + 3) % LOOKS.COLORS.length, skin: (i + 2) % LOOKS.SKINS.length, hat, hair: i % LOOKS.HAIRS.length, build: i % 2 ? 'girl' : 'guy', piece: LOOKS.PIECES[i % LOOKS.PIECES.length] }, { size: 'mini', meter: 0, name: hat });
     $('.hats', app).appendChild(c.el);
     cards.push(c);
   });

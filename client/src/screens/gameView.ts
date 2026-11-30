@@ -244,11 +244,11 @@ export class GameView {
 
   // ---------- Too high to read: answers swap places ----------
 
-  /** At Cooked the answers occasionally trade places; at Astral they won't sit still. */
+  /** From Cooked up the answers trade places (more often when Greened Out, constantly at Astral). */
   private scheduleShuffle() {
     clearTimeout(this.shuffleTimer);
     const tier = Number(document.body.dataset.tier ?? 0);
-    const every = tier >= 5 ? 2600 : tier === 4 ? 4500 : 0;
+    const every = tier >= 6 ? 2600 : tier === 5 ? 3400 : tier === 4 ? 4500 : 0;
     this.shuffleTimer = window.setTimeout(() => {
       if (this.locked) return;
       if (every) this.shuffleAnswers();
