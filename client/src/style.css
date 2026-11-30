@@ -733,3 +733,9 @@ body.wide .exit-btn { font-size: calc(var(--s) * 10px); }
 .confirm-panel p { color: var(--muted); font-size: calc(var(--s) * 10px); margin: 0 0 calc(var(--s) * 16px); line-height: 1.8; }
 .confirm-panel .menu { gap: calc(var(--s) * 10px); }
 .overlay.confirm { z-index: 45; }
+
+/* TOTAL HITS counter on the menu */
+.total-hits { text-align: center; margin: calc(var(--s) * -4px) 0 0; font-size: calc(var(--s) * 11px); color: var(--muted); letter-spacing: calc(var(--s) * 1px); }
+.total-hits b { display: inline-block; color: var(--yellow); font-size: calc(var(--s) * 15px); text-shadow: calc(var(--s) * 2px) calc(var(--s) * 2px) 0 #000, 0 0 calc(var(--s) * 10px) rgba(255, 210, 63, 0.6); }
+body.wide .total-hits { font-size: calc(var(--s) * 12px); margin-top: calc(var(--s) * -10px); }
+body.wide .total-hits b { font-size: calc(var(--s) * 17px); }

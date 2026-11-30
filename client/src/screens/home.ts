@@ -5,7 +5,7 @@ import type { PlayerLook } from '../../../shared/types';
 import { CharacterCard } from '../character/card';
 import { show } from '../router';
 import { store } from '../storage';
-import { $, $$, esc } from '../ui';
+import { $, $$, esc, replayClass } from '../ui';
 import { soloSetupScreen } from './solo';
 import { hooks } from './hooks';
 import { charSound, sfx } from '../audio';
@@ -18,6 +18,7 @@ export function homeScreen(app: HTMLElement) {
     <h1 class="logo"><img class="emblem" src="/logo.svg" alt="" /><span class="l1">HIT</span><span class="l2">or</span><span class="l3">MISS</span></h1>
     <p class="tagline">trivia that hits different</p>
     <p class="credit">cooked up by oscar</p>
+    <p class="total-hits" aria-live="polite">TOTAL HITS: <b class="hits-num">&middot;&middot;&middot;</b></p>
     <div class="home-grid">
       <div class="preview"></div>
       <div class="customize panel">
@@ -120,5 +121,37 @@ export function homeScreen(app: HTMLElement) {
   $('.host-btn', app).addEventListener('click', () => hooks.host());
   $('.join-btn', app).addEventListener('click', () => hooks.join());
 
-  return () => card.destroy();
+  // TOTAL HITS: everyone's hits, ever. Refreshes while you sit on the menu.
+  const hitsEl = $('.hits-num', app);
+  let shown = -1;
+  const loadHits = async () => {
+    try {
+      const r = await fetch('/api/hits', { cache: 'no-store' });
+      const { total } = (await r.json()) as { total: number };
+      countUp(hitsEl, shown < 0 ? Math.max(0, total - 40) : shown, total);
+      if (shown >= 0 && total > shown) replayClass(hitsEl, 'pop');
+      shown = total;
+    } catch {
+      /* offline: leave whatever is shown */
+    }
+  };
+  void loadHits();
+  const hitsTimer = window.setInterval(loadHits, 10000);
+
+  return () => {
+    clearInterval(hitsTimer);
+    card.destroy();
+  };
+}
+
+/** Tick a number up from `from` to `to`. */
+function countUp(el: HTMLElement, from: number, to: number) {
+  const start = performance.now();
+  const dur = 900;
+  const step = (now: number) => {
+    const k = Math.min(1, (now - start) / dur);
+    el.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3)).toLocaleString();
+    if (k < 1 && el.isConnected) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }

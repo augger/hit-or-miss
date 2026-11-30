@@ -13,7 +13,7 @@ for y in range(N):
         corner = min(x, N - 1 - x) + min(y, N - 1 - y)
         if corner < 3 and min(x, N-1-x) < 2 and min(y, N-1-y) < 2: continue
         rim = x in (0, N - 1) or y in (0, N - 1) or (corner == 3 and min(x, N-1-x) < 2 and min(y, N-1-y) < 2)
-        put(x, y, '#b388ff' if rim else BG)
+        put(x, y, BG)
 # Bullseye
 cx, cy = 15.5, 16.5
 for y in range(1, N - 1):

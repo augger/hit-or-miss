@@ -9,6 +9,7 @@ import { CATEGORIES, DIFFICULTIES, SCORING, TRIVIA, type Difficulty } from '../s
 import { loadQuestions } from '../shared/trivia';
 import { Server } from 'socket.io';
 import { attachRooms, type IO } from './rooms';
+import { addHits, totalHits } from './hits';
 
 const PORT = Number(process.env.PORT ?? 3001);
 /** True in the bundled build (`npm start`), false under `npm run dev`. */
@@ -18,6 +19,7 @@ const isProd = process.env.NODE_ENV === 'production' || (typeof __PROD__ !== 'un
 const OPENTDB_URL = process.env.OPENTDB_URL ?? TRIVIA.OPENTDB_URL;
 
 const app = express();
+app.set('trust proxy', true); // Render sits behind a proxy: use the real client IP
 const http = createServer(app);
 const io: IO = new Server(http, {
   // Same origin in production; Vite proxies in dev. Allow LAN dev testing too.
@@ -28,6 +30,24 @@ const io: IO = new Server(http, {
 attachRooms(io);
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+
+/** TOTAL HITS on the menu. */
+app.get('/api/hits', async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ total: await totalHits() });
+});
+/** Solo games report each hit (1, or 2 for a double). Light per-IP rate limit. */
+const lastPost = new Map<string, number>();
+app.post('/api/hits', express.json({ limit: '1kb' }), (req, res) => {
+  const ip = req.ip ?? 'x';
+  const now = Date.now();
+  if (now - (lastPost.get(ip) ?? 0) < 1500) return res.status(429).json({ ok: false });
+  lastPost.set(ip, now);
+  if (lastPost.size > 5000) lastPost.clear();
+  const n = Number((req.body as { n?: unknown })?.n);
+  addHits(n === 2 ? 2 : 1);
+  res.json({ ok: true });
+});
 
 /** Solo mode asks the server for questions (OpenTDB with fallback). */
 app.get('/api/questions', async (req, res) => {

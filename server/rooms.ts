@@ -8,6 +8,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import type { Server, Socket } from 'socket.io';
 import { CATEGORIES, DIFFICULTIES, LOOKS, ROOMS, SCORING, TIMING } from '../shared/config';
 import { scoreAnswer } from '../shared/scoring';
+import { addHits } from './hits';
 import { loadQuestions } from '../shared/trivia';
 import type {
   AnswerResult, ClientToServer, GameSettings, JoinAck, PlayerLook, Question, RevealInfo, RoomPhase, RoomSnapshot, ServerToClient,
@@ -193,6 +194,7 @@ export class Room {
       p.peakMeter = Math.max(p.peakMeter, p.meter);
       if (outcome === 'correct') p.correctCount++;
       results[p.id] = { ...res, choice: p.answer?.choice ?? -1 };
+      if (res.outcome === 'correct') addHits(res.streakHit ? 2 : 1);
     }
     this.reveal = { index: this.qIndex, correctIndex: q.correctIndex, results };
     const last = this.qIndex >= this.questions.length - 1;

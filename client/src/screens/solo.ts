@@ -107,6 +107,7 @@ export function soloGameScreen(settings: GameSettings): Screen {
       const ch = view.card.character;
       const stage = $('.stage', view.el);
       if (outcome === 'correct') {
+        reportHit(res.streakHit ? 2 : 1);
         if (res.streakHit) {
           ch.doubleHit(res.meterAfter);
           view.banner(`DOUBLE HIT! x${res.multiplier}`, 'var(--yellow)');
@@ -161,4 +162,9 @@ function soloFinalScreen(st: SoloState, total: number): Screen {
     $('.home-btn', app).addEventListener('click', () => hooks.home());
     return () => card.destroy();
   };
+}
+
+/** Add this hit to the global TOTAL HITS counter (fire and forget). */
+function reportHit(n: 1 | 2) {
+  void fetch('/api/hits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n }), keepalive: true }).catch(() => {});
 }
