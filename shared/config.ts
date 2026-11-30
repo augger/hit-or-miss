@@ -10,7 +10,7 @@
 // ---------- Timing ----------
 export const TIMING = {
   /** Seconds players get per question. */
-  QUESTION_SECONDS: 15,
+  QUESTION_SECONDS: 20,
   /** Extra ms the server still accepts an answer after time is up (network lag). */
   ANSWER_GRACE_MS: 750,
   /** Solo: how long the correct answer is shown before the next question. */
@@ -50,11 +50,11 @@ export const METER = {
   MIN: 0,
   MAX: 100,
   /** Meter gained for a normal correct answer (single puff). */
-  GAIN_HIT: 9,
+  GAIN_HIT: 12,
   /** Meter gained for a streak answer (double puff). */
-  GAIN_STREAK_HIT: 15,
+  GAIN_STREAK_HIT: 18,
   /** Meter lost on a wrong answer or timeout (cough, sober up a bit). */
-  DROP_MISS: 5,
+  DROP_MISS: 3,
   /**
    * "Highest of the Night" award: true = whoever reached the highest
    * peak meter during the game; false = highest meter at the very end.
@@ -97,9 +97,13 @@ export const TRIVIA = {
   CLIENT_FETCH_TIMEOUT_MS: 9000,
 } as const;
 
-/** Categories offered in menus. `id` = OpenTDB category id (0 = any). */
+/**
+ * Categories offered in menus. `id` = OpenTDB category id (0 = any).
+ * `local: true` = our own bundled questions only (OpenTDB has no such category).
+ */
 export const CATEGORIES = [
   { id: 0, name: 'Anything Goes' },
+  { id: 1001, name: 'Brain Rot & Memes', local: true },
   { id: 9, name: 'General Knowledge' },
   { id: 11, name: 'Film' },
   { id: 12, name: 'Music' },
@@ -112,13 +116,37 @@ export const CATEGORIES = [
   { id: 27, name: 'Animals' },
 ] as const;
 
-export const DIFFICULTIES = ['any', 'easy', 'medium', 'hard'] as const;
+/** OpenTDB's Sports category is mostly soccer: cap soccer questions at this share of a game. */
+export const SPORTS = { ID: 21, MAX_SOCCER_SHARE: 0.15 } as const;
+
+/**
+ * Difficulty modes. `allow` = which OpenTDB difficulties can show up, best first.
+ * Chill only serves easy questions; Normal is mostly easy with some medium.
+ */
+export const DIFFICULTIES = ['chill', 'normal', 'brainy'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
+export const DIFFICULTY_INFO: Record<Difficulty, { label: string; allow: readonly string[] }> = {
+  chill: { label: 'Chill', allow: ['easy'] },
+  normal: { label: 'Normal', allow: ['easy', 'medium'] },
+  brainy: { label: 'Big Brain', allow: ['medium', 'hard', 'easy'] },
+};
 
 // ---------- Character customization ----------
 export const LOOKS = {
   /** Hoodie colors players can pick. */
-  COLORS: ['#39ff14', '#b388ff', '#ff6ec7', '#ffd23f', '#3fd0ff', '#ff7a3f', '#f4f4f4', '#ff4d6d'],
+  COLORS: ['#39ff14', '#b388ff', '#ff6ec7', '#ffd23f', '#3fd0ff', '#ff7a3f', '#f4f4f4', '#ff4d6d', '#2b2540', '#7a4a2a'],
   SKINS: ['#ffd9b8', '#f1c27d', '#c68642', '#8d5524', '#5c3a1e'],
-  HATS: ['beanie', 'cap', 'bucket', 'headband', 'wizard', 'flowers', 'none'] as const,
+  HAIRS: ['#3a2516', '#141018', '#e8c36a', '#b5452a', '#ff6ec7', '#3fd0ff', '#b388ff', '#39ff14', '#e8e8f0'],
+  BUILDS: ['guy', 'girl'] as const,
+  HATS: [
+    'beanie', 'cap', 'bucket', 'headband', 'wizard', 'flowers', 'crown', 'cowboy', 'tophat', 'propeller',
+    'party', 'viking', 'halo', 'chef', 'cone', 'frog', 'headphones', 'mushroom', 'bow', 'none',
+  ] as const,
 } as const;
+
+export const HAT_LABELS: Record<(typeof LOOKS.HATS)[number], string> = {
+  none: 'No hat', beanie: 'Beanie', cap: 'Cap', bucket: 'Bucket', headband: 'Headband', wizard: 'Wizard',
+  flowers: 'Flower crown', crown: 'Crown', cowboy: 'Cowboy', tophat: 'Top hat', propeller: 'Propeller',
+  party: 'Party hat', viking: 'Viking', halo: 'Halo', chef: 'Chef', cone: 'Traffic cone', frog: 'Froggy',
+  headphones: 'Headphones', mushroom: 'Shroom cap', bow: 'Bow',
+};

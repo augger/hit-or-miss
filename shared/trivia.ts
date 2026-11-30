@@ -3,9 +3,10 @@
  * Runs in Node (server) and the browser (solo fallback), so it only
  * uses `fetch` and plain string work, with no DOM.
  */
-import { CATEGORIES, TRIVIA, type Difficulty } from './config';
+import { CATEGORIES, DIFFICULTY_INFO, SPORTS, TRIVIA, type Difficulty } from './config';
 import type { Question } from './types';
 import fallbackRaw from './fallback-questions.json';
+import customRaw from './custom-questions.json';
 
 /** Raw question shape (OpenTDB and our fallback file share it). */
 interface RawQuestion {
@@ -75,26 +76,95 @@ export function normalize(raw: RawQuestion): Question | null {
   };
 }
 
-const FALLBACK = fallbackRaw as RawQuestion[];
+const FALLBACK = [...(fallbackRaw as RawQuestion[]), ...(customRaw as RawQuestion[])];
+
+const EASIEST_FIRST = ['easy', 'medium', 'hard'];
+
+/** Soccer detector for OpenTDB's soccer-heavy Sports category. */
+const SOCCER = new RegExp(
+  [
+    'soccer', 'fifa', 'uefa', 'premier league', 'la liga', 'bundesliga', 'serie a', 'ligue 1', 'eredivisie',
+    'champions league', 'europa league', 'world cup', 'euro (19|20)\\d\\d', 'f\\.c\\.', '\\bfc\\b',
+    'football club', 'ballon d', 'goalkeeper', 'striker', 'midfielder', 'manchester', 'liverpool', 'arsenal',
+    'chelsea', 'tottenham', 'barcelona', 'real madrid', 'atl[eé]tico', 'juventus', 'bayern', 'borussia',
+    'ajax', 'celtic', 'inter milan', 'ac milan', 'psg', 'paris saint', 'messi', 'ronaldo', 'neymar',
+    'pel[eé]', 'maradona', 'zidane', 'beckham', 'mbapp', 'copa ', 'mls\\b',
+    // "football" without an American-football hint is almost always soccer on OpenTDB.
+    '^(?!.*(nfl|american football|super bowl|touchdown|quarterback)).*\\bfootball\\b',
+  ].join('|'),
+  'i',
+);
+export const isSoccer = (q: Pick<Question, 'question' | 'answers'>) => SOCCER.test(`${q.question} ${q.answers.join(' ')}`);
+
+const isLocalCategory = (id: number) => CATEGORIES.some((c) => c.id === id && 'local' in c && c.local);
 
 /**
- * Pick questions from the bundled set. Tries to honor category and
- * difficulty, relaxing each filter if there aren't enough matches.
+ * Choose `count` questions from a pool, honoring the difficulty mode
+ * (Chill = easy only, Normal = mostly easy with up to 40% medium) and the
+ * Sports soccer cap. May return fewer than `count` if the pool is thin.
  */
-export function pickFallback(count: number, category = 0, difficulty: Difficulty = 'any', exclude: Set<string> = new Set()): Question[] {
-  const fresh = FALLBACK.filter((q) => !exclude.has(decodeEntities(q.question)));
-  const byCat = (q: RawQuestion) => category === 0 || q.categoryId === category;
-  const byDiff = (q: RawQuestion) => difficulty === 'any' || q.difficulty === difficulty;
-  // Best match first, then progressively looser pools.
-  const pools = [fresh.filter((q) => byCat(q) && byDiff(q)), fresh.filter(byCat), fresh];
-  const chosen: RawQuestion[] = [];
-  for (const pool of pools) {
-    for (const q of shuffle(pool)) {
-      if (chosen.length >= count) break;
-      if (!chosen.includes(q)) chosen.push(q);
-    }
+export function selectQuestions<T extends Question>(pool: T[], count: number, category: number, difficulty: Difficulty): T[] {
+  const allow = DIFFICULTY_INFO[difficulty]?.allow ?? DIFFICULTY_INFO.chill.allow;
+  const soccerCap = category === SPORTS.ID ? Math.max(1, Math.floor(count * SPORTS.MAX_SOCCER_SHARE)) : Infinity;
+  const buckets = new Map(allow.map((d) => [d, shuffle(pool.filter((q) => q.difficulty === d))]));
+  // How many of each difficulty to aim for.
+  const quota = new Map<string, number>();
+  if (difficulty === 'normal') {
+    const mediumAvail = buckets.get('medium')?.length ?? 0;
+    const medium = Math.min(Math.ceil(count * 0.4), mediumAvail);
+    quota.set('medium', medium).set('easy', count - medium);
+  } else if (difficulty === 'brainy') {
+    for (const d of allow) quota.set(d, count); // free mix
+  } else {
+    quota.set('easy', count);
   }
-  return chosen.map(normalize).filter((q): q is Question => q !== null);
+  const chosen: T[] = [];
+  let soccer = 0;
+  const take = (q: T) => {
+    if (chosen.length >= count || chosen.includes(q)) return false;
+    if (isSoccer(q)) {
+      if (soccer >= soccerCap) return false;
+      soccer++;
+    }
+    chosen.push(q);
+    return true;
+  };
+  // Pass 1: fill quotas. Pass 2: any allowed difficulty, easiest first.
+  for (const [d, n] of quota) {
+    let got = 0;
+    for (const q of buckets.get(d) ?? []) if (got < n && take(q)) got++;
+  }
+  const easiest = [...allow].sort((a, b) => EASIEST_FIRST.indexOf(a) - EASIEST_FIRST.indexOf(b));
+  for (const d of easiest) for (const q of buckets.get(d) ?? []) take(q);
+  return shuffle(chosen);
+}
+
+/**
+ * Pick questions from the bundled set. Honors category + difficulty mode,
+ * then relaxes: other difficulties in the category (easiest first), then
+ * other categories, so a game always gets its full count.
+ */
+export function pickFallback(count: number, category = 0, difficulty: Difficulty = 'chill', exclude: Set<string> = new Set()): Question[] {
+  const all = FALLBACK.map(normalizeTagged).filter((q): q is TaggedQuestion => q !== null && !exclude.has(q.question));
+  const inCat = all.filter((q) => category === 0 || q.categoryId === category);
+  const chosen = selectQuestions(inCat, count, category, difficulty);
+  const relax = (pool: TaggedQuestion[]) => {
+    const sorted = shuffle(pool).sort((a, b) => EASIEST_FIRST.indexOf(a.difficulty) - EASIEST_FIRST.indexOf(b.difficulty));
+    for (const q of sorted) {
+      if (chosen.length >= count) break;
+      if (!chosen.some((c) => c.question === q.question)) chosen.push(q);
+    }
+  };
+  relax(inCat.filter((q) => category !== SPORTS.ID || !isSoccer(q)));
+  relax(inCat);
+  relax(all.filter((q) => !isLocalCategory(q.categoryId ?? 0)));
+  return chosen.slice(0, count).map(({ categoryId: _c, ...q }) => q as Question);
+}
+
+type TaggedQuestion = Question & { categoryId?: number };
+function normalizeTagged(raw: RawQuestion): TaggedQuestion | null {
+  const q = normalize(raw);
+  return q ? { ...q, categoryId: raw.categoryId } : null;
 }
 
 // ---------- Open Trivia DB ----------
@@ -127,39 +197,54 @@ export interface LoadedQuestions {
 }
 
 /**
- * Get `count` questions. Tries OpenTDB, retries once on rate limit,
- * relaxes difficulty if OpenTDB doesn't have enough, and tops up from
- * the bundled set so a game always gets its full question count.
+ * Get `count` questions. Brain Rot (local) only uses the bundled set.
+ * Otherwise asks OpenTDB (Chill asks for easy questions directly; other
+ * modes grab a big mixed batch and filter), retries once on rate limit,
+ * then tops up from the bundled set so a game always gets its full count.
  */
 export async function loadQuestions(
   count: number,
   category = 0,
-  difficulty: Difficulty = 'any',
+  difficulty: Difficulty = 'chill',
   baseUrl: string = TRIVIA.OPENTDB_URL,
 ): Promise<LoadedQuestions> {
-  const params: Record<string, string> = { amount: String(count), type: 'multiple' };
-  if (category) params.category = String(category);
-  if (difficulty !== 'any') params.difficulty = difficulty;
+  if (isLocalCategory(category)) return { questions: pickFallback(count, category, difficulty), source: 'fallback' };
 
-  let fetched: Question[] = [];
+  const sports = category === SPORTS.ID;
+  const params: Record<string, string> = { type: 'multiple' };
+  if (category) params.category = String(category);
+  if (difficulty === 'chill') {
+    params.difficulty = 'easy';
+    params.amount = String(Math.min(50, sports ? count * 3 : count + 5));
+  } else {
+    params.amount = '50';
+  }
+
+  let pool: Question[] = [];
   try {
     let r = await callOpenTdb(params, baseUrl);
     if (r.code === 5) r = await callOpenTdb(params, baseUrl); // rate limited: wait our turn, retry once
-    if (r.code === 1 && params.difficulty) {
-      // Not enough questions at this difficulty: try any difficulty.
+    if (r.code === 1) {
+      // Not enough questions for that request: ask for a big mixed batch and filter ourselves.
       delete params.difficulty;
+      params.amount = '50';
       r = await callOpenTdb(params, baseUrl);
+      if (r.code === 1) {
+        params.amount = String(count);
+        r = await callOpenTdb(params, baseUrl);
+      }
     }
-    if (r.code === 0) fetched = r.results.map(normalize).filter((q): q is Question => q !== null);
+    if (r.code === 0) pool = r.results.map(normalize).filter((q): q is Question => q !== null);
     else console.warn(`[trivia] OpenTDB response_code ${r.code}, using fallback`);
   } catch (err) {
     console.warn('[trivia] OpenTDB failed, using fallback:', (err as Error).message);
   }
 
+  const fetched = selectQuestions(pool, count, category, difficulty);
   if (fetched.length >= count) return { questions: fetched.slice(0, count), source: 'opentdb' };
   const seen = new Set(fetched.map((q) => q.question));
   const topUp = pickFallback(count - fetched.length, category, difficulty, seen);
-  return { questions: [...fetched, ...topUp], source: fetched.length ? 'mixed' : 'fallback' };
+  return { questions: shuffle([...fetched, ...topUp]), source: fetched.length ? 'mixed' : 'fallback' };
 }
 
 export const categoryName = (id: number) => CATEGORIES.find((c) => c.id === id)?.name ?? 'Anything Goes';

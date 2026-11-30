@@ -8,6 +8,9 @@ export interface PlayerLook {
   color: number;
   skin: number;
   hat: HatId;
+  /** Index into LOOKS.HAIRS. */
+  hair: number;
+  build: (typeof LOOKS.BUILDS)[number];
 }
 
 /** A normalized trivia question (always 4 options). */
