@@ -30,7 +30,7 @@ export const shareUrl = () => `${location.origin}/?ref=share`;
 
 export function shareText(i: ShareInfo) {
   const tier = tierFor(i.peakMeter).name;
-  const party = i.rank ? (i.rank === 1 ? `Won a Hit or Miss party` : `Finished #${i.rank} of ${i.players} at a Hit or Miss party`) : 'Played Hit or Miss';
+  const party = i.rank ? (i.rank === 1 ? `Won a Stonedle party` : `Finished #${i.rank} of ${i.players} at a Stonedle party`) : 'Played Stonedle';
   return `${party} and got ${tier.toUpperCase()} 🌿 ${i.correct}/${i.total} right, ${i.score} pts. Think you can beat me?`;
 }
 
@@ -70,7 +70,7 @@ export async function renderCard(i: ShareInfo): Promise<HTMLCanvasElement> {
     g.fillRect(0, y, W, 2);
   }
 
-  // Header: emblem + HIT or MISS, measured so it stays centered with any font
+  // Header: emblem + STONEDLE, measured so it stays centered with any font
   const shadowText = (t: string, x: number, y: number, color: string, shadow = '#000', d = 6) => {
     g.fillStyle = shadow;
     g.fillText(t, x + d, y + d);
@@ -80,15 +80,12 @@ export async function renderCard(i: ShareInfo): Promise<HTMLCanvasElement> {
   g.textBaseline = 'middle';
   g.textAlign = 'left';
   const big = `64px ${FONT}`;
-  const small = `30px ${FONT}`;
   g.font = big;
-  const wHit = g.measureText('HIT').width;
-  const wMiss = g.measureText('MISS').width;
-  g.font = small;
-  const wOr = g.measureText('or').width;
+  const wHit = g.measureText('STONED').width;
+  const wMiss = g.measureText('LE').width;
   const logoSize = 104;
   const gap = 24;
-  const total = logoSize + gap + wHit + gap + wOr + gap + wMiss;
+  const total = logoSize + gap + wHit + wMiss;
   let x = (W - total) / 2;
   try {
     const logo = await loadImage('/logo.svg');
@@ -98,13 +95,9 @@ export async function renderCard(i: ShareInfo): Promise<HTMLCanvasElement> {
   }
   x += logoSize + gap;
   g.font = big;
-  shadowText('HIT', x, 116, '#39ff14', '#0a4d00');
-  x += wHit + gap;
-  g.font = small;
-  shadowText('or', x, 124, '#8f87b0', '#000', 3);
-  x += wOr + gap;
-  g.font = big;
-  shadowText('MISS', x, 116, '#b388ff', '#3d1f75');
+  shadowText('STONED', x, 116, '#39ff14', '#0a4d00');
+  x += wHit;
+  shadowText('LE', x, 116, '#b388ff', '#3d1f75');
 
   // Your character at your peak, in a framed box
   const sprite = document.createElement('canvas');
@@ -159,14 +152,14 @@ export async function openShare(info: ShareInfo) {
 
   const canvas = await renderCard(info);
   const blob = await toBlob(canvas);
-  const file = new File([blob], 'hit-or-miss.png', { type: 'image/png' });
+  const file = new File([blob], 'stonedle.png', { type: 'image/png' });
   const url = URL.createObjectURL(blob);
   const text = shareText(info);
   const canShareFile = !!navigator.canShare?.({ files: [file] });
   const canShare = !!navigator.share;
 
   $('.share-panel', ov).innerHTML = `
-    <img class="share-img" src="${url}" alt="Your Hit or Miss result card" />
+    <img class="share-img" src="${url}" alt="Your Stonedle result card" />
     <p class="share-text">${esc(text)}<br /><span>${esc(shareUrl())}</span></p>
     <div class="menu">
       ${canShare ? '<button type="button" class="btn big green share-go">SHARE</button>' : ''}
@@ -188,7 +181,7 @@ export async function openShare(info: ShareInfo) {
   $('.share-save', ov).addEventListener('click', () => {
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'hit-or-miss.png';
+    a.download = 'stonedle.png';
     a.click();
     done('save');
   });

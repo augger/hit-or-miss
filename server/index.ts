@@ -1,5 +1,5 @@
 /**
- * Hit or Miss server: Express (API + static files) and Socket.IO (rooms).
+ * Stonedle server: Express (API + static files) and Socket.IO (rooms).
  */
 import express from 'express';
 import { createServer } from 'node:http';
@@ -32,6 +32,21 @@ const io: IO = new Server(http, {
   pingTimeout: 8_000,
 });
 attachRooms(io);
+
+/**
+ * One address for Google: when CANONICAL_HOST is set (e.g. stonedle.com),
+ * page visits on any other host (the old onrender.com link, www.) get a
+ * permanent redirect there. API calls and live sockets are left alone so
+ * games already in progress don't break.
+ */
+const CANONICAL_HOST = (process.env.CANONICAL_HOST ?? '').trim().toLowerCase();
+app.use((req, res, next) => {
+  if (!CANONICAL_HOST || (req.method !== 'GET' && req.method !== 'HEAD')) return next();
+  const host = req.hostname.toLowerCase();
+  if (host === CANONICAL_HOST || host === 'localhost' || host === '127.0.0.1') return next();
+  if (req.path.startsWith('/api/') || req.path.startsWith('/socket.io')) return next();
+  res.redirect(301, `https://${CANONICAL_HOST}${req.originalUrl}`);
+});
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 
@@ -162,5 +177,5 @@ if (isProd) {
 }
 
 http.listen(PORT, '0.0.0.0', () => {
-  console.log(`[hit-or-miss] server on http://localhost:${PORT}${isProd ? '' : ' (dev: open the Vite URL, port 5173)'}`);
+  console.log(`[stonedle] server on http://localhost:${PORT}${isProd ? '' : ' (dev: open the Vite URL, port 5173)'}`);
 });

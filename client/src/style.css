@@ -1,5 +1,5 @@
 /* ============================================================
-   HIT OR MISS: retro neon pixel styles (mobile first)
+   STONEDLE: retro neon pixel styles (mobile first)
    ============================================================ */
 :root {
   /* UI scale: set from main.ts so the game fills big screens. */
@@ -558,8 +558,7 @@ body[data-tier='6'] #app { animation: wobble 3.5s ease-in-out infinite; }
 #app { position: relative; z-index: 1; }
 
 /* Bouncy logo */
-.logo .l1, .logo .l3 { display: inline-block; animation: logobob 2.6s ease-in-out infinite; }
-.logo .l3 { animation-delay: -1.3s; }
+.logo .word { display: inline-block; animation: logobob 2.6s ease-in-out infinite; }
 @keyframes logobob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(calc(var(--s) * -6px)) rotate(-2deg); } }
 .tagline { animation: flicker 2.2s steps(2) infinite; }
 

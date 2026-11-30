@@ -1,4 +1,4 @@
-"""Generates the Hit or Miss pixel emblem (32x32) as client/public/logo.svg.
+"""Generates the Stonedle pixel emblem (32x32) as client/public/logo.svg.
 Run: python3 scripts/make-logo.py"""
 import math
 N = 32

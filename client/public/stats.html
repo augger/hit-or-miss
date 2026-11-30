@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Hit or Miss · Stats</title>
+<title>Stonedle · Stats</title>
+<meta name="robots" content="noindex" />
 <link rel="icon" type="image/svg+xml" href="/logo.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,7 +59,7 @@
   <header>
     <img src="/logo.svg" alt="" />
     <div>
-      <h1>HIT <span>or</span> MISS <span style="color:var(--muted);text-shadow:none;font-size:12px">STATS</span></h1>
+      <h1>STONEDLE <span style="color:var(--muted);text-shadow:none;font-size:12px">STATS</span></h1>
       <p class="sub" id="updated">Loading…</p>
     </div>
   </header>
@@ -123,7 +124,7 @@
       ? r.categories.map((c) => `<div><span>${esc(c.name)}</span><b>${fmt(c.games)}</b><div class="track"><div class="fill" style="width:${(c.games / r.categories[0].games) * 100}%"></div></div></div>`).join('')
       : '<p class="empty">No games yet.</p>';
     const pitch = [
-      `Hit or Miss: pixel trivia party game (21+ age gate)`,
+      `Stonedle: daily stoner trivia game (21+ age gate)`,
       `${fmt(r.players.last30)} unique players in the last 30 days (${fmt(r.players.last7)} in the last 7)`,
       `${fmt(games30)} games played in the last 30 days, ${fmt(parties30)} of them multiplayer parties (avg ${avgParty} players)`,
       `${pct(mobile30, mobile30 + desktop30)} of visits on mobile`,

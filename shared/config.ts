@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  HIT OR MISS — GAME TUNING
+ *  STONEDLE: GAME TUNING
  * ============================================================
  * Every number that affects gameplay lives here so you can tune
  * the game without hunting through code. Shared by the client

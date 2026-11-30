@@ -195,7 +195,7 @@ function shareText(s: DailySummary) {
   const grid = me.marks.map((ok) => (ok ? '🟩' : '🟥')).join('');
   const tier = tierFor(me.peakMeter).name;
   const beat = s.players > 1 || s.estimated ? `\nBeat ${me.beatPct}% of players` : '';
-  return `Hit or Miss · Daily Sesh #${s.number} 🌿 ${me.correct}/${me.marks.length}\n${grid}\nPeaked: ${tier}${beat}`;
+  return `Stonedle #${s.number} 🌿 ${me.correct}/${me.marks.length}\n${grid}\nPeaked: ${tier}${beat}`;
 }
 
 function dailyResultsScreen(initial: DailySummary, fresh = false): Screen {

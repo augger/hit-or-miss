@@ -1,4 +1,6 @@
-# 🌿 Hit or Miss
+# 🌿 Stonedle
+
+Live at https://stonedle.com
 
 A pixel-art trivia party game for the browser. Every correct answer makes your little stoner take a hit and get visibly higher. Players compete on two things: **most points** and **who gets the highest**.
 

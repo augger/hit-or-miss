@@ -4,21 +4,39 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0d0a14" />
-    <meta name="description" content="Hit or Miss: a pixel-art trivia party game. Every right answer is another hit." />
-    <title>Hit or Miss</title>
+    <title>Stonedle: The Daily Stoner Trivia Game</title>
+    <meta name="description" content="Stonedle is the daily stoner trivia game. 7 questions a day, same for everyone. Every right answer is another hit. Play the Daily Sesh, go solo, or host a party with friends. Free in your browser." />
+    <link rel="canonical" href="https://stonedle.com/" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:title" content="Hit or Miss" />
-    <meta property="og:description" content="Pixel trivia party game. Every right answer is another hit." />
-    <meta property="og:image" content="https://hit-or-miss.onrender.com/logo-512.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stonedle" />
+    <meta property="og:url" content="https://stonedle.com/" />
+    <meta property="og:title" content="Stonedle: The Daily Stoner Trivia Game" />
+    <meta property="og:description" content="7 questions a day, same for everyone. Every right answer is another hit. How high can you get?" />
+    <meta property="og:image" content="https://stonedle.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stonedle: The Daily Stoner Trivia Game" />
+    <meta name="twitter:description" content="7 questions a day, same for everyone. Every right answer is another hit." />
+    <meta name="twitter:image" content="https://stonedle.com/og.png" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"VideoGame","name":"Stonedle","alternateName":"Stonedle Daily Sesh","url":"https://stonedle.com/","image":"https://stonedle.com/og.png","description":"The daily stoner trivia game. 7 questions a day, same for everyone. Every right answer is another hit. Play solo or host a party with friends.","genre":["Trivia","Party","Puzzle"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
   </head>
   <body>
     <button id="mute" class="icon-btn" aria-label="Toggle sound" title="Toggle sound"></button>
-    <main id="app"></main>
+    <main id="app">
+      <!-- What search engines and no-JS visitors see; the game replaces this on load. -->
+      <h1>Stonedle</h1>
+      <p>The daily stoner trivia game. 7 questions a day, the same for everyone, starting easy and ending hard. Every right answer is another hit, and your pixel character gets higher, from Sober to Astral Plane. See how you stack up against everyone else, then share your score grid.</p>
+      <p>Play the Daily Sesh, go solo with categories like 420 Culture, Brain Rot and Memes, Sports, Movies and Music, or host a party and play with friends on your phones. Free, no download, no sign up.</p>
+    </main>
     <div id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

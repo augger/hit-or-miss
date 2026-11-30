@@ -206,7 +206,7 @@ function partyScreen(init: JoinAck): Screen {
       $('.share-btn', app).addEventListener('click', async () => {
         const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
         try {
-          if (nav.share) await nav.share({ title: 'Hit or Miss', text: `Join my Hit or Miss party! Code ${snap.code}`, url: link });
+          if (nav.share) await nav.share({ title: 'Stonedle', text: `Join my Stonedle party! Code ${snap.code}`, url: link });
           else {
             await navigator.clipboard.writeText(link);
             toast('Invite link copied!');
