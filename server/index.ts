@@ -10,6 +10,7 @@ import { loadQuestions } from '../shared/trivia';
 import { Server } from 'socket.io';
 import { attachRooms, type IO } from './rooms';
 import { addHits, totalHits } from './hits';
+import { EVENTS, bump, bumpGame, report, seen, type StatEvent } from './stats';
 
 const PORT = Number(process.env.PORT ?? 3001);
 /** True in the bundled build (`npm start`), false under `npm run dev`. */
@@ -36,6 +37,48 @@ app.get('/api/hits', async (_req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json({ total: await totalHits() });
 });
+/**
+ * Analytics events from the browser (anonymous id + event name).
+ * Party events are recorded by the server itself in rooms.ts.
+ */
+const CLIENT_EVENTS = new Set<StatEvent>(['visit', 'age_ok', 'age_no', 'solo_start', 'solo_finish']);
+const eventBudget = new Map<string, { n: number; reset: number }>();
+app.post('/api/event', express.json({ limit: '2kb' }), (req, res) => {
+  const ip = req.ip ?? 'x';
+  const now = Date.now();
+  const b = eventBudget.get(ip);
+  if (!b || now > b.reset) eventBudget.set(ip, { n: 1, reset: now + 60_000 });
+  else if (++b.n > 40) return res.status(429).end();
+  if (eventBudget.size > 10000) eventBudget.clear();
+  const body = (req.body ?? {}) as { type?: string; uid?: string; device?: string; category?: number; difficulty?: string; answers?: number; correct?: number };
+  const type = body.type as StatEvent;
+  if (!CLIENT_EVENTS.has(type) || !EVENTS.includes(type)) return res.status(400).end();
+  bump(type);
+  if (typeof body.uid === 'string') seen(body.uid);
+  if (type === 'visit') bump(body.device === 'mobile' ? 'mobile' : 'desktop');
+  if (type === 'solo_start' && CATEGORIES.some((c) => c.id === body.category) && DIFFICULTIES.includes(body.difficulty as Difficulty)) {
+    bumpGame(body.category!, body.difficulty!);
+  }
+  if (type === 'solo_finish') {
+    const answers = Math.max(0, Math.min(20, Number(body.answers) || 0));
+    bump('answers', answers);
+    bump('correct', Math.max(0, Math.min(answers, Number(body.correct) || 0)));
+  }
+  res.status(204).end();
+});
+
+/** Numbers for the /stats page. Set STATS_KEY on the server to password-protect it. */
+app.get('/api/stats', async (req, res) => {
+  const key = process.env.STATS_KEY;
+  if (key && req.query.key !== key) return res.status(401).json({ error: 'locked' });
+  res.set('Cache-Control', 'no-store');
+  try {
+    res.json(await report());
+  } catch (err) {
+    res.status(502).json({ error: (err as Error).message });
+  }
+});
+
 /** Solo games report each hit (1, or 2 for a double). Light per-IP rate limit. */
 const lastPost = new Map<string, number>();
 app.post('/api/hits', express.json({ limit: '1kb' }), (req, res) => {
@@ -66,6 +109,7 @@ if (isProd) {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const clientDir = path.resolve(here, '../client');
   app.use(express.static(clientDir, { maxAge: '1h', index: false }));
+  app.get('/stats', (_req, res) => res.sendFile(path.join(clientDir, 'stats.html')));
   app.get('*', (_req, res) => res.sendFile(path.join(clientDir, 'index.html')));
 }
 

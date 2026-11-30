@@ -9,6 +9,7 @@ import { show } from './router';
 import { store } from './storage';
 import { initAudio, sfx } from './audio';
 import { startFx } from './bgfx';
+import { isMobile, track } from './track';
 import { ageGateScreen } from './screens/ageGate';
 import { galleryScreen } from './screens/gallery';
 import { homeScreen } from './screens/home';
@@ -50,6 +51,7 @@ async function start() {
 }
 
 function boot() {
+  track('visit', { device: isMobile() ? 'mobile' : 'desktop' });
   if (new URLSearchParams(location.search).has('gallery')) return show(galleryScreen);
   if (!store.ageOk()) show(ageGateScreen(() => void start()));
   else void start();

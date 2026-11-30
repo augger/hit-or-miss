@@ -1,12 +1,13 @@
 /** First-load age confirmation. Stored in localStorage once accepted. */
 import { store } from '../storage';
 import { $ } from '../ui';
+import { track } from '../track';
 
 export function ageGateScreen(onOk: () => void) {
   return (app: HTMLElement) => {
     app.className = 'age-gate';
     app.innerHTML = `
-      <h1 class="logo"><span class="l1">HIT</span><span class="l2">or</span><span class="l3">MISS</span></h1>
+      <h1 class="logo"><img class="emblem" src="/logo.svg" alt="" /><span class="l1">HIT</span><span class="l2">or</span><span class="l3">MISS</span></h1>
       <div class="panel gate">
         <p class="gate-big">HOLD UP.</p>
         <p>This game is a cartoon about getting high. You must be <b>21+</b> (or of legal age where you live) to play.</p>
@@ -18,9 +19,11 @@ export function ageGateScreen(onOk: () => void) {
       </div>`;
     $('.yes-btn', app).addEventListener('click', () => {
       store.setAgeOk();
+      track('age_ok');
       onOk();
     });
     $('.no-btn', app).addEventListener('click', () => {
+      track('age_no');
       $('.gate-no', app).hidden = false;
       $('.menu', app).hidden = true;
     });

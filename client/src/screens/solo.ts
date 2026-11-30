@@ -10,6 +10,7 @@ import { $, floatText } from '../ui';
 import { GameView } from './gameView';
 import { hooks } from './hooks';
 import { sfx } from '../audio';
+import { track } from '../track';
 import { DEFAULT_SETTINGS, settingsForm } from './settingsForm';
 
 let lastSettings: GameSettings = { ...DEFAULT_SETTINGS };
@@ -62,6 +63,7 @@ export function soloGameScreen(settings: GameSettings): Screen {
 
     loadSoloQuestions(settings).then(({ questions: qs }) => {
       questions = qs;
+      track('solo_start', { category: settings.category, difficulty: settings.difficulty });
       // Dev-only hook so automated tests can find the right answers.
       if (import.meta.env.DEV) (window as unknown as { __solo: unknown }).__solo = { questions, st };
       getReady(3);
@@ -137,6 +139,7 @@ export function soloGameScreen(settings: GameSettings): Screen {
 
 function soloFinalScreen(st: SoloState, total: number): Screen {
   return (app) => {
+    track('solo_finish', { answers: total, correct: st.correct });
     const isBest = store.submitScore({ score: st.score, peakMeter: st.peakMeter, correct: st.correct, total, date: new Date().toISOString() });
     const best = store.best();
     const peak = tierFor(st.peakMeter);

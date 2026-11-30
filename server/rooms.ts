@@ -9,6 +9,7 @@ import type { Server, Socket } from 'socket.io';
 import { CATEGORIES, DIFFICULTIES, LOOKS, ROOMS, SCORING, TIMING } from '../shared/config';
 import { scoreAnswer } from '../shared/scoring';
 import { addHits } from './hits';
+import { bump, bumpGame } from './stats';
 import { loadQuestions } from '../shared/trivia';
 import type {
   AnswerResult, ClientToServer, GameSettings, JoinAck, PlayerLook, Question, RevealInfo, RoomPhase, RoomSnapshot, ServerToClient,
@@ -152,6 +153,9 @@ export class Room {
     if (gameId !== this.gameId || (this.phase as RoomPhase) !== 'loading') return; // room changed meanwhile
     this.questions = questions;
     this.questionSource = source;
+    bump('party_start');
+    bump('party_players', [...this.players.values()].filter((p) => p.socketId).length);
+    bumpGame(this.settings.category, this.settings.difficulty);
     this.setPhase('getready', TIMING.GET_READY_MS, () => this.askQuestion());
   }
 
@@ -195,6 +199,8 @@ export class Room {
       if (outcome === 'correct') p.correctCount++;
       results[p.id] = { ...res, choice: p.answer?.choice ?? -1 };
       if (res.outcome === 'correct') addHits(res.streakHit ? 2 : 1);
+      if (p.socketId) bump('answers');
+      if (res.outcome === 'correct') bump('correct');
     }
     this.reveal = { index: this.qIndex, correctIndex: q.correctIndex, results };
     const last = this.qIndex >= this.questions.length - 1;
@@ -209,6 +215,7 @@ export class Room {
   }
 
   private finish() {
+    bump('party_finish');
     this.setPhase('final');
   }
 
@@ -352,6 +359,7 @@ export function attachRooms(io: IO) {
       const player = room.addPlayer(name, cleanLook(p?.look));
       room.attach(player, socket);
       console.log(`[rooms] ${room.code} created by ${name} (${rooms.size} open)`);
+      bump('party_host');
       reply(ack, { ok: true, code: room.code, playerId: player.id, token: player.token, snapshot: room.snapshot() });
       room.broadcast();
     }));
@@ -369,6 +377,7 @@ export function attachRooms(io: IO) {
       leaveCurrent(socket, true);
       const player = room.addPlayer(name, cleanLook(p?.look));
       room.attach(player, socket);
+      bump('party_join');
       reply(ack, { ok: true, code: room.code, playerId: player.id, token: player.token, snapshot: room.snapshot() });
       room.broadcast();
     }));

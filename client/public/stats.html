@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Hit or Miss · Stats</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg:#0d0a14; --panel:#1a1428; --panel2:#251c3a; --line:#3b2f5c; --text:#ecebff; --muted:#8f87b0; --green:#39ff14; --purple:#b388ff; --pink:#ff6ec7; --yellow:#ffd23f; --cyan:#3fd0ff; --red:#ff4d6d; --font:'Press Start 2P', ui-monospace, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(ellipse at 50% -10%, #2a1650 0%, transparent 60%), var(--bg); color: var(--text); font-family: var(--font); font-size: 11px; line-height: 1.6; min-height: 100vh; }
+  #root { display: grid; gap: 18px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; display: grid; gap: 18px; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  header img { width: 52px; height: 52px; image-rendering: pixelated; }
+  h1 { margin: 0; font-size: 22px; color: var(--green); text-shadow: 3px 3px 0 #0a4d00; }
+  h1 span { color: var(--purple); text-shadow: 3px 3px 0 #3d1f75; }
+  h2 { margin: 0 0 14px; font-size: 12px; color: var(--yellow); text-transform: uppercase; }
+  .sub { color: var(--muted); font-size: 9px; margin: 4px 0 0; }
+  .panel { background: var(--panel); border: 3px solid var(--line); box-shadow: 4px 4px 0 #000; padding: 16px; }
+  .warn { border-color: var(--red); color: var(--red); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .kpi { background: var(--panel); border: 3px solid var(--line); box-shadow: 4px 4px 0 #000; padding: 14px; }
+  .kpi .v { font-size: 22px; color: var(--yellow); margin: 8px 0 4px; text-shadow: 2px 2px 0 #000; }
+  .kpi .l { color: var(--muted); font-size: 8px; text-transform: uppercase; }
+  .kpi .h { color: var(--muted); font-size: 8px; }
+  .kpi.big .v { color: var(--green); }
+  .two { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .two { grid-template-columns: 1.6fr 1fr; } }
+  svg { width: 100%; height: auto; display: block; }
+  .bar { fill: var(--green); } .bar:hover { fill: var(--yellow); }
+  .bar2 { fill: var(--purple); }
+  .axis { fill: var(--muted); font-family: var(--font); font-size: 8px; }
+  .legend { display: flex; gap: 16px; font-size: 8px; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+  .cats div { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 10px; font-size: 9px; }
+  .cats .track { grid-column: 1 / -1; height: 10px; background: #000; border: 2px solid var(--line); }
+  .cats .fill { height: 100%; background: var(--pink); }
+  table { width: 100%; border-collapse: collapse; font-size: 9px; }
+  th, td { text-align: right; padding: 7px 6px; border-bottom: 2px dashed var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: normal; font-size: 8px; }
+  .scroll { overflow-x: auto; }
+  pre { white-space: pre-wrap; background: #000; border: 2px solid var(--line); padding: 12px; margin: 0 0 10px; font-family: var(--font); font-size: 9px; line-height: 1.9; color: var(--text); }
+  button { font-family: var(--font); font-size: 10px; color: var(--green); background: var(--panel2); border: 3px solid var(--green); box-shadow: 3px 3px 0 #000; padding: 10px 14px; cursor: pointer; }
+  button:active { transform: translate(3px, 3px); box-shadow: none; }
+  input { font-family: var(--font); font-size: 12px; background: #000; color: var(--text); border: 3px solid var(--line); padding: 10px; width: 100%; max-width: 320px; }
+  .empty { color: var(--muted); font-size: 9px; }
+  a { color: var(--cyan); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="/logo.svg" alt="" />
+    <div>
+      <h1>HIT <span>or</span> MISS <span style="color:var(--muted);text-shadow:none;font-size:12px">STATS</span></h1>
+      <p class="sub" id="updated">Loading…</p>
+    </div>
+  </header>
+  <div id="root"></div>
+</main>
+<script>
+(() => {
+  const $root = document.getElementById('root');
+  const fmt = (n) => Math.round(n || 0).toLocaleString();
+  const pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) + '%' : 'n/a');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const sum = (days, f) => days.reduce((t, d) => t + (Number(d[f]) || 0), 0);
+  const key = new URLSearchParams(location.search).get('key') || '';
+
+  async function load() {
+    const res = await fetch('/api/stats' + (key ? '?key=' + encodeURIComponent(key) : ''), { cache: 'no-store' });
+    if (res.status === 401) return locked();
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    render(await res.json());
+  }
+
+  function locked() {
+    document.getElementById('updated').textContent = 'This page is password protected.';
+    $root.innerHTML = '<div class="panel"><h2>Enter stats password</h2><form id="f"><input id="k" type="password" autocomplete="current-password" /> <button>OPEN</button></form></div>';
+    document.getElementById('f').onsubmit = (e) => { e.preventDefault(); location.search = '?key=' + encodeURIComponent(document.getElementById('k').value); };
+  }
+
+  function bars(days, series, h = 190) {
+    const w = 760, pad = 26, n = days.length, bw = (w - pad) / n;
+    const max = Math.max(1, ...days.map((d) => series.reduce((t, s) => t + (Number(d[s.f]) || 0), 0)));
+    let out = '';
+    days.forEach((d, i) => {
+      let y = h - 18;
+      series.forEach((s) => {
+        const v = Number(d[s.f]) || 0;
+        const bh = (v / max) * (h - 34);
+        y -= bh;
+        out += `<rect class="${s.cls}" x="${pad + i * bw + 1}" y="${y}" width="${Math.max(2, bw - 3)}" height="${bh}"><title>${d.date}: ${v} ${s.label}</title></rect>`;
+      });
+      if (i % 5 === 0 || i === n - 1) out += `<text class="axis" x="${pad + i * bw}" y="${h - 4}">${d.date.slice(5)}</text>`;
+    });
+    out += `<text class="axis" x="0" y="12">${fmt(max)}</text><text class="axis" x="0" y="${h - 20}">0</text>`;
+    return `<svg viewBox="0 0 ${w} ${h}" role="img">${out}</svg>`;
+  }
+
+  function render(r) {
+    const d = r.days.map((x) => ({ ...x, games: (Number(x.solo_start) || 0) + (Number(x.party_start) || 0) }));
+    const last30 = d, last7 = d.slice(-7);
+    const a = r.allTime;
+    const games30 = sum(last30, 'games');
+    const parties30 = sum(last30, 'party_start');
+    const avgParty = parties30 ? (sum(last30, 'party_players') / parties30).toFixed(1) : 'n/a';
+    const mobile30 = sum(last30, 'mobile'), desktop30 = sum(last30, 'desktop');
+    const ageOk = Number(a.age_ok) || 0, ageNo = Number(a.age_no) || 0;
+    const answers = Number(a.answers) || 0, correct = Number(a.correct) || 0;
+    const stamp = new Date(r.generatedAt).toLocaleString();
+    const active = [...last30].reverse().filter((x) => Number(x.visit) || Number(x.games) || Number(x.hits));
+    document.getElementById('updated').textContent = `Updated ${stamp} · refreshes every minute · days in US Eastern time`;
+
+    const kpi = (label, value, hint = '', big = false) => `<div class="kpi ${big ? 'big' : ''}"><div class="l">${label}</div><div class="v">${value}</div><div class="h">${hint}</div></div>`;
+    const cats = r.categories.length
+      ? r.categories.map((c) => `<div><span>${esc(c.name)}</span><b>${fmt(c.games)}</b><div class="track"><div class="fill" style="width:${(c.games / r.categories[0].games) * 100}%"></div></div></div>`).join('')
+      : '<p class="empty">No games yet.</p>';
+    const pitch = [
+      `Hit or Miss: pixel trivia party game (21+ age gate)`,
+      `${fmt(r.players.last30)} unique players in the last 30 days (${fmt(r.players.last7)} in the last 7)`,
+      `${fmt(games30)} games played in the last 30 days, ${fmt(parties30)} of them multiplayer parties (avg ${avgParty} players)`,
+      `${pct(mobile30, mobile30 + desktop30)} of visits on mobile`,
+      `${fmt(a.hits || 0)} total hits taken all time`,
+    ].join('\n');
+
+    $root.innerHTML = `
+      ${r.persistent ? '' : '<div class="panel warn">Database not connected: these numbers reset when the server restarts.</div>'}
+      <div class="kpis">
+        ${kpi('Players today', fmt(r.players.today), 'unique browsers', true)}
+        ${kpi('Last 7 days', fmt(r.players.last7), 'unique players', true)}
+        ${kpi('Last 30 days', fmt(r.players.last30), 'unique players', true)}
+        ${kpi('All time', fmt(r.players.allTime), 'unique players', true)}
+        ${kpi('Games (30 days)', fmt(games30), `${fmt(sum(last30, 'solo_start'))} solo · ${fmt(parties30)} party`)}
+        ${kpi('Avg party size', avgParty, `${fmt(sum(last30, 'party_join'))} joins in 30 days`)}
+        ${kpi('Hits (all time)', fmt(a.hits), `${fmt(sum(last30, 'hits'))} in 30 days`)}
+        ${kpi('Visits (30 days)', fmt(sum(last30, 'visit')), `${pct(mobile30, mobile30 + desktop30)} mobile`)}
+        ${kpi('21+ confirmed', pct(ageOk, ageOk + ageNo), `${fmt(ageOk)} yes · ${fmt(ageNo)} no`)}
+        ${kpi('Answer accuracy', pct(correct, answers), `${fmt(answers)} answers`)}
+      </div>
+      <div class="two">
+        <div class="panel"><h2>Unique players per day</h2>${bars(last30, [{ f: 'players', cls: 'bar', label: 'players' }])}</div>
+        <div class="panel cats"><h2>Top categories (all time)</h2>${cats}</div>
+      </div>
+      <div class="panel"><h2>Games per day</h2>${bars(last30, [{ f: 'solo_start', cls: 'bar', label: 'solo games' }, { f: 'party_start', cls: 'bar2', label: 'party games' }], 160)}
+        <div class="legend"><span><i style="background:var(--green)"></i>Solo</span><span><i style="background:var(--purple)"></i>Party</span></div></div>
+      <div class="panel"><h2>For sponsor pitches</h2><pre id="pitch">${esc(pitch)}</pre><button id="copy">COPY</button></div>
+      <div class="panel"><h2>Days with activity (last 30)</h2><div class="scroll">${active.length ? `<table>
+        <tr><th>Date</th><th>Players</th><th>Visits</th><th>Solo</th><th>Parties</th><th>Party players</th><th>Hits</th><th>Mobile</th></tr>
+        ${active.map((x) => `<tr><td>${x.date}</td><td>${fmt(x.players)}</td><td>${fmt(x.visit)}</td><td>${fmt(x.solo_start)}</td><td>${fmt(x.party_start)}</td><td>${fmt(x.party_players)}</td><td>${fmt(x.hits)}</td><td>${fmt(x.mobile)}</td></tr>`).join('')}
+      </table>` : '<p class="empty">Nothing yet.</p>'}</div></div>`;
+    document.getElementById('copy').onclick = async (e) => {
+      try { await navigator.clipboard.writeText(pitch); e.target.textContent = 'COPIED'; } catch { e.target.textContent = 'SELECT + COPY'; }
+    };
+  }
+
+  load().catch((e) => { $root.innerHTML = `<div class="panel warn">Couldn't load stats (${esc(e.message)}). Refresh in a minute.</div>`; });
+  setInterval(() => load().catch(() => {}), 60000);
+})();
+</script>
+</body>
+</html>

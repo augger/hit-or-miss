@@ -10,10 +10,11 @@
  * Hits are batched and flushed every few seconds so a busy party only costs
  * a handful of database calls (well inside Upstash's free tier).
  */
-const URL_ = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/$/, '');
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
+import { redis, upstashOn } from './upstash';
+import { bump } from './stats';
+
 const KEY = 'hit-or-miss:total-hits';
-const FLUSH_MS = 5000;
+const FLUSH_MS = 10000;
 const REFRESH_MS = 15000;
 
 let stored = 0; // last value read from / written to the database
@@ -21,26 +22,13 @@ let pending = 0; // hits not flushed yet
 let lastRead = 0;
 let flushing = false;
 
-export const hitsPersistent = Boolean(URL_ && TOKEN);
-
-async function redis(cmd: (string | number)[]): Promise<number | null> {
-  if (!URL_ || !TOKEN) return null;
-  const res = await fetch(URL_, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(cmd),
-    signal: AbortSignal.timeout(4000),
-  });
-  if (!res.ok) throw new Error(`Upstash HTTP ${res.status}`);
-  const data = (await res.json()) as { result: unknown; error?: string };
-  if (data.error) throw new Error(data.error);
-  return data.result === null ? 0 : Number(data.result);
-}
+export const hitsPersistent = upstashOn;
 
 /** Count some hits (1 per hit, 2 for a double). */
 export function addHits(n: number) {
   if (!Number.isFinite(n) || n <= 0) return;
   pending += Math.min(n, 10);
+  bump('hits', Math.min(n, 10));
 }
 
 /** Current total (stored + not yet flushed). Re-reads the database now and then. */
@@ -48,7 +36,7 @@ export async function totalHits(): Promise<number> {
   if (hitsPersistent && Date.now() - lastRead > REFRESH_MS) {
     lastRead = Date.now();
     try {
-      stored = (await redis(['GET', KEY])) ?? stored;
+      stored = Number((await redis<string | null>(['GET', KEY])) ?? stored);
     } catch (err) {
       console.warn('[hits] read failed:', (err as Error).message);
     }
@@ -67,7 +55,7 @@ async function flush() {
   const n = pending;
   pending = 0;
   try {
-    stored = (await redis(['INCRBY', KEY, n])) ?? stored + n;
+    stored = Number(await redis<number>(['INCRBY', KEY, n]));
     lastRead = Date.now();
   } catch (err) {
     pending += n; // try again next time
