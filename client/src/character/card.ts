@@ -7,6 +7,8 @@ import { tierFor } from '../../../shared/scoring';
 import { SPRITE_H, SPRITE_W } from './draw';
 import { Character, type CharEvent } from './Character';
 import { esc, replayClass } from '../ui';
+import { burst, ring } from '../bgfx';
+import { TIERS } from '../../../shared/config';
 
 export interface CardOptions {
   size: 'big' | 'mini';
@@ -53,7 +55,13 @@ export class CharacterCard {
   private handle(e: CharEvent) {
     if (e.type === 'meter') {
       this.showMeter(e.meter);
-      if (e.tier > e.prevTier) replayClass(this.tierEl, 'pop');
+      if (e.tier > e.prevTier) {
+        replayClass(this.tierEl, 'pop');
+        if (this.own) {
+          const r = this.el.querySelector('canvas')!.getBoundingClientRect();
+          ring(r.left + r.width / 2, r.top + r.height / 2, TIERS[e.tier].color, true);
+        }
+      }
       else if (e.tier < e.prevTier) replayClass(this.tierEl, 'drop');
     }
     if (e.type === 'astral' && this.own) astralSplash();
@@ -89,5 +97,14 @@ function astralSplash() {
   el.className = 'astral-splash';
   el.innerHTML = '<span>ASTRAL</span><span>PLANE</span>';
   document.body.appendChild(el);
+  // Fireworks from the middle of the screen
+  const cx = innerWidth / 2;
+  const cy = innerHeight / 2;
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      burst(cx + (Math.random() - 0.5) * innerWidth * 0.6, cy + (Math.random() - 0.5) * innerHeight * 0.5, 70);
+      ring(cx, cy, `hsl(${i * 72} 100% 65%)`, true);
+    }, i * 280);
+  }
   setTimeout(() => el.remove(), 3200);
 }
