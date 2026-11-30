@@ -51,7 +51,7 @@ async function start() {
 }
 
 function boot() {
-  track('visit', { device: isMobile() ? 'mobile' : 'desktop' });
+  track('visit', { device: isMobile() ? 'mobile' : 'desktop', ref: new URLSearchParams(location.search).get('ref') ?? '' });
   if (new URLSearchParams(location.search).has('gallery')) return show(galleryScreen);
   if (!store.ageOk()) show(ageGateScreen(() => void start()));
   else void start();

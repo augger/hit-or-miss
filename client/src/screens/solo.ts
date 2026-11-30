@@ -11,6 +11,8 @@ import { GameView } from './gameView';
 import { hooks } from './hooks';
 import { sfx } from '../audio';
 import { track } from '../track';
+import { countHit } from '../hits';
+import { openShare } from '../share';
 import { DEFAULT_SETTINGS, settingsForm } from './settingsForm';
 
 let lastSettings: GameSettings = { ...DEFAULT_SETTINGS };
@@ -109,7 +111,7 @@ export function soloGameScreen(settings: GameSettings): Screen {
       const ch = view.card.character;
       const stage = $('.stage', view.el);
       if (outcome === 'correct') {
-        reportHit(res.streakHit ? 2 : 1);
+        countHit(res.streakHit ? 2 : 1);
         if (res.streakHit) {
           ch.doubleHit(res.meterAfter);
           view.banner(`DOUBLE HIT! x${res.multiplier}`, 'var(--yellow)');
@@ -156,18 +158,17 @@ function soloFinalScreen(st: SoloState, total: number): Screen {
         <div><span>High score</span><b>${best?.score ?? st.score}</b></div>
       </div>
       <div class="menu">
+        <button class="btn big pink share-btn">SHARE MY RESULT</button>
         <button class="btn big green again-btn">ANOTHER ROUND</button>
         <button class="btn home-btn">HOME</button>
       </div>`;
     const card = new CharacterCard(store.look(), { size: 'big', meter: st.meter });
     $('.final-char', app).appendChild(card.el);
+    $('.share-btn', app).addEventListener('click', () =>
+      void openShare({ look: store.look(), peakMeter: st.peakMeter, score: st.score, correct: st.correct, total }),
+    );
     $('.again-btn', app).addEventListener('click', () => show(soloSetupScreen));
     $('.home-btn', app).addEventListener('click', () => hooks.home());
     return () => card.destroy();
   };
-}
-
-/** Add this hit to the global TOTAL HITS counter (fire and forget). */
-function reportHit(n: 1 | 2) {
-  void fetch('/api/hits', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n }), keepalive: true }).catch(() => {});
 }

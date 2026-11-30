@@ -1,4 +1,5 @@
 /** Title screen: customize your character, pick solo or party. */
+import { countHit } from '../hits';
 import { HAT_LABELS, LOOKS, PIECE_LABELS, ROOMS } from '../../../shared/config';
 import { tierFor } from '../../../shared/scoring';
 import type { PlayerLook } from '../../../shared/types';
@@ -101,7 +102,11 @@ export function homeScreen(app: HTMLElement) {
     const i = LOOKS.PIECES.indexOf(look.piece);
     look.piece = LOOKS.PIECES[(i + dir + LOOKS.PIECES.length) % LOOKS.PIECES.length];
     sync();
-    if (!card.character.busy) card.character.hit(card.character.meter); // show it off
+    if (!card.character.busy) {
+      card.character.hit(card.character.meter); // show it off
+      countHit();
+      localHit();
+    }
   };
   $('.pprev', app).addEventListener('click', () => cyclePiece(-1));
   $('.pnext', app).addEventListener('click', () => cyclePiece(1));
@@ -114,7 +119,11 @@ export function homeScreen(app: HTMLElement) {
 
   // Tapping your character on the home screen makes him take a hit (because why not).
   card.el.addEventListener('click', () => {
-    if (!card.character.busy) card.character.hit(card.character.meter);
+    if (!card.character.busy) {
+      card.character.hit(card.character.meter);
+      countHit();
+      localHit();
+    }
   });
 
   $('.solo-btn', app).addEventListener('click', () => show(soloSetupScreen));
@@ -128,13 +137,21 @@ export function homeScreen(app: HTMLElement) {
     try {
       const r = await fetch('/api/hits', { cache: 'no-store' });
       const { total } = (await r.json()) as { total: number };
+      if (shown >= 0 && total <= shown) return; // our own taps are already on screen; server will catch up
       countUp(hitsEl, shown < 0 ? Math.max(0, total - 40) : shown, total);
-      if (shown >= 0 && total > shown) replayClass(hitsEl, 'pop');
+      if (shown >= 0) replayClass(hitsEl, 'pop');
       shown = total;
     } catch {
       /* offline: leave whatever is shown */
     }
   };
+  /** Your tap shows up on the counter right away. */
+  function localHit() {
+    if (shown < 0) return;
+    shown++;
+    hitsEl.textContent = shown.toLocaleString();
+    replayClass(hitsEl, 'pop');
+  }
   void loadHits();
   const hitsTimer = window.setInterval(loadHits, 10000);
 

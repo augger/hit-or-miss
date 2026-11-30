@@ -17,7 +17,7 @@ function uid(): string {
   }
 }
 
-export type TrackEvent = 'visit' | 'age_ok' | 'age_no' | 'solo_start' | 'solo_finish';
+export type TrackEvent = 'visit' | 'age_ok' | 'age_no' | 'solo_start' | 'solo_finish' | 'share';
 
 export function track(type: TrackEvent, extra: Record<string, unknown> = {}) {
   try {

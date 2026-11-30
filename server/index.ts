@@ -42,7 +42,7 @@ app.get('/api/hits', async (_req, res) => {
  * Analytics events from the browser (anonymous id + event name).
  * Party events are recorded by the server itself in rooms.ts.
  */
-const CLIENT_EVENTS = new Set<StatEvent>(['visit', 'age_ok', 'age_no', 'solo_start', 'solo_finish']);
+const CLIENT_EVENTS = new Set<StatEvent>(['visit', 'age_ok', 'age_no', 'solo_start', 'solo_finish', 'share']);
 const eventBudget = new Map<string, { n: number; reset: number }>();
 app.post('/api/event', express.json({ limit: '2kb' }), (req, res) => {
   const ip = req.ip ?? 'x';
@@ -51,12 +51,14 @@ app.post('/api/event', express.json({ limit: '2kb' }), (req, res) => {
   if (!b || now > b.reset) eventBudget.set(ip, { n: 1, reset: now + 60_000 });
   else if (++b.n > 40) return res.status(429).end();
   if (eventBudget.size > 10000) eventBudget.clear();
-  const body = (req.body ?? {}) as { type?: string; uid?: string; device?: string; category?: number; difficulty?: string; answers?: number; correct?: number };
+  const body = (req.body ?? {}) as { type?: string; uid?: string; device?: string; ref?: string; method?: string; category?: number; difficulty?: string; answers?: number; correct?: number };
   const type = body.type as StatEvent;
   if (!CLIENT_EVENTS.has(type) || !EVENTS.includes(type)) return res.status(400).end();
   bump(type);
   if (typeof body.uid === 'string') seen(body.uid);
   if (type === 'visit') bump(body.device === 'mobile' ? 'mobile' : 'desktop');
+  if (type === 'visit' && body.ref === 'share') bump('from_share');
+  if (type === 'share' && ['native_image', 'native_link', 'save', 'copy'].includes(String(body.method))) bump(`share:${body.method}`);
   if (type === 'solo_start' && CATEGORIES.some((c) => c.id === body.category) && DIFFICULTIES.includes(body.difficulty as Difficulty)) {
     bumpGame(body.category!, body.difficulty!);
   }
@@ -80,16 +82,16 @@ app.get('/api/stats', async (req, res) => {
   }
 });
 
-/** Solo games report each hit (1, or 2 for a double). Light per-IP rate limit. */
+/** Browsers report batches of hits (answers, menu taps). At most 20 per request, ~1 request/sec per IP. */
 const lastPost = new Map<string, number>();
 app.post('/api/hits', express.json({ limit: '1kb' }), (req, res) => {
   const ip = req.ip ?? 'x';
   const now = Date.now();
-  if (now - (lastPost.get(ip) ?? 0) < 1500) return res.status(429).json({ ok: false });
+  if (now - (lastPost.get(ip) ?? 0) < 1200) return res.status(429).json({ ok: false });
   lastPost.set(ip, now);
   if (lastPost.size > 5000) lastPost.clear();
-  const n = Number((req.body as { n?: unknown })?.n);
-  addHits(n === 2 ? 2 : 1);
+  const n = Math.floor(Number((req.body as { n?: unknown })?.n));
+  addHits(Number.isFinite(n) ? Math.max(1, Math.min(20, n)) : 1);
   res.json({ ok: true });
 });
 

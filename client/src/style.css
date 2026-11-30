@@ -739,3 +739,12 @@ body.wide .exit-btn { font-size: calc(var(--s) * 10px); }
 .total-hits b { display: inline-block; color: var(--yellow); font-size: calc(var(--s) * 15px); text-shadow: calc(var(--s) * 2px) calc(var(--s) * 2px) 0 #000, 0 0 calc(var(--s) * 10px) rgba(255, 210, 63, 0.6); }
 body.wide .total-hits { font-size: calc(var(--s) * 12px); margin-top: calc(var(--s) * -10px); }
 body.wide .total-hits b { font-size: calc(var(--s) * 17px); }
+
+/* Share overlay */
+.share-overlay { z-index: 60; }
+.share-panel { max-width: calc(var(--s) * 440px); width: 100%; text-align: center; max-height: 94dvh; overflow-y: auto; }
+.share-img { width: 100%; max-height: 52dvh; object-fit: contain; image-rendering: pixelated; border: calc(var(--s) * 3px) solid var(--line); box-shadow: var(--shadow); }
+.share-text { font-size: calc(var(--s) * 9px); color: var(--muted); line-height: 1.8; margin: calc(var(--s) * 12px) 0; }
+.share-text span { color: var(--green); }
+.share-loading { color: var(--yellow); margin: calc(var(--s) * 40px) 0; animation: flicker 1s steps(2) infinite; }
+.share-panel .menu { gap: calc(var(--s) * 8px); }

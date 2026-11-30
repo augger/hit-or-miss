@@ -27,8 +27,8 @@ export const hitsPersistent = upstashOn;
 /** Count some hits (1 per hit, 2 for a double). */
 export function addHits(n: number) {
   if (!Number.isFinite(n) || n <= 0) return;
-  pending += Math.min(n, 10);
-  bump('hits', Math.min(n, 10));
+  pending += Math.min(n, 20);
+  bump('hits', Math.min(n, 20));
 }
 
 /** Current total (stored + not yet flushed). Re-reads the database now and then. */

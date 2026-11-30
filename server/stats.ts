@@ -23,7 +23,7 @@ const CACHE_MS = 60_000;
 export const EVENTS = [
   'visit', 'age_ok', 'age_no', 'mobile', 'desktop',
   'solo_start', 'solo_finish', 'party_host', 'party_join', 'party_start', 'party_players', 'party_finish',
-  'hits', 'answers', 'correct',
+  'hits', 'answers', 'correct', 'share', 'from_share',
 ] as const;
 export type StatEvent = (typeof EVENTS)[number];
 

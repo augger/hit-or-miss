@@ -6,6 +6,7 @@
 import { ROOMS, TIMING } from '../../../shared/config';
 import { highestOfTheNight, tierFor } from '../../../shared/scoring';
 import type { JoinAck, PublicPlayer, RoomSnapshot } from '../../../shared/types';
+import { openShare } from '../share';
 import { sfx } from '../audio';
 import { CharacterCard } from '../character/card';
 import { getSocket, rejoinSaved, request } from '../net';
@@ -438,6 +439,7 @@ function partyScreen(init: JoinAck): Screen {
           <p class="sub">You finished #${myRank} with ${mine.score} pts</p>
         </div>
         <div class="menu">
+          <button class="btn big pink share-btn">SHARE MY RESULT</button>
           <button class="btn big green again-btn">PLAY AGAIN</button>
           <p class="waiting">Waiting for the host to start another round…</p>
           <button class="btn leave-btn">LEAVE</button>
@@ -455,6 +457,12 @@ function partyScreen(init: JoinAck): Screen {
       const iv = window.setInterval(sync, 500); // host may change while on this screen
       again.addEventListener('click', () => socket.emit('game:playAgain'));
       $('.leave-btn', app).addEventListener('click', leave);
+      $('.share-btn', app).addEventListener('click', () =>
+        void openShare({
+          look: mine.look, peakMeter: mine.peakMeter, score: mine.score, correct: mine.correctCount,
+          total: snap.totalQuestions, rank: myRank, players: ranked.length,
+        }),
+      );
       return () => {
         clearInterval(iv);
         card.destroy();

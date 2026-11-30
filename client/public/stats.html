@@ -143,6 +143,7 @@
         ${kpi('Visits (30 days)', fmt(sum(last30, 'visit')), `${pct(mobile30, mobile30 + desktop30)} mobile`)}
         ${kpi('21+ confirmed', pct(ageOk, ageOk + ageNo), `${fmt(ageOk)} yes · ${fmt(ageNo)} no`)}
         ${kpi('Answer accuracy', pct(correct, answers), `${fmt(answers)} answers`)}
+        ${kpi('Shares (30 days)', fmt(sum(last30, 'share')), `${fmt(sum(last30, 'from_share'))} visits came from shares`)}
       </div>
       <div class="two">
         <div class="panel"><h2>Unique players per day</h2>${bars(last30, [{ f: 'players', cls: 'bar', label: 'players' }])}</div>
