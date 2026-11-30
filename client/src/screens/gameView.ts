@@ -19,6 +19,8 @@ export interface GameViewOptions {
   onTimeout?: () => void;
   /** Called once per second during the warning window (for tick sounds). */
   onTick?: (secondsLeft: number) => void;
+  /** Exit button confirmed: leave the game and go back to the menu. */
+  onExit?: () => void;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -38,13 +40,18 @@ export class GameView {
   private overlayEl: HTMLElement;
   private wakeLock: { release(): Promise<void> } | null = null;
   private shuffleTimer = 0;
+  private confirmEl: HTMLElement;
+  private onKey: (e: KeyboardEvent) => void = () => {};
 
   constructor(app: HTMLElement, private opts: GameViewOptions) {
     this.el = document.createElement('section');
     this.el.className = `game ${opts.multiplayer ? 'mp' : 'solo'}`;
     this.el.innerHTML = `
       <header class="hud">
-        <div class="hud-q">Q<b class="q-num">1</b>/<span class="q-total">10</span></div>
+        <div class="hud-left">
+          <button type="button" class="btn small exit-btn" aria-label="Exit to menu">&#x2715; EXIT</button>
+          <div class="hud-q">Q<b class="q-num">1</b>/<span class="q-total">10</span></div>
+        </div>
         <div class="hud-score"><b class="score">0</b><small>PTS</small></div>
         <div class="hud-streak" hidden>STREAK x<b class="streak">0</b></div>
       </header>
@@ -77,6 +84,42 @@ export class GameView {
     this.timerNum = $('.timer-num', this.el);
 
     this.keepAwake();
+
+    // Exit: confirm first so a stray click doesn't end your game.
+    this.confirmEl = document.createElement('div');
+    this.confirmEl.className = 'overlay confirm';
+    this.confirmEl.hidden = true;
+    this.confirmEl.innerHTML = `
+      <div class="panel confirm-panel" role="dialog" aria-modal="true">
+        <h3>${opts.multiplayer ? 'LEAVE THE PARTY?' : 'QUIT THIS GAME?'}</h3>
+        <p>${opts.multiplayer ? 'You can rejoin later with the room code.' : "Your score from this game won't be saved."}</p>
+        <div class="menu">
+          <button type="button" class="btn big green stay-btn">KEEP PLAYING</button>
+          <button type="button" class="btn big pink quit-btn">${opts.multiplayer ? 'LEAVE' : 'QUIT TO MENU'}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(this.confirmEl);
+    const closeConfirm = () => (this.confirmEl.hidden = true);
+    $('.exit-btn', this.el).addEventListener('click', () => {
+      sfx.play('tap');
+      this.confirmEl.hidden = false;
+      replayClass(this.confirmEl, 'fade-in');
+      $<HTMLButtonElement>('.stay-btn', this.confirmEl).focus();
+    });
+    $('.stay-btn', this.confirmEl).addEventListener('click', closeConfirm);
+    $('.quit-btn', this.confirmEl).addEventListener('click', () => {
+      closeConfirm();
+      this.opts.onExit?.();
+    });
+    this.confirmEl.addEventListener('click', (e) => {
+      if (e.target === this.confirmEl) closeConfirm();
+    });
+    this.onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (this.confirmEl.hidden) $<HTMLButtonElement>('.exit-btn', this.el).click();
+      else closeConfirm();
+    };
+    addEventListener('keydown', this.onKey);
 
     this.answersEl.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.answer');
@@ -281,6 +324,8 @@ export class GameView {
 
   destroy() {
     clearTimeout(this.shuffleTimer);
+    removeEventListener('keydown', this.onKey);
+    this.confirmEl.remove();
     void this.wakeLock?.release().catch(() => {});
     this.wakeLock = null;
     this.stopTimer();

@@ -6,7 +6,7 @@ const SERVER = `http://localhost:${process.env.SERVER_PORT ?? 3001}`;
 
 export default defineConfig({
   root: 'client',
-  publicDir: false,
+  publicDir: 'public', // logo + app icons (client/public)
   server: {
     port: 5173,
     proxy: {

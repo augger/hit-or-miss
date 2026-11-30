@@ -55,6 +55,7 @@ export function soloGameScreen(settings: GameSettings): Screen {
       onAnswer: (choice) => resolve(choice),
       onTimeout: () => resolve(null),
       onTick: () => sfx.play('tick'),
+      onExit: () => hooks.home(),
     });
     view.setHud({ index: 0, total: settings.count, score: 0, streak: 0 });
     view.clearQuestion('<span class="loading">Rolling up questions…</span>');

@@ -15,7 +15,7 @@ export function homeScreen(app: HTMLElement) {
   const best = store.best();
   app.className = 'home';
   app.innerHTML = `
-    <h1 class="logo"><span class="l1">HIT</span><span class="l2">or</span><span class="l3">MISS</span></h1>
+    <h1 class="logo"><img class="emblem" src="/logo.svg" alt="" /><span class="l1">HIT</span><span class="l2">or</span><span class="l3">MISS</span></h1>
     <p class="tagline">trivia that hits different</p>
     <p class="credit">cooked up by oscar</p>
     <div class="home-grid">

@@ -260,6 +260,7 @@ function partyScreen(init: JoinAck): Screen {
           game?.setStatus('Locked in. Waiting for the others…');
         },
         onTick: () => sfx.play('tick'),
+        onExit: () => leave(),
       });
       shownQ = -1;
       animatedReveal = -1;

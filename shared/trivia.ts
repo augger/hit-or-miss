@@ -240,11 +240,22 @@ export async function loadQuestions(
     console.warn('[trivia] OpenTDB failed, using fallback:', (err as Error).message);
   }
 
-  const fetched = selectQuestions(pool, count, category, difficulty);
-  if (fetched.length >= count) return { questions: fetched.slice(0, count), source: 'opentdb' };
-  const seen = new Set(fetched.map((q) => q.question));
-  const topUp = pickFallback(count - fetched.length, category, difficulty, seen);
-  return { questions: shuffle([...fetched, ...topUp]), source: fetched.length ? 'mixed' : 'fallback' };
+  // Mix in our own bundled questions (about 30% of the game) so they show up even when OpenTDB works.
+  const ours = selectQuestions(bundledIn(category), Math.round(count * TRIVIA.BUNDLED_SHARE), category, difficulty);
+  const seen = new Set(ours.map((q) => q.question));
+  const fetched = selectQuestions(pool.filter((q) => !seen.has(q.question)), count - ours.length, category, difficulty);
+  const mixed = [...ours, ...fetched];
+  if (mixed.length >= count) return { questions: shuffle(mixed).slice(0, count), source: fetched.length ? 'mixed' : 'fallback' };
+  for (const q of mixed) seen.add(q.question);
+  const topUp = pickFallback(count - mixed.length, category, difficulty, seen);
+  return { questions: shuffle([...mixed, ...topUp]), source: fetched.length ? 'mixed' : 'fallback' };
+}
+
+/** Bundled questions for one category (0 = every category, including Brain Rot + 420). */
+function bundledIn(category: number): Question[] {
+  return FALLBACK.map(normalizeTagged)
+    .filter((q): q is TaggedQuestion => q !== null && (category === 0 || q.categoryId === category))
+    .map(({ categoryId: _c, ...q }) => q as Question);
 }
 
 export const categoryName = (id: number) => CATEGORIES.find((c) => c.id === id)?.name ?? 'Anything Goes';

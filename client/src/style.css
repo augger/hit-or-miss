@@ -719,3 +719,17 @@ body.wide .customize .swatch { width: calc(var(--s) * 32px); height: calc(var(--
 body.wide .home .logo { font-size: calc(var(--s) * 50px); margin-top: 0; }
 body.wide .home .credit { margin-top: calc(var(--s) * -8px); }
 .credit { margin-top: -6px; }
+
+/* Emblem next to the wordmark */
+.logo .emblem { height: 1.1em; width: auto; vertical-align: middle; margin-right: 0.22em; image-rendering: pixelated; animation: emblem 3s ease-in-out infinite; filter: drop-shadow(calc(var(--s) * 3px) calc(var(--s) * 3px) 0 #000); }
+@keyframes emblem { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.06); } }
+
+/* Exit button + confirm */
+.hud-left { display: flex; align-items: center; gap: calc(var(--s) * 10px); }
+.exit-btn { min-height: calc(var(--s) * 36px); padding: calc(var(--s) * 6px) calc(var(--s) * 10px); font-size: calc(var(--s) * 9px); border-color: var(--red); color: var(--red); }
+body.wide .exit-btn { font-size: calc(var(--s) * 10px); }
+.confirm-panel { text-align: center; }
+.confirm-panel h3 { margin: 0 0 calc(var(--s) * 10px); color: var(--yellow); font-size: calc(var(--s) * 16px); }
+.confirm-panel p { color: var(--muted); font-size: calc(var(--s) * 10px); margin: 0 0 calc(var(--s) * 16px); line-height: 1.8; }
+.confirm-panel .menu { gap: calc(var(--s) * 10px); }
+.overlay.confirm { z-index: 45; }

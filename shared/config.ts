@@ -96,6 +96,8 @@ export const TRIVIA = {
   OPENTDB_TIMEOUT_MS: 6000,
   /** Client (solo) gives up on the server and uses bundled questions after this. */
   CLIENT_FETCH_TIMEOUT_MS: 9000,
+  /** Share of each game drawn from our own bundled questions (the rest from OpenTDB). */
+  BUNDLED_SHARE: 0.3,
 } as const;
 
 /**
