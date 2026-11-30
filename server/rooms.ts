@@ -1,0 +1,409 @@
+/**
+ * In-memory multiplayer rooms. The server is the referee: it owns the
+ * questions, the clock and the scoring, and broadcasts a full
+ * RoomSnapshot to everyone whenever something changes. Clients just
+ * render snapshots, which also makes reconnecting trivial.
+ */
+import { randomBytes, randomUUID } from 'node:crypto';
+import type { Server, Socket } from 'socket.io';
+import { CATEGORIES, DIFFICULTIES, LOOKS, ROOMS, SCORING, TIMING } from '../shared/config';
+import { scoreAnswer } from '../shared/scoring';
+import { loadQuestions } from '../shared/trivia';
+import type {
+  AnswerResult, ClientToServer, GameSettings, JoinAck, PlayerLook, Question, RevealInfo, RoomPhase, RoomSnapshot, ServerToClient,
+} from '../shared/types';
+
+export type IO = Server<ClientToServer, ServerToClient, Record<string, never>, SocketData>;
+type Sock = Socket<ClientToServer, ServerToClient, Record<string, never>, SocketData>;
+export interface SocketData {
+  code?: string;
+  playerId?: string;
+}
+
+interface Player {
+  id: string;
+  token: string;
+  name: string;
+  look: PlayerLook;
+  socketId: string | null;
+  score: number;
+  meter: number;
+  peakMeter: number;
+  streak: number;
+  correctCount: number;
+  /** Answer to the current question (null = not answered yet). */
+  answer: { choice: number; msLeft: number } | null;
+}
+
+const QUESTION_MS = TIMING.QUESTION_SECONDS * 1000;
+
+// ---------- Validation helpers ----------
+
+function cleanName(raw: unknown): string {
+  return String(raw ?? '')
+    .replace(/[\u0000-\u001f\u007f<>]/g, '')
+    .trim()
+    .slice(0, ROOMS.NAME_MAX_LENGTH);
+}
+
+function cleanLook(raw: unknown): PlayerLook {
+  const l = (raw ?? {}) as Partial<PlayerLook>;
+  const idx = (v: unknown, max: number) => (Number.isInteger(v) && (v as number) >= 0 && (v as number) < max ? (v as number) : 0);
+  return {
+    color: idx(l.color, LOOKS.COLORS.length),
+    skin: idx(l.skin, LOOKS.SKINS.length),
+    hat: LOOKS.HATS.includes(l.hat as never) ? (l.hat as PlayerLook['hat']) : 'none',
+  };
+}
+
+function cleanSettings(raw: Partial<GameSettings>, prev: GameSettings): GameSettings {
+  const s = { ...prev };
+  if (CATEGORIES.some((c) => c.id === raw.category)) s.category = raw.category!;
+  if (DIFFICULTIES.includes(raw.difficulty as never)) s.difficulty = raw.difficulty!;
+  if ((SCORING.QUESTION_COUNTS as readonly number[]).includes(raw.count as number)) s.count = raw.count!;
+  return s;
+}
+
+// ---------- Room ----------
+
+export class Room {
+  hostId = '';
+  phase: RoomPhase = 'lobby';
+  settings: GameSettings = { category: 0, difficulty: 'any', count: 10 };
+  players = new Map<string, Player>();
+  questions: Question[] = [];
+  questionSource = '';
+  qIndex = 0;
+  reveal: RevealInfo | null = null;
+  private phaseEndsAt = 0;
+  private phaseDuration = 0;
+  private timer: NodeJS.Timeout | null = null;
+  private hostTimer: NodeJS.Timeout | null = null;
+  /** Increments every game so stale async work (question loading) is ignored. */
+  private gameId = 0;
+  emptySince: number | null = null;
+
+  constructor(public code: string, private io: IO) {}
+
+  get connected() {
+    return [...this.players.values()].filter((p) => p.socketId);
+  }
+
+  addPlayer(name: string, look: PlayerLook): Player {
+    const p: Player = {
+      id: randomUUID(), token: randomBytes(16).toString('hex'), name, look, socketId: null,
+      score: 0, meter: 0, peakMeter: 0, streak: 0, correctCount: 0, answer: null,
+    };
+    this.players.set(p.id, p);
+    if (!this.hostId) this.hostId = p.id;
+    return p;
+  }
+
+  snapshot(): RoomSnapshot {
+    const q = this.phase === 'question' || this.phase === 'reveal' || this.phase === 'leaderboard' ? this.questions[this.qIndex] : null;
+    return {
+      code: this.code,
+      hostId: this.hostId,
+      phase: this.phase,
+      settings: this.settings,
+      players: [...this.players.values()].map((p) => ({
+        id: p.id, name: p.name, look: p.look, connected: !!p.socketId, score: p.score, meter: p.meter,
+        peakMeter: p.peakMeter, streak: p.streak, correctCount: p.correctCount, answered: !!p.answer,
+      })),
+      questionIndex: this.qIndex,
+      totalQuestions: this.questions.length || this.settings.count,
+      // Never leak the correct answer while the question is live.
+      question: q ? { category: q.category, difficulty: q.difficulty, question: q.question, answers: q.answers } : null,
+      reveal: this.reveal,
+      phaseRemainingMs: Math.max(0, this.phaseEndsAt - Date.now()),
+      phaseDurationMs: this.phaseDuration,
+      questionSource: this.questionSource,
+    };
+  }
+
+  broadcast() {
+    this.io.to(this.code).emit('room:state', this.snapshot());
+  }
+
+  // ---------- Phase machine ----------
+
+  private setPhase(phase: RoomPhase, durationMs = 0, next?: () => void, timerMs = durationMs) {
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null;
+    this.phase = phase;
+    this.phaseDuration = durationMs;
+    this.phaseEndsAt = Date.now() + durationMs;
+    if (next) this.timer = setTimeout(next, timerMs);
+    this.broadcast();
+  }
+
+  async start() {
+    if (this.phase !== 'lobby') return;
+    const gameId = ++this.gameId;
+    this.resetScores();
+    this.reveal = null;
+    this.qIndex = 0;
+    this.setPhase('loading');
+    const { questions, source } = await loadQuestions(this.settings.count, this.settings.category, this.settings.difficulty);
+    if (gameId !== this.gameId || (this.phase as RoomPhase) !== 'loading') return; // room changed meanwhile
+    this.questions = questions;
+    this.questionSource = source;
+    this.setPhase('getready', TIMING.GET_READY_MS, () => this.askQuestion());
+  }
+
+  private askQuestion() {
+    for (const p of this.players.values()) p.answer = null;
+    this.reveal = null;
+    // The server waits a little past the visible timer to accept laggy answers.
+    this.setPhase('question', QUESTION_MS, () => this.revealAnswer(), QUESTION_MS + TIMING.ANSWER_GRACE_MS);
+  }
+
+  answer(playerId: string, index: number, choice: number) {
+    const p = this.players.get(playerId);
+    if (!p || this.phase !== 'question' || index !== this.qIndex || p.answer) return;
+    if (!Number.isInteger(choice) || choice < 0 || choice > 3) return;
+    const msLeft = Math.max(0, this.phaseEndsAt - Date.now());
+    p.answer = { choice, msLeft };
+    this.broadcast();
+    this.checkAllAnswered();
+  }
+
+  /** End the question early once every connected player has answered. */
+  private checkAllAnswered() {
+    if (this.phase !== 'question') return;
+    const live = this.connected;
+    if (live.length > 0 && live.every((p) => p.answer)) {
+      if (this.timer) clearTimeout(this.timer);
+      this.timer = setTimeout(() => this.revealAnswer(), TIMING.MP_ALL_ANSWERED_DELAY_MS);
+    }
+  }
+
+  private revealAnswer() {
+    const q = this.questions[this.qIndex];
+    const results: RevealInfo['results'] = {};
+    for (const p of this.players.values()) {
+      const outcome = !p.answer ? 'timeout' : p.answer.choice === q.correctIndex ? 'correct' : 'wrong';
+      const res: AnswerResult = scoreAnswer(outcome, p.answer?.msLeft ?? 0, p.streak, p.meter);
+      p.score += res.points;
+      p.streak = res.streak;
+      p.meter = res.meterAfter;
+      p.peakMeter = Math.max(p.peakMeter, p.meter);
+      if (outcome === 'correct') p.correctCount++;
+      results[p.id] = { ...res, choice: p.answer?.choice ?? -1 };
+    }
+    this.reveal = { index: this.qIndex, correctIndex: q.correctIndex, results };
+    const last = this.qIndex >= this.questions.length - 1;
+    this.setPhase('reveal', TIMING.MP_REVEAL_MS, () => (last ? this.finish() : this.showLeaderboard()));
+  }
+
+  private showLeaderboard() {
+    this.setPhase('leaderboard', TIMING.MP_LEADERBOARD_MS, () => {
+      this.qIndex++;
+      this.askQuestion();
+    });
+  }
+
+  private finish() {
+    this.setPhase('final');
+  }
+
+  /** Host: back to the lobby with everyone's scores reset. */
+  playAgain() {
+    if (this.phase !== 'final') return;
+    this.gameId++;
+    // Drop players who are gone (closed the tab); they can rejoin with the code.
+    for (const [id, p] of this.players) if (!p.socketId) this.players.delete(id);
+    this.resetScores();
+    this.questions = [];
+    this.reveal = null;
+    this.qIndex = 0;
+    this.setPhase('lobby');
+  }
+
+  private resetScores() {
+    for (const p of this.players.values()) {
+      Object.assign(p, { score: 0, meter: 0, peakMeter: 0, streak: 0, correctCount: 0, answer: null });
+    }
+  }
+
+  // ---------- Connections ----------
+
+  attach(p: Player, socket: Sock) {
+    // Same player opened a second tab: the old one is bumped.
+    if (p.socketId && p.socketId !== socket.id) {
+      const old = this.io.sockets.sockets.get(p.socketId);
+      if (old) {
+        old.data = {};
+        old.leave(this.code);
+        old.emit('room:kicked', 'You joined from another tab.');
+      }
+    }
+    p.socketId = socket.id;
+    socket.data = { code: this.code, playerId: p.id };
+    void socket.join(this.code);
+    this.emptySince = null;
+    // Host came back before the grace period ran out: keep the crown.
+    if (p.id === this.hostId && this.hostTimer) {
+      clearTimeout(this.hostTimer);
+      this.hostTimer = null;
+    }
+    // Host is gone and no grace timer is pending: hand the crown over now.
+    if (!this.players.get(this.hostId)?.socketId && !this.hostTimer) this.passHost();
+  }
+
+  detach(playerId: string) {
+    const p = this.players.get(playerId);
+    if (!p) return;
+    p.socketId = null;
+    if (playerId === this.hostId && !this.hostTimer) {
+      this.hostTimer = setTimeout(() => {
+        this.hostTimer = null;
+        if (!this.players.get(this.hostId)?.socketId) this.passHost();
+        this.broadcast();
+      }, ROOMS.HOST_TRANSFER_GRACE_MS);
+    }
+    if (this.connected.length === 0) this.emptySince = Date.now();
+    this.broadcast();
+    this.checkAllAnswered();
+  }
+
+  /** Remove a player for good (they pressed Leave). */
+  remove(playerId: string) {
+    this.players.delete(playerId);
+    if (playerId === this.hostId) this.passHost();
+    if (this.connected.length === 0) this.emptySince = Date.now();
+    this.broadcast();
+    this.checkAllAnswered();
+  }
+
+  /** Give host to the next connected player (in join order). */
+  private passHost() {
+    const next = this.connected.find((p) => p.id !== this.hostId) ?? this.connected[0];
+    if (next) this.hostId = next.id;
+    else if (!this.players.has(this.hostId)) this.hostId = this.players.keys().next().value ?? '';
+  }
+
+  destroy() {
+    if (this.timer) clearTimeout(this.timer);
+    if (this.hostTimer) clearTimeout(this.hostTimer);
+    this.gameId++;
+  }
+}
+
+// ---------- Room manager + socket wiring ----------
+
+export function attachRooms(io: IO) {
+  const rooms = new Map<string, Room>();
+
+  const newCode = () => {
+    for (;;) {
+      let code = '';
+      for (let i = 0; i < ROOMS.CODE_LENGTH; i++) code += ROOMS.CODE_ALPHABET[Math.floor(Math.random() * ROOMS.CODE_ALPHABET.length)];
+      if (!rooms.has(code)) return code;
+    }
+  };
+
+  // Sweep rooms that have been empty too long.
+  setInterval(() => {
+    for (const [code, room] of rooms) {
+      if (room.players.size === 0 || (room.emptySince && Date.now() - room.emptySince > ROOMS.EMPTY_ROOM_TTL_MS)) {
+        room.destroy();
+        rooms.delete(code);
+        console.log(`[rooms] closed ${code} (${rooms.size} open)`);
+      }
+    }
+  }, 30_000).unref();
+
+  const roomOf = (s: Sock) => (s.data.code ? rooms.get(s.data.code) : undefined);
+  const isHost = (s: Sock, r: Room) => r.hostId === s.data.playerId;
+
+  /** A socket may only be in one room at a time. */
+  const leaveCurrent = (s: Sock, forever: boolean) => {
+    const r = roomOf(s);
+    if (!r || !s.data.playerId) return;
+    void s.leave(r.code);
+    if (forever) r.remove(s.data.playerId);
+    else r.detach(s.data.playerId);
+    s.data = {};
+  };
+
+  io.on('connection', (socket: Sock) => {
+    // Wrap handlers so a bad payload can never crash the server.
+    const safe = <A extends unknown[]>(fn: (...a: A) => void) => (...a: A) => {
+      try {
+        fn(...a);
+      } catch (err) {
+        console.error('[rooms] handler error', err);
+      }
+    };
+    const reply = (ack: unknown, a: JoinAck) => typeof ack === 'function' && ack(a);
+
+    socket.on('room:create', safe((p, ack) => {
+      const name = cleanName(p?.name);
+      if (!name) return reply(ack, { ok: false, error: 'Pick a nickname first.' });
+      leaveCurrent(socket, true);
+      const room = new Room(newCode(), io);
+      rooms.set(room.code, room);
+      const player = room.addPlayer(name, cleanLook(p?.look));
+      room.attach(player, socket);
+      console.log(`[rooms] ${room.code} created by ${name} (${rooms.size} open)`);
+      reply(ack, { ok: true, code: room.code, playerId: player.id, token: player.token, snapshot: room.snapshot() });
+      room.broadcast();
+    }));
+
+    socket.on('room:join', safe((p, ack) => {
+      const code = String(p?.code ?? '').toUpperCase().trim();
+      const room = rooms.get(code);
+      if (!room) return reply(ack, { ok: false, error: `No room called ${code || '????'}.` });
+      const name = cleanName(p?.name);
+      if (!name) return reply(ack, { ok: false, error: 'Pick a nickname first.' });
+      if (room.players.size >= ROOMS.MAX_PLAYERS) return reply(ack, { ok: false, error: 'That room is full.' });
+      if ([...room.players.values()].some((x) => x.name.toLowerCase() === name.toLowerCase())) {
+        return reply(ack, { ok: false, error: 'Someone in there already has that name.' });
+      }
+      leaveCurrent(socket, true);
+      const player = room.addPlayer(name, cleanLook(p?.look));
+      room.attach(player, socket);
+      reply(ack, { ok: true, code: room.code, playerId: player.id, token: player.token, snapshot: room.snapshot() });
+      room.broadcast();
+    }));
+
+    socket.on('room:rejoin', safe((p, ack) => {
+      const room = rooms.get(String(p?.code ?? '').toUpperCase());
+      const player = room?.players.get(String(p?.playerId ?? ''));
+      if (!room || !player || player.token !== p?.token) return reply(ack, { ok: false, error: 'That game is over.' });
+      if (socket.data.code && socket.data.code !== room.code) leaveCurrent(socket, false);
+      room.attach(player, socket);
+      reply(ack, { ok: true, code: room.code, playerId: player.id, token: player.token, snapshot: room.snapshot() });
+      room.broadcast();
+    }));
+
+    socket.on('room:leave', safe(() => leaveCurrent(socket, true)));
+
+    socket.on('room:settings', safe((s) => {
+      const r = roomOf(socket);
+      if (!r || !isHost(socket, r) || r.phase !== 'lobby') return;
+      r.settings = cleanSettings(s ?? {}, r.settings);
+      r.broadcast();
+    }));
+
+    socket.on('game:start', safe(() => {
+      const r = roomOf(socket);
+      if (r && isHost(socket, r)) void r.start();
+    }));
+
+    socket.on('game:answer', safe((p) => {
+      const r = roomOf(socket);
+      if (r && socket.data.playerId) r.answer(socket.data.playerId, Number(p?.index), Number(p?.choice));
+    }));
+
+    socket.on('game:playAgain', safe(() => {
+      const r = roomOf(socket);
+      if (r && isHost(socket, r)) r.playAgain();
+    }));
+
+    socket.on('disconnect', safe(() => leaveCurrent(socket, false)));
+  });
+
+  return rooms;
+}
