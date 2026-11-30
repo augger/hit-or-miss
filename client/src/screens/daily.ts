@@ -68,7 +68,6 @@ export function dailyScreen(app: HTMLElement) {
 function dailyIntroScreen(d: DailyPayload): Screen {
   return (app) => {
     const streak = store.dailyStreak(d.day);
-    const others = d.summary.players;
     app.className = 'setup daily';
     app.innerHTML = `
       <h2 class="screen-title">DAILY SESH <span class="num">#${d.number}</span></h2>
@@ -78,7 +77,7 @@ function dailyIntroScreen(d: DailyPayload): Screen {
         <p>🎯 <b>One shot.</b> No do-overs</p>
         <p>🏆 Then see how you stacked up</p>
       </div>
-      <p class="sub">${others ? `${others.toLocaleString()} ${others === 1 ? 'person has' : 'people have'} played today` : 'Be the first to play today'}${streak ? ` · 🔥 ${streak} day streak` : ''}</p>
+      ${streak ? `<p class="sub">🔥 ${streak} day streak. Keep it going.</p>` : ''}
       <div class="menu">
         <button class="btn big green start-btn">START THE SESH</button>
         <button class="btn back-btn">BACK</button>
@@ -211,7 +210,7 @@ function dailyResultsScreen(initial: DailySummary, fresh = false): Screen {
 
     const render = () => {
       const maxDist = Math.max(...s.dist, 1);
-      const est = s.estimated ? `<span class="est" title="Not many people have played yet, so these numbers include an estimate based on question difficulty">EST.</span>` : '';
+      const est = s.estimated ? `<span class="est" title="Early in the day these numbers include an estimate based on question difficulty">EST.</span>` : '';
       app.innerHTML = `
         <h2 class="screen-title">DAILY SESH <span class="num">#${s.number}</span></h2>
         ${fresh ? '<div class="badge pop">SESH COMPLETE</div>' : ''}
@@ -228,7 +227,7 @@ function dailyResultsScreen(initial: DailySummary, fresh = false): Screen {
         <div class="panel beat">
           <div class="beat-num">${me.beatPct}%</div>
           <div>of players you beat today ${est}</div>
-          <p class="sub">${s.players ? `${s.players.toLocaleString()} ${s.players === 1 ? 'player' : 'players'} so far · avg ${s.avgCorrect}/7` : 'avg ' + s.avgCorrect + '/7'}${s.estimated ? ' · not many players yet, so this includes an estimate' : ''}</p>
+          <p class="sub">Average today: ${s.avgCorrect}/7</p>
         </div>
         <div class="panel dist">
           <h3>HOW EVERYONE DID ${est}</h3>
