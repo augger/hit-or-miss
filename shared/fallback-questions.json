@@ -1,0 +1,878 @@
+[
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "How many sides does a hexagon have?",
+  "correct": "6",
+  "incorrect": [
+   "5",
+   "7",
+   "8"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "What color do you get when you mix blue and yellow paint?",
+  "correct": "Green",
+  "incorrect": [
+   "Purple",
+   "Orange",
+   "Brown"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "What is the hardest natural substance?",
+  "correct": "Diamond",
+  "incorrect": [
+   "Quartz",
+   "Topaz",
+   "Granite"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "How many cards are in a standard deck, not counting jokers?",
+  "correct": "52",
+  "incorrect": [
+   "48",
+   "54",
+   "56"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "Which country gifted the Statue of Liberty to the United States?",
+  "correct": "France",
+  "incorrect": [
+   "England",
+   "Spain",
+   "Italy"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "Which letter doesn't appear in any U.S. state name?",
+  "correct": "Q",
+  "incorrect": [
+   "Z",
+   "X",
+   "J"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "How many minutes are in a full day?",
+  "correct": "1,440",
+  "incorrect": [
+   "1,240",
+   "1,340",
+   "1,640"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "Which planet is known as the Red Planet?",
+  "correct": "Mars",
+  "incorrect": [
+   "Venus",
+   "Jupiter",
+   "Mercury"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "Which gas do plants absorb from the air for photosynthesis?",
+  "correct": "Carbon dioxide",
+  "incorrect": [
+   "Oxygen",
+   "Nitrogen",
+   "Hydrogen"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the chemical symbol for gold?",
+  "correct": "Au",
+  "incorrect": [
+   "Ag",
+   "Gd",
+   "Go"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "How many bones are in the adult human body?",
+  "correct": "206",
+  "incorrect": [
+   "186",
+   "212",
+   "230"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the most abundant gas in Earth&#039;s atmosphere?",
+  "correct": "Nitrogen",
+  "incorrect": [
+   "Oxygen",
+   "Argon",
+   "Carbon dioxide"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "What is the atomic number of carbon?",
+  "correct": "6",
+  "incorrect": [
+   "8",
+   "12",
+   "14"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "What is the largest planet in our Solar System?",
+  "correct": "Jupiter",
+  "incorrect": [
+   "Saturn",
+   "Neptune",
+   "Uranus"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "Which organ produces insulin?",
+  "correct": "Pancreas",
+  "incorrect": [
+   "Liver",
+   "Kidney",
+   "Spleen"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Roughly how fast does light travel in a vacuum?",
+  "correct": "300,000 km/s",
+  "incorrect": [
+   "150,000 km/s",
+   "30,000 km/s",
+   "1,000,000 km/s"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "What is the capital of Japan?",
+  "correct": "Tokyo",
+  "incorrect": [
+   "Kyoto",
+   "Osaka",
+   "Seoul"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "Which is the largest ocean on Earth?",
+  "correct": "Pacific",
+  "incorrect": [
+   "Atlantic",
+   "Indian",
+   "Arctic"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the capital of Australia?",
+  "correct": "Canberra",
+  "incorrect": [
+   "Sydney",
+   "Melbourne",
+   "Perth"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "Which river flows through Cairo?",
+  "correct": "Nile",
+  "incorrect": [
+   "Tigris",
+   "Euphrates",
+   "Congo"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the smallest country in the world by area?",
+  "correct": "Vatican City",
+  "incorrect": [
+   "Monaco",
+   "San Marino",
+   "Liechtenstein"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Which country has the most natural lakes?",
+  "correct": "Canada",
+  "incorrect": [
+   "Russia",
+   "United States",
+   "Finland"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "Mount Everest sits on the border of Nepal and which country?",
+  "correct": "China",
+  "incorrect": [
+   "India",
+   "Bhutan",
+   "Pakistan"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "What is the capital of Mongolia?",
+  "correct": "Ulaanbaatar",
+  "incorrect": [
+   "Astana",
+   "Bishkek",
+   "Tashkent"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Who was the first President of the United States?",
+  "correct": "George Washington",
+  "incorrect": [
+   "Thomas Jefferson",
+   "John Adams",
+   "Abraham Lincoln"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "In which year did World War II end?",
+  "correct": "1945",
+  "incorrect": [
+   "1944",
+   "1946",
+   "1939"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Which civilization built Machu Picchu?",
+  "correct": "Inca",
+  "incorrect": [
+   "Aztec",
+   "Maya",
+   "Olmec"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Who was the first person to walk on the Moon?",
+  "correct": "Neil Armstrong",
+  "incorrect": [
+   "Buzz Aldrin",
+   "Yuri Gagarin",
+   "Michael Collins"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "In which year did the Berlin Wall fall?",
+  "correct": "1989",
+  "incorrect": [
+   "1987",
+   "1991",
+   "1985"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Mansa Musa ruled which empire?",
+  "correct": "Mali Empire",
+  "incorrect": [
+   "Songhai Empire",
+   "Ghana Empire",
+   "Ethiopian Empire"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Who was the first female Prime Minister of the United Kingdom?",
+  "correct": "Margaret Thatcher",
+  "incorrect": [
+   "Theresa May",
+   "Liz Truss",
+   "Queen Victoria"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "In which year did the Titanic sink?",
+  "correct": "1912",
+  "incorrect": [
+   "1905",
+   "1915",
+   "1920"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Which movie features a clownfish searching for his son?",
+  "correct": "Finding Nemo",
+  "incorrect": [
+   "Shark Tale",
+   "The Little Mermaid",
+   "Moana"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Who directed &quot;Jurassic Park&quot; (1993)?",
+  "correct": "Steven Spielberg",
+  "incorrect": [
+   "James Cameron",
+   "George Lucas",
+   "Ridley Scott"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "In &quot;The Matrix&quot;, which pill does Neo take?",
+  "correct": "Red",
+  "incorrect": [
+   "Blue",
+   "Green",
+   "Yellow"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "Which film won the very first Academy Award for Best Picture?",
+  "correct": "Wings",
+  "incorrect": [
+   "Sunrise",
+   "The Jazz Singer",
+   "Metropolis"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Which hobbit does Elijah Wood play in &quot;The Lord of the Rings&quot;?",
+  "correct": "Frodo Baggins",
+  "incorrect": [
+   "Samwise Gamgee",
+   "Bilbo Baggins",
+   "Peregrin Took"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "&quot;The first rule is: you do not talk about it.&quot; Which 1999 film?",
+  "correct": "Fight Club",
+  "incorrect": [
+   "Office Space",
+   "The Matrix",
+   "Magnolia"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "In &quot;Pineapple Express&quot; (2008), what is Saul&#039;s job?",
+  "correct": "Weed dealer",
+  "incorrect": [
+   "Process server",
+   "Mechanic",
+   "Bartender"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "What was Cheech &amp; Chong&#039;s first feature film?",
+  "correct": "Up in Smoke",
+  "incorrect": [
+   "Half Baked",
+   "Friday",
+   "Dazed and Confused"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Who plays Smokey in &quot;Friday&quot; (1995)?",
+  "correct": "Chris Tucker",
+  "incorrect": [
+   "Ice Cube",
+   "Mike Epps",
+   "John Witherspoon"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Which band released the album &quot;Abbey Road&quot;?",
+  "correct": "The Beatles",
+  "incorrect": [
+   "The Rolling Stones",
+   "Pink Floyd",
+   "The Who"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "In which year was Pink Floyd&#039;s &quot;The Dark Side of the Moon&quot; released?",
+  "correct": "1973",
+  "incorrect": [
+   "1969",
+   "1977",
+   "1979"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Which artist is known as the &quot;King of Pop&quot;?",
+  "correct": "Michael Jackson",
+  "incorrect": [
+   "Elvis Presley",
+   "Prince",
+   "Justin Timberlake"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Bob Marley was from which country?",
+  "correct": "Jamaica",
+  "incorrect": [
+   "Trinidad and Tobago",
+   "Barbados",
+   "The Bahamas"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "How many strings does a standard guitar have?",
+  "correct": "6",
+  "incorrect": [
+   "4",
+   "5",
+   "7"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "What was Snoop Dogg&#039;s debut studio album?",
+  "correct": "Doggystyle",
+  "incorrect": [
+   "Tha Doggfather",
+   "The Chronic",
+   "Rhythm &amp; Gangsta"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Who composed &quot;The Four Seasons&quot;?",
+  "correct": "Antonio Vivaldi",
+  "incorrect": [
+   "Johann Sebastian Bach",
+   "Wolfgang Amadeus Mozart",
+   "George Frideric Handel"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "easy",
+  "question": "How many players does a soccer team have on the field?",
+  "correct": "11",
+  "incorrect": [
+   "9",
+   "10",
+   "12"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "easy",
+  "question": "In which sport would you perform a slam dunk?",
+  "correct": "Basketball",
+  "incorrect": [
+   "Volleyball",
+   "Tennis",
+   "Rugby"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "easy",
+  "question": "How many holes are played in a standard round of golf?",
+  "correct": "18",
+  "incorrect": [
+   "9",
+   "12",
+   "21"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "Which Grand Slam tennis tournament is played on grass?",
+  "correct": "Wimbledon",
+  "incorrect": [
+   "French Open",
+   "US Open",
+   "Australian Open"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "In bowling, what are three strikes in a row called?",
+  "correct": "A turkey",
+  "incorrect": [
+   "A hambone",
+   "A triple",
+   "A hat trick"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "What is the maximum break in snooker (without free balls)?",
+  "correct": "147",
+  "incorrect": [
+   "155",
+   "141",
+   "180"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "Which company created the PlayStation?",
+  "correct": "Sony",
+  "incorrect": [
+   "Nintendo",
+   "Microsoft",
+   "Sega"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "Which block-building game was created by Markus &quot;Notch&quot; Persson?",
+  "correct": "Minecraft",
+  "incorrect": [
+   "Terraria",
+   "Roblox",
+   "Fortnite"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "How many squares make up each piece in &quot;Tetris&quot;?",
+  "correct": "4",
+  "incorrect": [
+   "3",
+   "5",
+   "6"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "What is the princess&#039;s name in &quot;The Legend of Zelda&quot; series?",
+  "correct": "Zelda",
+  "incorrect": [
+   "Peach",
+   "Daisy",
+   "Rosalina"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "hard",
+  "question": "In which year was the original &quot;Pac-Man&quot; arcade game released?",
+  "correct": "1980",
+  "incorrect": [
+   "1978",
+   "1982",
+   "1984"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "Which game series stars Master Chief?",
+  "correct": "Halo",
+  "incorrect": [
+   "Gears of War",
+   "Destiny",
+   "Call of Duty"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "What is the fastest land animal?",
+  "correct": "Cheetah",
+  "incorrect": [
+   "Lion",
+   "Pronghorn",
+   "Greyhound"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "How many legs does a spider have?",
+  "correct": "8",
+  "incorrect": [
+   "6",
+   "10",
+   "12"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "What is a group of crows called?",
+  "correct": "A murder",
+  "incorrect": [
+   "A parliament",
+   "A pride",
+   "A gaggle"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Which mammal is capable of true flight?",
+  "correct": "Bat",
+  "incorrect": [
+   "Flying squirrel",
+   "Sugar glider",
+   "Colugo"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "How many hearts does an octopus have?",
+  "correct": "3",
+  "incorrect": [
+   "1",
+   "2",
+   "4"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Which egg-laying mammal has a duck-like bill?",
+  "correct": "Platypus",
+  "incorrect": [
+   "Echidna",
+   "Pangolin",
+   "Armadillo"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "What is the largest species of shark?",
+  "correct": "Whale shark",
+  "incorrect": [
+   "Great white shark",
+   "Basking shark",
+   "Tiger shark"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "Koalas eat almost nothing but the leaves of which tree?",
+  "correct": "Eucalyptus",
+  "incorrect": [
+   "Bamboo",
+   "Acacia",
+   "Banyan"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "In &quot;Friends&quot;, what is the name of the coffee shop?",
+  "correct": "Central Perk",
+  "incorrect": [
+   "Java Joe&#039;s",
+   "Monica&#039;s",
+   "The Grind"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "In &quot;Breaking Bad&quot;, what is Walter White&#039;s alias?",
+  "correct": "Heisenberg",
+  "incorrect": [
+   "Schrödinger",
+   "Einstein",
+   "Oppenheimer"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Which cartoon follows a mad-scientist grandpa and his grandson?",
+  "correct": "Rick and Morty",
+  "incorrect": [
+   "Futurama",
+   "Family Guy",
+   "Gravity Falls"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "In &quot;That &#039;70s Show&quot;, where does the gang usually hang out in a circle?",
+  "correct": "Eric&#039;s basement",
+  "incorrect": [
+   "Hyde&#039;s car",
+   "The Hub",
+   "Kelso&#039;s van"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "Which show is set in Pawnee, Indiana?",
+  "correct": "Parks and Recreation",
+  "incorrect": [
+   "The Office",
+   "Community",
+   "Brooklyn Nine-Nine"
+  ]
+ }
+]

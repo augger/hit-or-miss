@@ -1,0 +1,124 @@
+/**
+ * ============================================================
+ *  HIT OR MISS — GAME TUNING
+ * ============================================================
+ * Every number that affects gameplay lives here so you can tune
+ * the game without hunting through code. Shared by the client
+ * (solo mode, animations) and the server (multiplayer rules).
+ */
+
+// ---------- Timing ----------
+export const TIMING = {
+  /** Seconds players get per question. */
+  QUESTION_SECONDS: 15,
+  /** Extra ms the server still accepts an answer after time is up (network lag). */
+  ANSWER_GRACE_MS: 750,
+  /** Solo: how long the correct answer is shown before the next question. */
+  SOLO_REVEAL_MS: 2600,
+  /** Multiplayer: "who got it right" screen. */
+  MP_REVEAL_MS: 4000,
+  /** Multiplayer: short leaderboard between questions. */
+  MP_LEADERBOARD_MS: 4000,
+  /** Multiplayer: pause after everyone has answered before revealing. */
+  MP_ALL_ANSWERED_DELAY_MS: 700,
+  /** Countdown shown before the first question. */
+  GET_READY_MS: 3000,
+  /** Timer turns red / ticks for the last N seconds. */
+  WARNING_SECONDS: 5,
+} as const;
+
+// ---------- Scoring ----------
+export const SCORING = {
+  /** Points for any correct answer. */
+  BASE_POINTS: 100,
+  /** Max extra points for an instant answer (scales linearly with time left). */
+  SPEED_BONUS_MAX: 100,
+  /** Correct answers in a row needed to trigger a streak. */
+  STREAK_THRESHOLD: 3,
+  /** Multiplier at the threshold (e.g. 3rd correct in a row). */
+  STREAK_MULTIPLIER_START: 1.5,
+  /** Added for each further correct answer in the streak. */
+  STREAK_MULTIPLIER_STEP: 0.25,
+  /** Multiplier cap. */
+  STREAK_MULTIPLIER_MAX: 2.5,
+  /** Allowed question counts in the menus. */
+  QUESTION_COUNTS: [10, 15, 20] as const,
+} as const;
+
+// ---------- High meter ----------
+export const METER = {
+  MIN: 0,
+  MAX: 100,
+  /** Meter gained for a normal correct answer (single puff). */
+  GAIN_HIT: 9,
+  /** Meter gained for a streak answer (double puff). */
+  GAIN_STREAK_HIT: 15,
+  /** Meter lost on a wrong answer or timeout (cough, sober up a bit). */
+  DROP_MISS: 5,
+  /**
+   * "Highest of the Night" award: true = whoever reached the highest
+   * peak meter during the game; false = highest meter at the very end.
+   */
+  AWARD_USES_PEAK: true,
+} as const;
+
+/** Tiers in ascending order. `min` is the inclusive lower bound of the meter. */
+export const TIERS = [
+  { id: 0, name: 'Sober', min: 0, color: '#9aa0b4' },
+  { id: 1, name: 'Buzzed', min: 20, color: '#7dffb0' },
+  { id: 2, name: 'Lifted', min: 40, color: '#39ff14' },
+  { id: 3, name: 'Baked', min: 60, color: '#ffd23f' },
+  { id: 4, name: 'Cooked', min: 80, color: '#ff6ec7' },
+  { id: 5, name: 'Astral Plane', min: 100, color: '#b388ff' },
+] as const;
+
+export type TierId = (typeof TIERS)[number]['id'];
+
+// ---------- Rooms / multiplayer ----------
+export const ROOMS = {
+  CODE_LENGTH: 4,
+  /** Letters used for room codes (no I/O/0/1 lookalikes). */
+  CODE_ALPHABET: 'ABCDEFGHJKLMNPQRSTUVWXYZ',
+  MAX_PLAYERS: 12,
+  NAME_MAX_LENGTH: 12,
+  /** If the host disconnects, wait this long before handing host to someone else. */
+  HOST_TRANSFER_GRACE_MS: 4000,
+  /** Delete a room once nobody has been connected for this long. */
+  EMPTY_ROOM_TTL_MS: 5 * 60 * 1000,
+} as const;
+
+// ---------- Trivia source ----------
+export const TRIVIA = {
+  OPENTDB_URL: 'https://opentdb.com/api.php',
+  /** OpenTDB allows one request per IP every 5 seconds. */
+  OPENTDB_MIN_INTERVAL_MS: 5100,
+  OPENTDB_TIMEOUT_MS: 6000,
+  /** Client (solo) gives up on the server and uses bundled questions after this. */
+  CLIENT_FETCH_TIMEOUT_MS: 9000,
+} as const;
+
+/** Categories offered in menus. `id` = OpenTDB category id (0 = any). */
+export const CATEGORIES = [
+  { id: 0, name: 'Anything Goes' },
+  { id: 9, name: 'General Knowledge' },
+  { id: 11, name: 'Film' },
+  { id: 12, name: 'Music' },
+  { id: 14, name: 'Television' },
+  { id: 15, name: 'Video Games' },
+  { id: 17, name: 'Science & Nature' },
+  { id: 21, name: 'Sports' },
+  { id: 22, name: 'Geography' },
+  { id: 23, name: 'History' },
+  { id: 27, name: 'Animals' },
+] as const;
+
+export const DIFFICULTIES = ['any', 'easy', 'medium', 'hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
+// ---------- Character customization ----------
+export const LOOKS = {
+  /** Hoodie colors players can pick. */
+  COLORS: ['#39ff14', '#b388ff', '#ff6ec7', '#ffd23f', '#3fd0ff', '#ff7a3f', '#f4f4f4', '#ff4d6d'],
+  SKINS: ['#ffd9b8', '#f1c27d', '#c68642', '#8d5524', '#5c3a1e'],
+  HATS: ['beanie', 'cap', 'bucket', 'headband', 'wizard', 'flowers', 'none'] as const,
+} as const;
