@@ -233,7 +233,7 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 
 /* ---------- Game ---------- */
 .game { display: flex; flex-direction: column; gap: calc(var(--s) * 10px); position: relative; }
-.hud { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--s) * 8px); padding-right: calc(var(--s) * 52px); min-height: calc(var(--s) * 44px); }
+.hud { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--s) * 8px); padding-right: calc(var(--s) * 112px); min-height: calc(var(--s) * 44px); }
 .hud-q { color: var(--muted); }
 .hud-q b { color: var(--text); font-size: calc(var(--s) * 14px); }
 .hud-score b { color: var(--yellow); font-size: calc(var(--s) * 16px); display: inline-block; }
@@ -786,3 +786,25 @@ body.wide .home .daily-btn small { font-size: calc(var(--s) * 6px); }
 .next { text-align: center; color: var(--muted); font-size: calc(var(--s) * 10px); }
 .next b { color: var(--yellow); }
 @media (max-width: 480px) { .daily-top { grid-template-columns: 1fr; } }
+
+/* ---------- Music button ---------- */
+#music { right: calc(var(--s) * 60px); }
+
+/* ---------- Random events ---------- */
+.event-intro { display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 10px); text-align: center; padding: calc(var(--s) * 6px) 0; }
+.event-intro .ev-icon { font-size: calc(var(--s) * 44px); animation: evBounce 0.7s ease-in-out infinite alternate; }
+.event-intro b { font-size: calc(var(--s) * 20px); color: var(--ev); text-shadow: calc(var(--s) * 3px) calc(var(--s) * 3px) 0 #000, 0 0 calc(var(--s) * 16px) var(--ev); letter-spacing: 0.05em; }
+.event-intro small { font-size: calc(var(--s) * 10px); color: var(--text); line-height: 1.7; }
+@keyframes evBounce { from { transform: translateY(0) rotate(-6deg) scale(1); } to { transform: translateY(calc(var(--s) * -8px)) rotate(6deg) scale(1.12); } }
+.question-card.ev-pop { animation: evPop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes evPop { from { transform: scale(0.6) rotate(-3deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.game.ev-munchies .question-card { border-color: #ff9f1c; box-shadow: var(--shadow), 0 0 calc(var(--s) * 18px) rgba(255, 159, 28, 0.45); }
+.game.ev-paranoia .question-card { border-color: #b388ff; animation: paranoiaShake 2.4s ease-in-out infinite; }
+.game.ev-paranoia .q-meta { color: #b388ff; }
+@keyframes paranoiaShake { 0%, 100% { transform: none; } 20% { transform: translate(calc(var(--s) * -1px), calc(var(--s) * 1px)) rotate(-0.4deg); } 40% { transform: translate(calc(var(--s) * 1px), 0) rotate(0.3deg); } 60% { transform: translate(0, calc(var(--s) * -1px)); } }
+.game.ev-paranoia .answer { box-shadow: var(--shadow), 0 0 calc(var(--s) * 10px) rgba(179, 136, 255, 0.35); }
+.game.ev-lightning .question-card { border-color: #ffd23f; box-shadow: var(--shadow), 0 0 calc(var(--s) * 18px) rgba(255, 210, 63, 0.5); }
+.game.ev-lightning .q-meta { color: #ffd23f; }
+.game.ev-lightning .timer-fill { background: #ffd23f; animation: zap 0.35s steps(2) infinite; }
+@keyframes zap { 50% { filter: brightness(1.8); } }
+@media (prefers-reduced-motion: reduce) { .game.ev-paranoia .question-card, .event-intro .ev-icon, .game.ev-lightning .timer-fill { animation: none; } }

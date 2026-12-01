@@ -31,9 +31,17 @@ export function streakMultiplier(streak: number): number {
  * @param msLeft      time remaining when answered (0..question duration)
  * @param prevStreak  correct answers in a row before this one
  * @param meter       high meter before this answer
+ * @param opts.totalMs question length (Lightning questions are shorter)
+ * @param opts.bonus   event point multiplier (Paranoia 1.5x, Lightning 2x)
  */
-export function scoreAnswer(outcome: AnswerOutcome, msLeft: number, prevStreak: number, meter: number): AnswerResult {
-  const totalMs = TIMING.QUESTION_SECONDS * 1000;
+export function scoreAnswer(
+  outcome: AnswerOutcome,
+  msLeft: number,
+  prevStreak: number,
+  meter: number,
+  opts: { totalMs?: number; bonus?: number } = {},
+): AnswerResult {
+  const totalMs = opts.totalMs ?? TIMING.QUESTION_SECONDS * 1000;
   if (outcome !== 'correct') {
     return {
       outcome,
@@ -53,7 +61,7 @@ export function scoreAnswer(outcome: AnswerOutcome, msLeft: number, prevStreak: 
   const gain = streakHit ? METER.GAIN_STREAK_HIT : METER.GAIN_HIT;
   return {
     outcome,
-    points: Math.round((SCORING.BASE_POINTS + speedBonus) * multiplier),
+    points: Math.round((SCORING.BASE_POINTS + speedBonus) * multiplier * (opts.bonus ?? 1)),
     speedBonus,
     multiplier,
     streak,

@@ -12,6 +12,7 @@ import { addHits } from './hits';
 import { bump, bumpGame } from './stats';
 import { cleanSeen, qid } from '../shared/qid';
 import { loadQuestions } from '../shared/trivia';
+import { EVENTS, eventBonus, planEvents, questionMs, startsEvent, type GameEvent } from '../shared/events';
 import type {
   AnswerResult, ClientToServer, GameSettings, JoinAck, PlayerLook, Question, RevealInfo, RoomPhase, RoomSnapshot, ServerToClient,
 } from '../shared/types';
@@ -38,7 +39,6 @@ interface Player {
   answer: { choice: number; msLeft: number } | null;
 }
 
-const QUESTION_MS = TIMING.QUESTION_SECONDS * 1000;
 
 // ---------- Validation helpers ----------
 
@@ -78,6 +78,11 @@ export class Room {
   settings: GameSettings = { category: 0, difficulty: 'chill', count: 10 };
   players = new Map<string, Player>();
   questions: Question[] = [];
+  events: (GameEvent | null)[] = [];
+  /** Questions whose event intro has already been shown. */
+  private introduced = new Set<number>();
+  /** Length of the current question's timer (Lightning is shorter). */
+  private qDuration = 0;
   /** Question ids anyone in this room has seen (from their browsers + earlier games here). */
   seen = new Set<string>();
 
@@ -131,6 +136,7 @@ export class Room {
       phaseRemainingMs: Math.max(0, this.phaseEndsAt - Date.now()),
       phaseDurationMs: this.phaseDuration,
       questionSource: this.questionSource,
+      event: this.phase === 'lobby' || this.phase === 'final' || this.phase === 'loading' || this.phase === 'getready' ? null : (this.events[this.qIndex] ?? null),
     };
   }
 
@@ -162,6 +168,19 @@ export class Room {
     if (gameId !== this.gameId || (this.phase as RoomPhase) !== 'loading') return; // room changed meanwhile
     this.questions = questions;
     this.questionSource = source;
+    this.events = planEvents(questions.length, { noMunchies: this.settings.category === EVENTS.MUNCHIES_CATEGORY });
+    this.introduced.clear();
+    const munch = this.events.flatMap((e, i) => (e?.kind === 'munchies' ? [i] : []));
+    if (munch.length) {
+      const food = await loadQuestions(munch.length, EVENTS.MUNCHIES_CATEGORY, this.settings.difficulty, undefined, this.seen).catch(() => null);
+      if (gameId !== this.gameId || (this.phase as RoomPhase) !== 'loading') return;
+      munch.forEach((i, k) => {
+        const q = food?.questions[k];
+        if (q && q.category === 'Munchies') this.questions[i] = q;
+        else this.events[i] = null;
+      });
+      this.addSeen(this.questions.map((q) => qid(q.question)));
+    }
     bump('party_start');
     bump('party_players', [...this.players.values()].filter((p) => p.socketId).length);
     bumpGame(this.settings.category, this.settings.difficulty);
@@ -171,8 +190,16 @@ export class Room {
   private askQuestion() {
     for (const p of this.players.values()) p.answer = null;
     this.reveal = null;
+    const ev = this.events[this.qIndex] ?? null;
+    // New event: everyone sees its intro card first.
+    if (startsEvent(ev) && !this.introduced.has(this.qIndex)) {
+      this.introduced.add(this.qIndex);
+      this.setPhase('event', EVENTS.INTRO_MS, () => this.askQuestion());
+      return;
+    }
+    this.qDuration = questionMs(ev);
     // The server waits a little past the visible timer to accept laggy answers.
-    this.setPhase('question', QUESTION_MS, () => this.revealAnswer(), QUESTION_MS + TIMING.ANSWER_GRACE_MS);
+    this.setPhase('question', this.qDuration, () => this.revealAnswer(), this.qDuration + TIMING.ANSWER_GRACE_MS);
   }
 
   answer(playerId: string, index: number, choice: number) {
@@ -197,10 +224,11 @@ export class Room {
 
   private revealAnswer() {
     const q = this.questions[this.qIndex];
+    const ev = this.events[this.qIndex] ?? null;
     const results: RevealInfo['results'] = {};
     for (const p of this.players.values()) {
       const outcome = !p.answer ? 'timeout' : p.answer.choice === q.correctIndex ? 'correct' : 'wrong';
-      const res: AnswerResult = scoreAnswer(outcome, p.answer?.msLeft ?? 0, p.streak, p.meter);
+      const res: AnswerResult = scoreAnswer(outcome, p.answer?.msLeft ?? 0, p.streak, p.meter, { totalMs: this.qDuration || questionMs(ev), bonus: eventBonus(ev) });
       p.score += res.points;
       p.streak = res.streak;
       p.meter = res.meterAfter;
@@ -213,6 +241,14 @@ export class Room {
     }
     this.reveal = { index: this.qIndex, correctIndex: q.correctIndex, results };
     const last = this.qIndex >= this.questions.length - 1;
+    // Mid-Lightning: short reveal, skip the leaderboard, straight to the next one.
+    if (!last && ev?.kind === 'lightning' && this.events[this.qIndex + 1]?.kind === 'lightning') {
+      this.setPhase('reveal', EVENTS.LIGHTNING_REVEAL_MS, () => {
+        this.qIndex++;
+        this.askQuestion();
+      });
+      return;
+    }
     this.setPhase('reveal', TIMING.MP_REVEAL_MS, () => (last ? this.finish() : this.showLeaderboard()));
   }
 
@@ -236,6 +272,8 @@ export class Room {
     for (const [id, p] of this.players) if (!p.socketId) this.players.delete(id);
     this.resetScores();
     this.questions = [];
+    this.events = [];
+    this.introduced.clear();
     this.reveal = null;
     this.qIndex = 0;
     this.setPhase('lobby');

@@ -1,5 +1,6 @@
 /** Types shared between client and server. */
 import type { Difficulty, LOOKS } from './config';
+import type { GameEvent } from './events';
 
 export type HatId = (typeof LOOKS.HATS)[number];
 
@@ -49,7 +50,7 @@ export interface AnswerResult {
 
 // ---------- Multiplayer snapshots ----------
 
-export type RoomPhase = 'lobby' | 'loading' | 'getready' | 'question' | 'reveal' | 'leaderboard' | 'final';
+export type RoomPhase = 'lobby' | 'loading' | 'getready' | 'event' | 'question' | 'reveal' | 'leaderboard' | 'final';
 
 export interface PublicPlayer {
   id: string;
@@ -88,6 +89,8 @@ export interface RoomSnapshot {
   phaseDurationMs: number;
   /** 'opentdb' or 'fallback' once questions are loaded. */
   questionSource: string;
+  /** Random event on the current question (Munchies, Paranoia, Lightning), if any. */
+  event: GameEvent | null;
 }
 
 export interface JoinAck {

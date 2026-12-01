@@ -3,7 +3,7 @@
  * awards. Everything is rendered from the server's RoomSnapshot, so a
  * player who reconnects mid-game lands exactly where everyone else is.
  */
-import { ROOMS, TIMING } from '../../../shared/config';
+import { ROOMS } from '../../../shared/config';
 import { highestOfTheNight, tierFor } from '../../../shared/scoring';
 import type { JoinAck, PublicPlayer, RoomSnapshot } from '../../../shared/types';
 import { openShare } from '../share';
@@ -14,6 +14,7 @@ import { show, type Screen } from '../router';
 import { store } from '../storage';
 import { $, esc, floatText, toast } from '../ui';
 import { GameView } from './gameView';
+import { eventBonus, questionMs } from '../../../shared/events';
 import { hooks } from './hooks';
 import { settingsForm } from './settingsForm';
 
@@ -111,6 +112,7 @@ function partyScreen(init: JoinAck): Screen {
     let game: GameView | null = null;
     const minis = new Map<string, CharacterCard>();
     let shownQ = -1;
+    let introShown = -1;
     let animatedReveal = -1;
     let myChoice: number | null = null;
     let countdown = 0;
@@ -264,6 +266,7 @@ function partyScreen(init: JoinAck): Screen {
         onExit: () => leave(),
       });
       shownQ = -1;
+      introShown = -1;
       animatedReveal = -1;
       return () => {
         clearInterval(countdown);
@@ -308,12 +311,19 @@ function partyScreen(init: JoinAck): Screen {
           break;
         }
 
+        case 'event':
+          if (introShown !== snap.questionIndex && snap.event) {
+            introShown = snap.questionIndex;
+            g.eventIntro(snap.event);
+          }
+          break;
+
         case 'question': {
           if (shownQ !== snap.questionIndex && snap.question) {
             shownQ = snap.questionIndex;
             myChoice = null;
             if (snap.questionIndex === 0) sfx.play('go');
-            g.showQuestion(snap.question, snap.phaseRemainingMs, snap.phaseDurationMs);
+            g.showQuestion(snap.question, snap.phaseRemainingMs, snap.phaseDurationMs, snap.event);
             for (const c of minis.values()) c.el.classList.remove('right', 'missed');
           }
           // Rejoined after answering: lock the buttons.
@@ -346,9 +356,10 @@ function partyScreen(init: JoinAck): Screen {
       // Joined/rejoined during the reveal: show the question first.
       if (shownQ !== rv.index && snap.question) {
         shownQ = rv.index;
-        g.showQuestion(snap.question, 0, TIMING.QUESTION_SECONDS * 1000);
+        g.showQuestion(snap.question, 0, questionMs(snap.event), snap.event);
       }
       const mine = rv.results[me];
+      const bonus = eventBonus(snap.event);
       const pick = myChoice ?? (mine && mine.choice >= 0 ? mine.choice : null);
       g.revealAnswer(rv.correctIndex, pick);
 
@@ -360,10 +371,10 @@ function partyScreen(init: JoinAck): Screen {
           sfx.play('correct');
           if (mine.streakHit) {
             ch.doubleHit(mine.meterAfter);
-            g.banner(`DOUBLE HIT! x${mine.multiplier}`, 'var(--yellow)');
+            g.banner(`DOUBLE HIT! x${mine.multiplier}${bonus > 1 ? ` · ${bonus}X` : ''}`, 'var(--yellow)');
           } else {
             ch.hit(mine.meterAfter);
-            g.banner('NICE HIT!', 'var(--green)');
+            g.banner(bonus > 1 ? `NICE HIT! ${bonus}X` : 'NICE HIT!', 'var(--green)');
           }
           floatText(stage, `+${mine.points}`);
         } else {

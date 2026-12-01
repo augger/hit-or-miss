@@ -8,6 +8,7 @@ import './style.css';
 import { show } from './router';
 import { store } from './storage';
 import { initAudio, sfx } from './audio';
+import { initMusic, music } from './music';
 import { startFx } from './bgfx';
 import { isMobile, track } from './track';
 import { ageGateScreen } from './screens/ageGate';
@@ -24,6 +25,7 @@ hooks.host = () => void hostParty();
 hooks.join = (code?: string) => show(joinScreen(code ?? ''));
 
 initAudio();
+initMusic();
 startFx();
 
 /**
@@ -41,7 +43,8 @@ function fitScreen() {
 }
 fitScreen();
 addEventListener('resize', fitScreen);
-(window as unknown as { __sfx: unknown }).__sfx = sfx; // handy for checking audio state from devtools
+(window as unknown as { __sfx: unknown }).__sfx = sfx;
+(window as unknown as { __music: unknown }).__music = music; // handy for checking audio state from devtools
 
 async function start() {
   const params = new URLSearchParams(location.search);

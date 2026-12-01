@@ -11,6 +11,8 @@ import { charSound, sfx } from '../audio';
 import { burstFrom } from '../bgfx';
 import { store } from '../storage';
 import { qid } from '../../../shared/qid';
+import { EVENTS, EVENT_INFO, type GameEvent } from '../../../shared/events';
+import { music } from '../music';
 
 export interface GameViewOptions {
   look: PlayerLook;
@@ -44,6 +46,7 @@ export class GameView {
   private overlayEl: HTMLElement;
   private wakeLock: { release(): Promise<void> } | null = null;
   private shuffleTimer = 0;
+  private event: GameEvent | null = null;
   private confirmEl: HTMLElement;
   private onKey: (e: KeyboardEvent) => void = () => {};
 
@@ -88,6 +91,7 @@ export class GameView {
     this.timerNum = $('.timer-num', this.el);
 
     this.keepAwake();
+    music.start();
 
     // Exit: confirm first so a stray click doesn't end your game.
     this.confirmEl = document.createElement('div');
@@ -148,9 +152,11 @@ export class GameView {
   }
 
   /** Show a new question and start the countdown. */
-  showQuestion(q: PublicQuestion, remainingMs: number, durationMs = TIMING.QUESTION_SECONDS * 1000) {
+  showQuestion(q: PublicQuestion, remainingMs: number, durationMs = TIMING.QUESTION_SECONDS * 1000, event: GameEvent | null = null) {
     store.addSeen(qid(q.question)); // remember it so future games skip it
-    $('.q-meta', this.el).textContent = `${q.category} · ${q.difficulty}`;
+    this.setEvent(event);
+    const tag = event ? `${EVENT_INFO[event.kind].icon} ${event.kind === 'lightning' ? `LIGHTNING ${event.step}/${event.of}` : EVENT_INFO[event.kind].title} · ` : '';
+    $('.q-meta', this.el).textContent = `${tag}${q.category} · ${q.difficulty}`;
     const text = $('.q-text', this.el);
     text.textContent = q.question;
     replayClass($('.question-card', this.el), 'slide-in');
@@ -222,10 +228,32 @@ export class GameView {
     replayClass(o, 'fade-in');
   }
 
+  /** Mark the screen with the current event (drives CSS + Paranoia shuffling). */
+  private setEvent(ev: GameEvent | null) {
+    this.event = ev;
+    for (const k of ['munchies', 'paranoia', 'lightning']) this.el.classList.toggle(`ev-${k}`, ev?.kind === k);
+  }
+
+  /** Big event intro card in the question area ("⚡ LIGHTNING ROUND"). */
+  eventIntro(ev: GameEvent) {
+    const info = EVENT_INFO[ev.kind];
+    this.clearQuestion(`
+      <div class="event-intro ev-${ev.kind}" style="--ev:${info.color}">
+        <span class="ev-icon">${info.icon}</span>
+        <b>${info.title}</b>
+        <small>${info.sub}</small>
+      </div>`);
+    this.setEvent(ev);
+    this.setStatus('');
+    replayClass($('.question-card', this.el), 'ev-pop');
+    sfx.play(ev.kind === 'munchies' ? 'evMunchies' : ev.kind === 'paranoia' ? 'evParanoia' : 'evLightning');
+  }
+
   /** Clear question area (between rounds / during get-ready). */
   clearQuestion(text = '') {
     this.stopTimer();
     clearTimeout(this.shuffleTimer);
+    this.setEvent(null);
     $('.q-meta', this.el).textContent = '';
     $('.q-text', this.el).innerHTML = text;
     $$<HTMLButtonElement>('.answer', this.el).forEach((b) => {
@@ -296,7 +324,7 @@ export class GameView {
   private scheduleShuffle() {
     clearTimeout(this.shuffleTimer);
     const tier = Number(document.body.dataset.tier ?? 0);
-    const every = tier >= 6 ? 2600 : tier === 5 ? 3400 : tier === 4 ? 4500 : 0;
+    const every = this.event?.kind === 'paranoia' ? EVENTS.PARANOIA_SHUFFLE_MS : tier >= 6 ? 2600 : tier === 5 ? 3400 : tier === 4 ? 4500 : 0;
     this.shuffleTimer = window.setTimeout(() => {
       if (this.locked) return;
       if (every) this.shuffleAnswers();
@@ -328,6 +356,7 @@ export class GameView {
   }
 
   destroy() {
+    music.stop();
     clearTimeout(this.shuffleTimer);
     removeEventListener('keydown', this.onKey);
     this.confirmEl.remove();

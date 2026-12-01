@@ -8,7 +8,8 @@ import type { CharEvent } from './character/Character';
 
 export type SfxName =
   | 'inhale' | 'exhale' | 'bigExhale' | 'cough' | 'correct' | 'wrong'
-  | 'tierUp' | 'astral' | 'tick' | 'tap' | 'join' | 'go' | 'flick' | 'bubble' | 'greenOut';
+  | 'tierUp' | 'astral' | 'tick' | 'tap' | 'join' | 'go' | 'flick' | 'bubble' | 'greenOut'
+  | 'evMunchies' | 'evParanoia' | 'evLightning';
 
 class Sfx {
   private ctx: AudioContext | null = null;
@@ -151,7 +152,32 @@ class Sfx {
       case 'go':
         [392, 392, 784].forEach((f, i) => this.tone(t + i * 0.12, i === 2 ? 0.3 : 0.08, 'square', f, f, 0.14));
         break;
+      case 'evMunchies': // stomach growl + "ding" of a microwave
+        this.tone(t, 0.5, 'sawtooth', 70, 45, 0.16);
+        this.tone(t + 0.15, 0.45, 'sawtooth', 90, 55, 0.12);
+        this.noiseSweep(t, 0.6, 'lowpass', 300, 120, 0.25, 0.2, 0.001);
+        this.tone(t + 0.75, 0.6, 'sine', 1568, 1560, 0.16);
+        this.tone(t + 0.75, 0.6, 'sine', 2093, 2090, 0.06);
+        break;
+      case 'evParanoia': // creepy detuned warble
+        for (let i = 0; i < 6; i++) {
+          const f = i % 2 ? 311 : 294;
+          this.tone(t + i * 0.16, 0.2, 'triangle', f, f * 0.97, 0.1);
+          this.tone(t + i * 0.16, 0.2, 'sine', f * 1.5, f * 1.47, 0.05);
+        }
+        this.noiseSweep(t, 1.0, 'bandpass', 400, 2400, 0.05, 0.12, 0.001);
+        break;
+      case 'evLightning': // zap + thunder
+        for (let i = 0; i < 3; i++) this.noiseSweep(t + i * 0.06, 0.05, 'highpass', 6000, 3000, 0.5, 0.3, 0.001);
+        this.tone(t, 0.25, 'square', 1760, 220, 0.12);
+        this.noiseSweep(t + 0.2, 1.0, 'lowpass', 600, 80, 0.5, 0.35, 0.001);
+        break;
     }
+  }
+
+  /** Raw access for the music engine (null until audio is unlocked). */
+  get graph() {
+    return this.ctx && this.master && this.noise ? { ctx: this.ctx, out: this.master, noise: this.noise } : null;
   }
 
   /** One oscillator note with a frequency glide and a quick envelope. */

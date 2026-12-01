@@ -19,6 +19,7 @@ const KEYS = {
   mute: 'hom.mute',
   session: 'hom.session',
   seen: 'hom.seen',
+  music: 'hom.music',
   daily: 'hom.daily',
   dailyStreak: 'hom.dailyStreak',
 } as const;
@@ -58,6 +59,8 @@ export interface Session {
 export const store = {
   ageOk: () => read<boolean>(KEYS.age, false),
   setAgeOk: () => write(KEYS.age, true),
+  music: () => read<boolean>(KEYS.music, true),
+  setMusic: (on: boolean) => write(KEYS.music, on),
   /** Your Daily Sesh result for a day (if you finished it on this device). */
   daily: (day: string): DailyLocal | null => {
     const v = read<DailyLocal | null>(KEYS.daily, null);

@@ -14,6 +14,7 @@ import { track } from '../track';
 import { countHit } from '../hits';
 import { openShare } from '../share';
 import { DEFAULT_SETTINGS, settingsForm } from './settingsForm';
+import { EVENTS, eventBonus, planEvents, questionMs, startsEvent, type GameEvent } from '../../../shared/events';
 
 let lastSettings: GameSettings = { ...DEFAULT_SETTINGS };
 
@@ -49,6 +50,8 @@ export function soloGameScreen(settings: GameSettings): Screen {
     const timers: number[] = [];
     const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
     let questions: Question[] = [];
+    let events: (GameEvent | null)[] = [];
+    const introduced = new Set<number>();
     let answered = false;
     const st: SoloState = { index: 0, score: 0, streak: 0, bestStreak: 0, meter: 0, peakMeter: 0, correct: 0 };
 
@@ -63,8 +66,19 @@ export function soloGameScreen(settings: GameSettings): Screen {
     view.setHud({ index: 0, total: settings.count, score: 0, streak: 0 });
     view.clearQuestion('<span class="loading">Rolling up questions…</span>');
 
-    loadSoloQuestions(settings).then(({ questions: qs }) => {
+    loadSoloQuestions(settings).then(async ({ questions: qs }) => {
       questions = qs;
+      events = planEvents(qs.length, { noMunchies: settings.category === EVENTS.MUNCHIES_CATEGORY });
+      // Munchies Hit: swap those questions for food ones.
+      const munch = events.flatMap((e, i) => (e?.kind === 'munchies' ? [i] : []));
+      if (munch.length) {
+        const food = await loadSoloQuestions({ ...settings, category: EVENTS.MUNCHIES_CATEGORY, count: munch.length }).catch(() => null);
+        munch.forEach((i, k) => {
+          const q = food?.questions[k];
+          if (q && q.category === 'Munchies') questions[i] = q;
+          else events[i] = null; // couldn't get a food question: just play it normally
+        });
+      }
       track('solo_start', { category: settings.category, difficulty: settings.difficulty });
       // Dev-only hook so automated tests can find the right answers.
       if (import.meta.env.DEV) (window as unknown as { __solo: unknown }).__solo = { questions, st };
@@ -82,20 +96,30 @@ export function soloGameScreen(settings: GameSettings): Screen {
 
     function ask() {
       const q = questions[st.index];
-      answered = false;
+      const ev = events[st.index] ?? null;
       view.setHud({ index: st.index, total: questions.length, score: st.score, streak: st.streak });
-      const ms = TIMING.QUESTION_SECONDS * 1000;
-      view.showQuestion(q, ms, ms);
+      // New event coming up: show its intro card first.
+      if (startsEvent(ev) && !introduced.has(st.index)) {
+        introduced.add(st.index);
+        view.eventIntro(ev!);
+        later(ask, EVENTS.INTRO_MS);
+        return;
+      }
+      answered = false;
+      const ms = questionMs(ev);
+      view.showQuestion(q, ms, ms, ev);
     }
 
     function resolve(choice: number | null) {
       if (answered) return;
       answered = true;
       const q = questions[st.index];
+      const ev = events[st.index] ?? null;
       const msLeft = view.msLeft();
       view.stopTimer();
       const outcome: AnswerOutcome = choice === null ? 'timeout' : choice === q.correctIndex ? 'correct' : 'wrong';
-      const res = scoreAnswer(outcome, msLeft, st.streak, st.meter);
+      const bonus = eventBonus(ev);
+      const res = scoreAnswer(outcome, msLeft, st.streak, st.meter, { totalMs: questionMs(ev), bonus });
 
       st.score += res.points;
       st.streak = res.streak;
@@ -114,10 +138,10 @@ export function soloGameScreen(settings: GameSettings): Screen {
         countHit(res.streakHit ? 2 : 1);
         if (res.streakHit) {
           ch.doubleHit(res.meterAfter);
-          view.banner(`DOUBLE HIT! x${res.multiplier}`, 'var(--yellow)');
+          view.banner(`DOUBLE HIT! x${res.multiplier}${bonus > 1 ? ` · ${bonus}X` : ''}`, 'var(--yellow)');
         } else {
           ch.hit(res.meterAfter);
-          view.banner('NICE HIT!', 'var(--green)');
+          view.banner(bonus > 1 ? `NICE HIT! ${bonus}X` : 'NICE HIT!', 'var(--green)');
         }
         floatText(stage, `+${res.points}`);
       } else {
@@ -125,11 +149,13 @@ export function soloGameScreen(settings: GameSettings): Screen {
         view.banner(outcome === 'timeout' ? "TIME'S UP *COUGH*" : '*COUGH COUGH*', 'var(--red)');
       }
 
+      // Keep Lightning rounds snappy.
+      const inLightning = ev?.kind === 'lightning' && events[st.index + 1]?.kind === 'lightning';
       later(() => {
         st.index++;
         if (st.index >= questions.length) show(soloFinalScreen(st, questions.length));
         else ask();
-      }, TIMING.SOLO_REVEAL_MS);
+      }, inLightning ? EVENTS.LIGHTNING_REVEAL_MS : TIMING.SOLO_REVEAL_MS);
     }
 
     return () => {
