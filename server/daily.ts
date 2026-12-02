@@ -79,17 +79,22 @@ function legacyUsed() {
 }
 
 /** Pick a day's questions from the bank (pure, no storage). */
-export function pickQuestions(day: string): Question[] {
+export function pickQuestions(day: string, avoid: Set<string> = new Set()): Question[] {
   const n = dailyNumber(day);
   const b = getBuckets(day <= DAILY.LEGACY_POOL.until ? DAILY.LEGACY_POOL.size : undefined);
   const perDay: Record<string, number> = {};
   for (const d of DAILY.PLAN) perDay[d] = (perDay[d] ?? 0) + 1;
   const used: Record<string, number> = {};
+  const chosen = new Set<string>();
   const out = DAILY.PLAN.map((d) => {
     const k = used[d] ?? 0;
     used[d] = k + 1;
     const list = b[d];
-    const q = list[(((n - 1) * perDay[d] + k) % list.length + list.length) % list.length];
+    let at = (((n - 1) * perDay[d] + k) % list.length + list.length) % list.length;
+    // Skip anything shown recently (or already picked today), unless the bucket is exhausted.
+    for (let tries = 0; tries < list.length && (avoid.has(list[at].question) || chosen.has(list[at].question)); tries++) at = (at + 1) % list.length;
+    const q = list[at];
+    chosen.add(q.question);
     // Same answer order for everyone: correct + wrong answers in a seeded order.
     const correct = q.answers[q.correctIndex];
     const answers = seededShuffle([...q.answers].sort(), hash(day + q.question));
@@ -120,6 +125,16 @@ async function loadDay(day: string): Promise<Question[]> {
   if (upstashOn) {
     const key = `daily:${day}:qs`;
     try {
+      const existing = await redis<string | null>(['GET', key]);
+      if (!existing) {
+        // First pick of the day: steer clear of everything shown in the last few months.
+        const avoid = new Set<string>();
+        const keys: string[] = [];
+        for (let i = 1; i <= DAILY.AVOID_DAYS; i++) keys.push(`daily:${new Date(Date.parse(day + 'T12:00:00Z') - i * 86_400_000).toISOString().slice(0, 10)}:qs`);
+        const past = await redis<(string | null)[]>(['MGET', ...keys]);
+        for (const raw of past ?? []) if (raw) for (const q of JSON.parse(raw) as Question[]) avoid.add(q.question);
+        out = pickQuestions(day, avoid);
+      }
       await redis(['SET', key, JSON.stringify(out), 'NX', 'EX', 400 * 86_400]);
       const saved = await redis<string | null>(['GET', key]);
       if (saved) out = JSON.parse(saved) as Question[];

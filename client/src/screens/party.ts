@@ -377,8 +377,10 @@ function partyScreen(init: JoinAck): Screen {
             g.banner(bonus > 1 ? `NICE HIT! ${bonus}X` : 'NICE HIT!', 'var(--green)');
           }
           floatText(stage, `+${mine.points}`);
+          g.persona.react('correct', { streak: mine.streakHit });
         } else {
           sfx.play('wrong');
+          g.persona.react(mine.outcome === 'timeout' ? 'timeout' : 'wrong');
           ch.cough(mine.meterAfter);
           g.banner(mine.outcome === 'timeout' ? "TIME'S UP *COUGH*" : '*COUGH COUGH*', 'var(--red)');
         }

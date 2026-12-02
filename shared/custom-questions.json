@@ -10282,5 +10282,6029 @@
    "A star",
    "A black hole"
   ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "easy",
+  "question": "What does \"IYKYK\" mean?",
+  "correct": "If you know, you know",
+  "incorrect": [
+   "I'm young, you're kind",
+   "If you keep yapping",
+   "It yields your knowledge"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "easy",
+  "question": "If someone tells you to \"touch grass,\" what do they want?",
+  "correct": "For you to log off and go outside",
+  "incorrect": [
+   "For you to start gardening",
+   "For you to calm down and nap",
+   "For you to try yoga"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "easy",
+  "question": "What does it mean to be \"caught in 4K\"?",
+  "correct": "Caught red-handed with clear proof",
+  "incorrect": [
+   "Filmed in high quality on purpose",
+   "Going viral on YouTube",
+   "Getting a new phone camera"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "easy",
+  "question": "Which emoji do people use to say \"I'm dead\" from laughing?",
+  "correct": "Skull",
+  "incorrect": [
+   "Ghost",
+   "Coffin",
+   "Crying cat"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "medium",
+  "question": "Who is the singer you get tricked into watching when you're \"Rickrolled\"?",
+  "correct": "Rick Astley",
+  "incorrect": [
+   "Rick Ross",
+   "Rick James",
+   "Rick Springfield"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "medium",
+  "question": "In the \"Bing chilling\" clip, John Cena is eating what?",
+  "correct": "Ice cream",
+  "incorrect": [
+   "Dumplings",
+   "Noodles",
+   "A popsicle"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "medium",
+  "question": "The 2021 \"Bernie mittens\" meme came from which event?",
+  "correct": "A presidential inauguration",
+  "incorrect": [
+   "A rock concert",
+   "A football game",
+   "A snowball fight"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "medium",
+  "question": "Harambe, the meme legend, was what kind of animal?",
+  "correct": "Gorilla",
+  "incorrect": [
+   "Chimpanzee",
+   "Orangutan",
+   "Baboon"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "hard",
+  "question": "What was the real name of the dog in the \"Doge\" meme?",
+  "correct": "Kabosu",
+  "incorrect": [
+   "Kumo",
+   "Mochi",
+   "Hachi"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "hard",
+  "question": "In the \"Success Kid\" photo, what is the baby clutching?",
+  "correct": "A fistful of sand",
+  "incorrect": [
+   "A cookie",
+   "A toy truck",
+   "A dollar bill"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "hard",
+  "question": "The \"Ermahgerd\" girl is excited about which book series?",
+  "correct": "Goosebumps",
+  "incorrect": [
+   "Harry Potter",
+   "Captain Underpants",
+   "Twilight"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "hard",
+  "question": "\"Salt Bae,\" the chef with the arm sprinkle, is from which country?",
+  "correct": "Turkey",
+  "incorrect": [
+   "Lebanon",
+   "Greece",
+   "Italy"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "hard",
+  "question": "The original \"Trollface\" was drawn in which program?",
+  "correct": "MS Paint",
+  "incorrect": [
+   "Photoshop",
+   "Flash",
+   "GIMP"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "easy",
+  "question": "What is a grinder used for?",
+  "correct": "Breaking up buds",
+  "incorrect": [
+   "Rolling joints",
+   "Lighting bowls",
+   "Storing seeds"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "easy",
+  "question": "What is \"cottonmouth\"?",
+  "correct": "A super dry mouth",
+  "incorrect": [
+   "A cough that won't stop",
+   "A fluffy joint",
+   "A sore throat from a bong"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "easy",
+  "question": "What is a \"pre-roll\"?",
+  "correct": "A joint sold already rolled",
+  "incorrect": [
+   "A practice roll before the real one",
+   "The first hit of the day",
+   "A rolling paper with a filter"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "easy",
+  "question": "What does \"sesh\" mean?",
+  "correct": "A smoke session",
+  "incorrect": [
+   "A snack run",
+   "A nap",
+   "A type of pipe"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "medium",
+  "question": "Which Michigan college town hosts the yearly Hash Bash?",
+  "correct": "Ann Arbor",
+  "incorrect": [
+   "East Lansing",
+   "Kalamazoo",
+   "Detroit"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "medium",
+  "question": "Peter Tosh's 1976 song and album \"Legalize It\" is from which genre?",
+  "correct": "Reggae",
+  "incorrect": [
+   "Funk",
+   "Folk",
+   "Punk"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "medium",
+  "question": "The strain name \"Kush\" comes from a mountain range where?",
+  "correct": "Between Afghanistan and Pakistan",
+  "incorrect": [
+   "In Morocco",
+   "In Jamaica",
+   "In northern California"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "medium",
+  "question": "Which part of the cannabis plant has the most THC?",
+  "correct": "The flowers (buds)",
+  "incorrect": [
+   "The leaves",
+   "The stems",
+   "The roots"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "medium",
+  "question": "The day before Thanksgiving is called what by dispensaries?",
+  "correct": "Green Wednesday",
+  "incorrect": [
+   "Blaze Friday",
+   "Kush Tuesday",
+   "Stoner Sunday"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "What does the \"A\" in THCA stand for?",
+  "correct": "Acid",
+  "incorrect": [
+   "Active",
+   "Alcohol",
+   "Aromatic"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "As THC ages and breaks down, it turns into which sleepy cannabinoid?",
+  "correct": "CBN",
+  "incorrect": [
+   "CBD",
+   "CBG",
+   "THCV"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "Which 2018 US law made hemp legal at the federal level?",
+  "correct": "The Farm Bill",
+  "incorrect": [
+   "The Cannabis Act",
+   "The SAFE Banking Act",
+   "The MORE Act"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "Which president signed the Controlled Substances Act in 1970?",
+  "correct": "Richard Nixon",
+  "incorrect": [
+   "Lyndon Johnson",
+   "Gerald Ford",
+   "Ronald Reagan"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "Who gave Cannabis sativa its scientific name in 1753?",
+  "correct": "Carl Linnaeus",
+  "incorrect": [
+   "Charles Darwin",
+   "Gregor Mendel",
+   "Jean-Baptiste Lamarck"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "What is anandamide, nicknamed the \"bliss molecule\"?",
+  "correct": "A cannabinoid your body makes itself",
+  "incorrect": [
+   "A terpene in mangoes",
+   "A synthetic THC",
+   "A type of hash"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "Which company makes the iPhone?",
+  "correct": "Apple",
+  "incorrect": [
+   "Samsung",
+   "Google",
+   "Microsoft"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What is a \"bear market\"?",
+  "correct": "A long stretch of falling prices",
+  "incorrect": [
+   "A market for luxury goods",
+   "A rising market",
+   "A market that only trades on weekends"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Warren Buffett's company is called what?",
+  "correct": "Berkshire Hathaway",
+  "incorrect": [
+   "BlackRock",
+   "Bridgewater",
+   "Blackstone"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Which company was originally named \"BackRub\"?",
+  "correct": "Google",
+  "incorrect": [
+   "Yahoo",
+   "Amazon",
+   "eBay"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "On a stock ticker, which company uses \"TSLA\"?",
+  "correct": "Tesla",
+  "incorrect": [
+   "Tesco",
+   "T-Mobile",
+   "Toyota"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "What does \"EBITDA\" leave out of earnings?",
+  "correct": "Interest, taxes, depreciation and amortization",
+  "incorrect": [
+   "Only taxes",
+   "Revenue and costs",
+   "Dividends and buybacks"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Which company did Microsoft buy in 2016 for about $26 billion?",
+  "correct": "LinkedIn",
+  "incorrect": [
+   "Skype",
+   "GitHub",
+   "Activision"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "The \"Big Four\" accounting firms are Deloitte, PwC, EY and who?",
+  "correct": "KPMG",
+  "incorrect": [
+   "Accenture",
+   "McKinsey",
+   "BDO"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "What is the \"Rule of 72\" used to estimate?",
+  "correct": "How long money takes to double",
+  "incorrect": [
+   "Your retirement age",
+   "A fair stock price",
+   "How much to save each month"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "Who founded Spanx?",
+  "correct": "Sara Blakely",
+  "incorrect": [
+   "Kylie Jenner",
+   "Whitney Wolfe Herd",
+   "Sophia Amoruso"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "What is the main ingredient in hummus?",
+  "correct": "Chickpeas",
+  "incorrect": [
+   "Lentils",
+   "Black beans",
+   "Peas"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which company makes Twinkies?",
+  "correct": "Hostess",
+  "incorrect": [
+   "Little Debbie",
+   "Entenmann's",
+   "Nabisco"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "What is Dairy Queen's thick treat, served upside down, called?",
+  "correct": "The Blizzard",
+  "incorrect": [
+   "The Frosty",
+   "The McFlurry",
+   "The Avalanche"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which chain sells the Frosty?",
+  "correct": "Wendy's",
+  "incorrect": [
+   "Dairy Queen",
+   "Sonic",
+   "McDonald's"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which cereal has a tiger mascot named Tony?",
+  "correct": "Frosted Flakes",
+  "incorrect": [
+   "Froot Loops",
+   "Honey Smacks",
+   "Corn Pops"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which candy bar shares its name with our galaxy?",
+  "correct": "Milky Way",
+  "incorrect": [
+   "Mars",
+   "Galaxy",
+   "Starburst"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Poutine comes from which country?",
+  "correct": "Canada",
+  "incorrect": [
+   "France",
+   "Belgium",
+   "United States"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which city is the cheesesteak famous from?",
+  "correct": "Philadelphia",
+  "incorrect": [
+   "Chicago",
+   "Boston",
+   "Pittsburgh"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which fruit is the star of a piña colada?",
+  "correct": "Pineapple",
+  "incorrect": [
+   "Mango",
+   "Banana",
+   "Papaya"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Poutine is fries topped with gravy and what?",
+  "correct": "Cheese curds",
+  "incorrect": [
+   "Shredded cheddar",
+   "Bacon bits",
+   "Sour cream"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Hawaiian pizza was invented in which country?",
+  "correct": "Canada",
+  "incorrect": [
+   "United States",
+   "Italy",
+   "Australia"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "What does the Scoville scale measure?",
+  "correct": "How spicy something is",
+  "incorrect": [
+   "How sweet something is",
+   "Calories",
+   "How salty something is"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Which of these peppers is the hottest?",
+  "correct": "Carolina Reaper",
+  "incorrect": [
+   "Habanero",
+   "Jalapeño",
+   "Serrano"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Which spice gives curry its yellow color?",
+  "correct": "Turmeric",
+  "incorrect": [
+   "Cumin",
+   "Paprika",
+   "Saffron"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Which fast food chain used the slogan \"Have it your way\"?",
+  "correct": "Burger King",
+  "incorrect": [
+   "Wendy's",
+   "Arby's",
+   "Subway"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Umami is known as which taste?",
+  "correct": "Savory",
+  "incorrect": [
+   "Bitter",
+   "Sour",
+   "Spicy"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "In which country are Kit Kats famous for coming in flavors like matcha and sake?",
+  "correct": "Japan",
+  "incorrect": [
+   "South Korea",
+   "Switzerland",
+   "Thailand"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "What is the most expensive spice by weight?",
+  "correct": "Saffron",
+  "incorrect": [
+   "Vanilla",
+   "Cardamom",
+   "Black pepper"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "Which smelly fruit is banned on Singapore's public transit?",
+  "correct": "Durian",
+  "incorrect": [
+   "Jackfruit",
+   "Rambutan",
+   "Mangosteen"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "Ruth Wakefield invented which cookie at the Toll House Inn?",
+  "correct": "Chocolate chip",
+  "incorrect": [
+   "Peanut butter",
+   "Snickerdoodle",
+   "Oatmeal raisin"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "The sandwich is named after an Earl from which English town?",
+  "correct": "Sandwich",
+  "incorrect": [
+   "Bristol",
+   "Cheshire",
+   "Worcester"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "Marzipan is mainly made from which nut?",
+  "correct": "Almonds",
+  "incorrect": [
+   "Walnuts",
+   "Hazelnuts",
+   "Pistachios"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "Borscht gets its deep red color from what?",
+  "correct": "Beets",
+  "incorrect": [
+   "Tomatoes",
+   "Red cabbage",
+   "Paprika"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "In pasta, what does \"al dente\" literally mean?",
+  "correct": "To the tooth",
+  "incorrect": [
+   "To the bite",
+   "With the sauce",
+   "Half cooked"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "easy",
+  "question": "What is the name of the van in \"Scooby-Doo\"?",
+  "correct": "The Mystery Machine",
+  "incorrect": [
+   "The Snack Wagon",
+   "The Ghost Mobile",
+   "The Groovy Bus"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "easy",
+  "question": "Which Adult Swim show stars a talking milkshake, fries and a meatball?",
+  "correct": "Aqua Teen Hunger Force",
+  "incorrect": [
+   "Space Ghost Coast to Coast",
+   "Robot Chicken",
+   "Squidbillies"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "easy",
+  "question": "In \"Trailer Park Boys,\" which character loves cats and wears thick glasses?",
+  "correct": "Bubbles",
+  "incorrect": [
+   "Ricky",
+   "Julian",
+   "Lahey"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "easy",
+  "question": "Which Netflix show stars a talking horse who used to be a sitcom star?",
+  "correct": "BoJack Horseman",
+  "incorrect": [
+   "Big Mouth",
+   "Disenchantment",
+   "Tuca & Bertie"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "easy",
+  "question": "In \"The Simpsons,\" who is the laid-back school bus driver?",
+  "correct": "Otto",
+  "incorrect": [
+   "Moe",
+   "Barney",
+   "Cletus"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "In \"Bill & Ted's Excellent Adventure,\" which one does Keanu Reeves play?",
+  "correct": "Ted",
+  "incorrect": [
+   "Bill",
+   "Rufus",
+   "Napoleon"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "\"Trailer Park Boys\" is set in which Canadian province?",
+  "correct": "Nova Scotia",
+  "incorrect": [
+   "Ontario",
+   "Alberta",
+   "Manitoba"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "Who created \"Beavis and Butt-Head\"?",
+  "correct": "Mike Judge",
+  "incorrect": [
+   "Seth MacFarlane",
+   "Matt Groening",
+   "Trey Parker"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "In \"Harold & Kumar Go to White Castle,\" what is Harold's job?",
+  "correct": "Junior investment banker",
+  "incorrect": [
+   "Pizza delivery guy",
+   "Med student",
+   "Accountant at a car dealer"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "What is the third Harold & Kumar movie called?",
+  "correct": "A Very Harold & Kumar 3D Christmas",
+  "incorrect": [
+   "Harold & Kumar Go to Vegas",
+   "Harold & Kumar: Space Jam",
+   "Harold & Kumar Escape the Suburbs"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "Who plays Walter in \"The Big Lebowski\"?",
+  "correct": "John Goodman",
+  "incorrect": [
+   "Steve Buscemi",
+   "Philip Seymour Hoffman",
+   "John Turturro"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "Who co-created \"Rick and Morty\" with Justin Roiland?",
+  "correct": "Dan Harmon",
+  "incorrect": [
+   "Seth Rogen",
+   "Mike Judge",
+   "Dan Schneider"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "In \"That '70s Show,\" which character's home country is never revealed?",
+  "correct": "Fez",
+  "incorrect": [
+   "Kelso",
+   "Hyde",
+   "Red"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "\"Weeds\" aired on which network?",
+  "correct": "Showtime",
+  "incorrect": [
+   "HBO",
+   "FX",
+   "AMC"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "In \"Super Troopers,\" the troopers dare each other to say which word during a traffic stop?",
+  "correct": "Meow",
+  "incorrect": [
+   "Moo",
+   "Bingo",
+   "Squirrel"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "In \"Workaholics,\" what is the name of the guys' sketchy dealer friend?",
+  "correct": "Karl",
+  "incorrect": [
+   "Kenny",
+   "Carl's Jr.",
+   "Kyle"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "hard",
+  "question": "What is Shaggy's real first name in \"Scooby-Doo\"?",
+  "correct": "Norville",
+  "incorrect": [
+   "Norman",
+   "Stanley",
+   "Melvin"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "hard",
+  "question": "What is Bill and Ted's band called?",
+  "correct": "Wyld Stallyns",
+  "incorrect": [
+   "Most Excellent",
+   "Bodacious Dudes",
+   "Party On"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "hard",
+  "question": "Which producer made \"Pineapple Express\" with Seth Rogen?",
+  "correct": "Judd Apatow",
+  "incorrect": [
+   "Adam McKay",
+   "Todd Phillips",
+   "Ben Stiller"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "hard",
+  "question": "Danny McBride and James Franco star in which 2011 stoner fantasy movie?",
+  "correct": "Your Highness",
+  "incorrect": [
+   "The Sorcerer's Stoner",
+   "Knights of Badassdom",
+   "Pineapple Kingdom"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "hard",
+  "question": "What was Cheech & Chong's second movie, from 1980?",
+  "correct": "Cheech & Chong's Next Movie",
+  "incorrect": [
+   "Nice Dreams",
+   "Still Smokin'",
+   "Things Are Tough All Over"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "hard",
+  "question": "In \"Grandma's Boy,\" what is the name of the eccentric game designer?",
+  "correct": "JP",
+  "incorrect": [
+   "Dante",
+   "Jeff",
+   "Barry"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "In hip-hop, what does \"MC\" stand for?",
+  "correct": "Master of ceremonies",
+  "incorrect": [
+   "Music creator",
+   "Mic controller",
+   "Main character"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "Which rapper's real name is Aubrey Graham?",
+  "correct": "Drake",
+  "incorrect": [
+   "J. Cole",
+   "Logic",
+   "Future"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "Who released \"HUMBLE.\"?",
+  "correct": "Kendrick Lamar",
+  "incorrect": [
+   "J. Cole",
+   "Kanye West",
+   "Travis Scott"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "Who released \"Sicko Mode\"?",
+  "correct": "Travis Scott",
+  "incorrect": [
+   "Lil Uzi Vert",
+   "Future",
+   "Post Malone"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "Which rapper is nicknamed \"Yeezy\"?",
+  "correct": "Kanye West",
+  "incorrect": [
+   "Jay-Z",
+   "Kid Cudi",
+   "Pusha T"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "Who sang \"Super Bass\"?",
+  "correct": "Nicki Minaj",
+  "incorrect": [
+   "Cardi B",
+   "Iggy Azalea",
+   "Doja Cat"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "Who teamed up with Megan Thee Stallion on \"WAP\"?",
+  "correct": "Cardi B",
+  "incorrect": [
+   "Nicki Minaj",
+   "Saweetie",
+   "Latto"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Which record label did Dr. Dre found in 1996?",
+  "correct": "Aftermath Entertainment",
+  "incorrect": [
+   "Death Row Records",
+   "Bad Boy Records",
+   "Shady Records"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Dr. Dre co-founded Death Row Records with who?",
+  "correct": "Suge Knight",
+  "incorrect": [
+   "Eazy-E",
+   "Jimmy Iovine",
+   "Russell Simmons"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Kendrick Lamar's longtime label TDE stands for what?",
+  "correct": "Top Dawg Entertainment",
+  "incorrect": [
+   "The Dream Empire",
+   "Top Dollar Ent.",
+   "True Detroit Entertainment"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Lauryn Hill was part of which group?",
+  "correct": "The Fugees",
+  "incorrect": [
+   "TLC",
+   "Salt-N-Pepa",
+   "Arrested Development"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Which rapper's real name is Dwayne Carter?",
+  "correct": "Lil Wayne",
+  "incorrect": [
+   "Birdman",
+   "Juvenile",
+   "Master P"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Migos were Quavo, Offset and who?",
+  "correct": "Takeoff",
+  "incorrect": [
+   "Lil Baby",
+   "Gunna",
+   "Young Thug"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Megan Thee Stallion is from which city?",
+  "correct": "Houston",
+  "incorrect": [
+   "Dallas",
+   "Atlanta",
+   "Memphis"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Which rapper created and starred in the TV show \"Atlanta\"?",
+  "correct": "Donald Glover",
+  "incorrect": [
+   "Lil Dicky",
+   "Earl Sweatshirt",
+   "Big Boi"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Which Atlanta rapper had the hit \"Mask Off\"?",
+  "correct": "Future",
+  "incorrect": [
+   "Gucci Mane",
+   "2 Chainz",
+   "Young Thug"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Which rapper founded the company Roc Nation?",
+  "correct": "Jay-Z",
+  "incorrect": [
+   "Kanye West",
+   "Diddy",
+   "Damon Dash"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "Which rapper's real name is O'Shea Jackson?",
+  "correct": "Ice Cube",
+  "incorrect": [
+   "Ice-T",
+   "MC Ren",
+   "DJ Yella"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "Which rapper's real name is Curtis Jackson?",
+  "correct": "50 Cent",
+  "incorrect": [
+   "Lloyd Banks",
+   "Young Buck",
+   "Tony Yayo"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "Which rapper's real name is Belcalis Almánzar?",
+  "correct": "Cardi B",
+  "incorrect": [
+   "Bia",
+   "Latto",
+   "Ice Spice"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "What is Post Malone's real first name?",
+  "correct": "Austin",
+  "incorrect": [
+   "Malcolm",
+   "Peter",
+   "Jordan"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "In 2019, Childish Gambino's \"This Is America\" became the first rap song to win which Grammy?",
+  "correct": "Record of the Year",
+  "incorrect": [
+   "Best New Artist",
+   "Album of the Year",
+   "Best Music Video"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "What did Lil Uzi Vert famously have implanted in his forehead in 2021?",
+  "correct": "A pink diamond",
+  "incorrect": [
+   "A gold chain",
+   "A tiny speaker",
+   "A ruby star"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "Mac Miller's album released after his death in 2020 is called what?",
+  "correct": "Circles",
+  "incorrect": [
+   "Swimming",
+   "Faces",
+   "Balloonerism"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "Busta Rhymes was born in which New York borough?",
+  "correct": "Brooklyn",
+  "incorrect": [
+   "Queens",
+   "The Bronx",
+   "Manhattan"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "easy",
+  "question": "What do you call a group of stars that forms a pattern in the sky?",
+  "correct": "A constellation",
+  "incorrect": [
+   "A galaxy",
+   "A nebula",
+   "A cluster cloud"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "easy",
+  "question": "What causes Earth's seasons?",
+  "correct": "The tilt of Earth's axis",
+  "incorrect": [
+   "Earth's distance from the Sun",
+   "The Moon's orbit",
+   "Solar flares"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "easy",
+  "question": "Which planet shines brightest in our night sky?",
+  "correct": "Venus",
+  "incorrect": [
+   "Mars",
+   "Jupiter",
+   "Saturn"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "easy",
+  "question": "About how long does the Moon take to go around Earth?",
+  "correct": "About a month",
+  "incorrect": [
+   "About a day",
+   "About a week",
+   "About a year"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "What is the Moon slowly doing over time?",
+  "correct": "Drifting away from Earth",
+  "incorrect": [
+   "Getting closer to Earth",
+   "Shrinking",
+   "Speeding up its orbit"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "Which is the only planet in our solar system not named after a god?",
+  "correct": "Earth",
+  "incorrect": [
+   "Mars",
+   "Venus",
+   "Neptune"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "Which planet spins the fastest, with a day under 10 hours?",
+  "correct": "Jupiter",
+  "incorrect": [
+   "Mercury",
+   "Mars",
+   "Uranus"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "Which element makes up most of the Sun?",
+  "correct": "Hydrogen",
+  "incorrect": [
+   "Helium",
+   "Oxygen",
+   "Carbon"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "If you could fold a piece of paper 42 times, about how thick would it be?",
+  "correct": "Thick enough to reach the Moon",
+  "incorrect": [
+   "About a meter",
+   "As tall as a skyscraper",
+   "As tall as Mount Everest"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "There are more trees on Earth than stars in what?",
+  "correct": "The Milky Way",
+  "incorrect": [
+   "The whole universe",
+   "Our solar system",
+   "The Andromeda galaxy"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "What color is octopus blood?",
+  "correct": "Blue",
+  "incorrect": [
+   "Green",
+   "Purple",
+   "Clear"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "Your heart beats roughly how many times a day?",
+  "correct": "About 100,000",
+  "incorrect": [
+   "About 10,000",
+   "About 1 million",
+   "About 50,000"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "In summer heat, the Eiffel Tower gets what?",
+  "correct": "A little taller",
+  "incorrect": [
+   "A little shorter",
+   "Slightly darker",
+   "Slightly heavier"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "A googol is 1 followed by how many zeros?",
+  "correct": "100",
+  "incorrect": [
+   "10",
+   "1,000",
+   "1 million"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "Humans share about 98% of their DNA with which animal?",
+  "correct": "Chimpanzee",
+  "incorrect": [
+   "Pig",
+   "Dolphin",
+   "Dog"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "What color are sunsets on Mars?",
+  "correct": "Blue",
+  "incorrect": [
+   "Red",
+   "Green",
+   "Purple"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "Which planet has the fastest winds in our solar system?",
+  "correct": "Neptune",
+  "incorrect": [
+   "Jupiter",
+   "Saturn",
+   "Venus"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "Bananas are a tiny bit radioactive because they contain which element?",
+  "correct": "Potassium",
+  "incorrect": [
+   "Uranium",
+   "Iron",
+   "Calcium"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "Whose brain was taken by a pathologist after he died in 1955?",
+  "correct": "Albert Einstein",
+  "incorrect": [
+   "Nikola Tesla",
+   "Thomas Edison",
+   "Alan Turing"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "When hot water freezes faster than cold water, it's called what?",
+  "correct": "The Mpemba effect",
+  "incorrect": [
+   "The Doppler effect",
+   "The Leidenfrost effect",
+   "The Coriolis effect"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "What is the \"Overview Effect\" that astronauts report?",
+  "correct": "A shift in perspective from seeing Earth from space",
+  "incorrect": [
+   "Seeing double in zero gravity",
+   "Losing track of time",
+   "Hearing a hum in space"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "The golden ratio is about what number?",
+  "correct": "1.618",
+  "incorrect": [
+   "3.142",
+   "2.718",
+   "1.414"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "Which mathematician dreamed up a hotel with infinitely many rooms?",
+  "correct": "David Hilbert",
+  "incorrect": [
+   "Isaac Newton",
+   "Alan Turing",
+   "Pythagoras"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "Roughly how many times does lightning strike Earth every second?",
+  "correct": "About 45",
+  "incorrect": [
+   "About 4",
+   "About 400",
+   "About 4,000"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which Rugrats baby wears glasses and is scared of everything?",
+  "correct": "Chuckie",
+  "incorrect": [
+   "Tommy",
+   "Phil",
+   "Dil"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which boy band sang \"Bye Bye Bye\"?",
+  "correct": "*NSYNC",
+  "incorrect": [
+   "Backstreet Boys",
+   "98 Degrees",
+   "O-Town"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Who sang \"...Baby One More Time\"?",
+  "correct": "Britney Spears",
+  "incorrect": [
+   "Christina Aguilera",
+   "Mandy Moore",
+   "Jessica Simpson"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which mobile game had you slicing fruit with your finger?",
+  "correct": "Fruit Ninja",
+  "incorrect": [
+   "Cut the Rope",
+   "Doodle Jump",
+   "Temple Run"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which furry talking toy with big eyes was the 1998 must-have?",
+  "correct": "Furby",
+  "incorrect": [
+   "Tamagotchi",
+   "Tickle Me Elmo",
+   "Teddy Ruxpin"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "What power does Raven have in \"That's So Raven\"?",
+  "correct": "Psychic visions",
+  "incorrect": [
+   "Super speed",
+   "Invisibility",
+   "Mind control"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Who played Lizzie McGuire?",
+  "correct": "Hilary Duff",
+  "incorrect": [
+   "Raven-Symoné",
+   "Amanda Bynes",
+   "Lindsay Lohan"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which Disney show was set in the Tipton Hotel?",
+  "correct": "The Suite Life of Zack & Cody",
+  "incorrect": [
+   "Hannah Montana",
+   "Jessie",
+   "Sonny with a Chance"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which handheld did the original Pokémon Red and Blue play on?",
+  "correct": "Game Boy",
+  "incorrect": [
+   "Nintendo DS",
+   "Game Gear",
+   "PSP"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Who is Kim Possible's sidekick?",
+  "correct": "Ron Stoppable",
+  "incorrect": [
+   "Wade Load",
+   "Josh Mankey",
+   "Shego"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "What is the name of Ron Stoppable's naked mole-rat?",
+  "correct": "Rufus",
+  "incorrect": [
+   "Rocko",
+   "Ralph",
+   "Buster"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Kel, of \"Kenan & Kel,\" was famous for loving which drink?",
+  "correct": "Orange soda",
+  "incorrect": [
+   "Root beer",
+   "Grape juice",
+   "Chocolate milk"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Which twins played Zack and Cody?",
+  "correct": "Dylan and Cole Sprouse",
+  "incorrect": [
+   "The Olsen twins",
+   "The Jonas Brothers",
+   "The Dolan twins"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "What did \"AIM\" stand for?",
+  "correct": "AOL Instant Messenger",
+  "incorrect": [
+   "Active Internet Mail",
+   "Away In Messenger",
+   "All Instant Messages"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Which phone brand had the famous game \"Snake\"?",
+  "correct": "Nokia",
+  "incorrect": [
+   "Motorola",
+   "BlackBerry",
+   "Sony Ericsson"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "In which year did the first iPhone come out?",
+  "correct": "2007",
+  "incorrect": [
+   "2005",
+   "2008",
+   "2010"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Before streaming, Netflix's business was doing what?",
+  "correct": "Mailing DVDs to people",
+  "incorrect": [
+   "Renting video stores",
+   "Selling TVs",
+   "Making video games"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Who hosted MTV's \"Pimp My Ride\"?",
+  "correct": "Xzibit",
+  "incorrect": [
+   "Ludacris",
+   "Nick Cannon",
+   "Snoop Dogg"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Who was the original host of \"Blue's Clues\"?",
+  "correct": "Steve",
+  "incorrect": [
+   "Joe",
+   "Bob",
+   "Mike"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "In \"iCarly,\" what did Carly's older brother Spencer do for a living?",
+  "correct": "Make wacky sculptures",
+  "incorrect": [
+   "Run a restaurant",
+   "Teach at her school",
+   "Fly planes"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "hard",
+  "question": "The last Blockbuster store is in which US state?",
+  "correct": "Oregon",
+  "incorrect": [
+   "Alaska",
+   "Texas",
+   "Maine"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "hard",
+  "question": "What did MTV's \"TRL\" stand for?",
+  "correct": "Total Request Live",
+  "incorrect": [
+   "Top Rated List",
+   "The Real Lineup",
+   "Teen Request Live"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "hard",
+  "question": "The \"Charlie bit my finger\" brothers are from which country?",
+  "correct": "England",
+  "incorrect": [
+   "Australia",
+   "Ireland",
+   "Canada"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "hard",
+  "question": "Which 2006 viral video showed a man dancing through decades of dance moves?",
+  "correct": "Evolution of Dance",
+  "incorrect": [
+   "Numa Numa",
+   "Chocolate Rain",
+   "Here It Goes Again"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "hard",
+  "question": "What is the family name of the \"Spy Kids\"?",
+  "correct": "Cortez",
+  "incorrect": [
+   "Rodriguez",
+   "Castillo",
+   "Garcia"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "hard",
+  "question": "In which year did Club Penguin launch?",
+  "correct": "2005",
+  "incorrect": [
+   "2002",
+   "2008",
+   "2010"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "What is the freezing point of water in Celsius?",
+  "correct": "0 degrees",
+  "incorrect": [
+   "32 degrees",
+   "10 degrees",
+   "-10 degrees"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "How many hours are in a week?",
+  "correct": "168",
+  "incorrect": [
+   "144",
+   "160",
+   "172"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "What is the opposite of \"north\"?",
+  "correct": "South",
+  "incorrect": [
+   "East",
+   "West",
+   "Up"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "What is the Roman numeral for 50?",
+  "correct": "L",
+  "incorrect": [
+   "V",
+   "C",
+   "D"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "What does \"ASAP\" stand for?",
+  "correct": "As soon as possible",
+  "incorrect": [
+   "Always stay a pal",
+   "As simple as possible",
+   "Answer stated as planned"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "How many years are in a century?",
+  "correct": "100",
+  "incorrect": [
+   "10",
+   "50",
+   "1,000"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "How many tiny bones are in the middle ear?",
+  "correct": "3",
+  "incorrect": [
+   "2",
+   "4",
+   "6"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "What is the Roman numeral for 1,000?",
+  "correct": "M",
+  "incorrect": [
+   "K",
+   "D",
+   "C"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "What does \"SOS\" officially stand for?",
+  "correct": "Nothing, it was picked because it's easy to send in Morse code",
+  "incorrect": [
+   "Save Our Souls",
+   "Save Our Ship",
+   "Send Out Support"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "How many squares are on a chessboard?",
+  "correct": "64",
+  "incorrect": [
+   "32",
+   "48",
+   "81"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "In Morse code, what letter is a single dot?",
+  "correct": "E",
+  "incorrect": [
+   "A",
+   "T",
+   "I"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "What is the smallest prime number?",
+  "correct": "2",
+  "incorrect": [
+   "0",
+   "1",
+   "3"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "A \"baker's dozen\" is how many?",
+  "correct": "13",
+  "incorrect": [
+   "12",
+   "14",
+   "24"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "How many time zones does Russia span?",
+  "correct": "11",
+  "incorrect": [
+   "7",
+   "9",
+   "13"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "What is the name of the lion cub in \"The Lion King\"?",
+  "correct": "Simba",
+  "incorrect": [
+   "Mufasa",
+   "Nala",
+   "Scar"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Which movie features a theme park full of dinosaurs?",
+  "correct": "Jurassic Park",
+  "incorrect": [
+   "King Kong",
+   "Land of the Lost",
+   "Godzilla"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Who plays Iron Man in the Marvel movies?",
+  "correct": "Robert Downey Jr.",
+  "incorrect": [
+   "Chris Evans",
+   "Chris Hemsworth",
+   "Mark Ruffalo"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Which movie features the ship that hits an iceberg in 1912?",
+  "correct": "Titanic",
+  "incorrect": [
+   "Poseidon",
+   "The Perfect Storm",
+   "Pearl Harbor"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "What is the name of the snowman in \"Frozen\"?",
+  "correct": "Olaf",
+  "incorrect": [
+   "Sven",
+   "Kristoff",
+   "Hans"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Who directed \"Jaws\" and \"E.T.\"?",
+  "correct": "Steven Spielberg",
+  "incorrect": [
+   "George Lucas",
+   "James Cameron",
+   "Ridley Scott"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Which movie has the line \"Just keep swimming\"?",
+  "correct": "Finding Nemo",
+  "incorrect": [
+   "The Little Mermaid",
+   "Moana",
+   "Shark Tale"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "In \"The Godfather,\" what is the family's last name?",
+  "correct": "Corleone",
+  "incorrect": [
+   "Soprano",
+   "Gambino",
+   "Montana"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Which movie features the quote \"Why so serious?\"",
+  "correct": "The Dark Knight",
+  "incorrect": [
+   "Joker",
+   "Batman Begins",
+   "Suicide Squad"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Who directed \"Get Out\"?",
+  "correct": "Jordan Peele",
+  "incorrect": [
+   "Ari Aster",
+   "Spike Lee",
+   "Ryan Coogler"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "In \"Back to the Future,\" what speed does the DeLorean need to hit?",
+  "correct": "88 mph",
+  "incorrect": [
+   "77 mph",
+   "99 mph",
+   "120 mph"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Which studio made \"Spirited Away\"?",
+  "correct": "Studio Ghibli",
+  "incorrect": [
+   "Toei Animation",
+   "Pixar",
+   "DreamWorks"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "In \"The Hangover,\" the friends wake up in which city?",
+  "correct": "Las Vegas",
+  "incorrect": [
+   "Atlantic City",
+   "Miami",
+   "Reno"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Who plays Forrest Gump?",
+  "correct": "Tom Hanks",
+  "incorrect": [
+   "Kevin Costner",
+   "Robin Williams",
+   "Bill Murray"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Which character says \"To infinity and beyond!\"?",
+  "correct": "Buzz Lightyear",
+  "incorrect": [
+   "Woody",
+   "Mr. Incredible",
+   "Shrek"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "In \"Mean Girls,\" on Wednesdays they wear what color?",
+  "correct": "Pink",
+  "incorrect": [
+   "Black",
+   "Red",
+   "Purple"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Which movie features the dream-sharing heist team led by Cobb?",
+  "correct": "Inception",
+  "incorrect": [
+   "Tenet",
+   "Interstellar",
+   "The Prestige"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "Which film won the Oscar for Best Picture in 1998 (for 1997)?",
+  "correct": "Titanic",
+  "incorrect": [
+   "Good Will Hunting",
+   "L.A. Confidential",
+   "As Good as It Gets"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "Which director made \"Spirited Away\"?",
+  "correct": "Hayao Miyazaki",
+  "incorrect": [
+   "Isao Takahata",
+   "Makoto Shinkai",
+   "Satoshi Kon"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "What is the name of the computer in \"2001: A Space Odyssey\"?",
+  "correct": "HAL 9000",
+  "incorrect": [
+   "Skynet",
+   "MU-TH-UR",
+   "WOPR"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "In \"Pulp Fiction,\" what is famously in the briefcase?",
+  "correct": "It's never revealed",
+  "incorrect": [
+   "Gold bars",
+   "Diamonds",
+   "A soul"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "\"Rosebud\" is the mystery word in which film?",
+  "correct": "Citizen Kane",
+  "incorrect": [
+   "Casablanca",
+   "Vertigo",
+   "Sunset Boulevard"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "Who directed \"Everything Everywhere All at Once\"?",
+  "correct": "The Daniels",
+  "incorrect": [
+   "The Safdie brothers",
+   "The Coen brothers",
+   "The Russo brothers"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "In \"The Matrix,\" what is the name of the ship Morpheus captains?",
+  "correct": "The Nebuchadnezzar",
+  "incorrect": [
+   "The Serenity",
+   "The Normandy",
+   "The Nostromo"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "Which film was the first ever to gross over $2 billion worldwide?",
+  "correct": "Avatar",
+  "incorrect": [
+   "Titanic",
+   "Avengers: Endgame",
+   "Star Wars: The Force Awakens"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Who is known as the \"Queen of Pop\"?",
+  "correct": "Madonna",
+  "incorrect": [
+   "Lady Gaga",
+   "Britney Spears",
+   "Cher"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Which instrument has black and white keys?",
+  "correct": "Piano",
+  "incorrect": [
+   "Harp",
+   "Violin",
+   "Accordion"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Which band sang \"Hey Jude\"?",
+  "correct": "The Beatles",
+  "incorrect": [
+   "The Rolling Stones",
+   "The Beach Boys",
+   "The Who"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Which singer is known as \"the King of Rock and Roll\"?",
+  "correct": "Elvis Presley",
+  "incorrect": [
+   "Chuck Berry",
+   "Little Richard",
+   "Buddy Holly"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Who sang \"Bad Guy\"?",
+  "correct": "Billie Eilish",
+  "incorrect": [
+   "Olivia Rodrigo",
+   "Lorde",
+   "Halsey"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "How many members were in The Beatles?",
+  "correct": "4",
+  "incorrect": [
+   "3",
+   "5",
+   "6"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which singer's fans are called the \"BeyHive\"?",
+  "correct": "Beyoncé",
+  "incorrect": [
+   "Rihanna",
+   "Ariana Grande",
+   "Lizzo"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which band sang \"Smells Like Teen Spirit\"?",
+  "correct": "Nirvana",
+  "incorrect": [
+   "Green Day",
+   "Weezer",
+   "Foo Fighters"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which country is the band ABBA from?",
+  "correct": "Sweden",
+  "incorrect": [
+   "Norway",
+   "Denmark",
+   "Netherlands"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which K-pop group sang \"Dynamite\"?",
+  "correct": "BTS",
+  "incorrect": [
+   "BLACKPINK",
+   "EXO",
+   "TWICE"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which band's mascot is a skeleton named Eddie?",
+  "correct": "Iron Maiden",
+  "incorrect": [
+   "Metallica",
+   "Megadeth",
+   "Slayer"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Who sang \"Hotel California\"?",
+  "correct": "Eagles",
+  "incorrect": [
+   "Fleetwood Mac",
+   "Steely Dan",
+   "The Doobie Brothers"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "How many strings does a standard violin have?",
+  "correct": "4",
+  "incorrect": [
+   "5",
+   "6",
+   "3"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Which band released the album \"Rumours\" in 1977?",
+  "correct": "Fleetwood Mac",
+  "incorrect": [
+   "Eagles",
+   "The Doobie Brothers",
+   "Steely Dan"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Who was the drummer of The Beatles?",
+  "correct": "Ringo Starr",
+  "incorrect": [
+   "George Harrison",
+   "Pete Townshend",
+   "Keith Moon"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Which band's fans are called \"Phans\"?",
+  "correct": "Phish",
+  "incorrect": [
+   "Pearl Jam",
+   "Primus",
+   "Phoenix"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Which composer kept writing music after going deaf?",
+  "correct": "Ludwig van Beethoven",
+  "incorrect": [
+   "Wolfgang Amadeus Mozart",
+   "Johann Sebastian Bach",
+   "Frédéric Chopin"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Which band sang \"Stairway to Heaven\"?",
+  "correct": "Led Zeppelin",
+  "incorrect": [
+   "Deep Purple",
+   "Black Sabbath",
+   "The Doors"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Which artist released the album \"Blonde\" in 2016?",
+  "correct": "Frank Ocean",
+  "incorrect": [
+   "The Weeknd",
+   "Daniel Caesar",
+   "Childish Gambino"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "What tempo marking means \"very fast\"?",
+  "correct": "Presto",
+  "incorrect": [
+   "Largo",
+   "Adagio",
+   "Andante"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Who wrote the opera \"The Magic Flute\"?",
+  "correct": "Mozart",
+  "incorrect": [
+   "Verdi",
+   "Wagner",
+   "Puccini"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "What is the name of Daft Punk's first studio album?",
+  "correct": "Homework",
+  "incorrect": [
+   "Discovery",
+   "Random Access Memories",
+   "Human After All"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Which cartoon family runs a burger restaurant?",
+  "correct": "The Belchers",
+  "incorrect": [
+   "The Simpsons",
+   "The Griffins",
+   "The Hills"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Which cartoon family has a dad named Peter?",
+  "correct": "Family Guy",
+  "incorrect": [
+   "American Dad",
+   "The Simpsons",
+   "Bob's Burgers"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "In \"The Office,\" who is the regional manager in the early seasons?",
+  "correct": "Michael Scott",
+  "incorrect": [
+   "Dwight Schrute",
+   "Jim Halpert",
+   "Andy Bernard"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "In \"Friends,\" what is Ross's pet monkey named?",
+  "correct": "Marcel",
+  "incorrect": [
+   "George",
+   "Bubbles",
+   "Abu"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Which show is set in the fictional land of Westeros?",
+  "correct": "Game of Thrones",
+  "incorrect": [
+   "The Witcher",
+   "Vikings",
+   "The Last Kingdom"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Who lives in a trash can on \"Sesame Street\"?",
+  "correct": "Oscar the Grouch",
+  "incorrect": [
+   "Elmo",
+   "Big Bird",
+   "Cookie Monster"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Which family lives at 742 Evergreen Terrace?",
+  "correct": "The Simpsons",
+  "incorrect": [
+   "The Griffins",
+   "The Belchers",
+   "The Smiths"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Which show follows the Dunphys, the Pritchetts and the Tuckers?",
+  "correct": "Modern Family",
+  "incorrect": [
+   "Arrested Development",
+   "This Is Us",
+   "Parenthood"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "Which show's spinoff is \"Better Call Saul\"?",
+  "correct": "Breaking Bad",
+  "incorrect": [
+   "The Sopranos",
+   "The Wire",
+   "Ozark"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "In \"Friends,\" what is the name of Joey's stuffed penguin?",
+  "correct": "Hugsy",
+  "incorrect": [
+   "Waddles",
+   "Pengy",
+   "Mr. Flippers"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "In \"Squid Game,\" what is the first game the players play?",
+  "correct": "Red Light, Green Light",
+  "incorrect": [
+   "Tug of war",
+   "Marbles",
+   "Glass bridge"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "Which show features Tony, a mob boss who sees a therapist?",
+  "correct": "The Sopranos",
+  "incorrect": [
+   "Boardwalk Empire",
+   "The Wire",
+   "Peaky Blinders"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "What is the name of the bar in \"It's Always Sunny in Philadelphia\"?",
+  "correct": "Paddy's Pub",
+  "incorrect": [
+   "Moe's Tavern",
+   "MacLaren's",
+   "Cheers"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "In \"Avatar: The Last Airbender,\" who is Zuko's uncle?",
+  "correct": "Iroh",
+  "incorrect": [
+   "Ozai",
+   "Zhao",
+   "Sokka"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "In \"The Simpsons,\" what is the name of the town's nuclear plant owner?",
+  "correct": "Mr. Burns",
+  "incorrect": [
+   "Mr. Smithers",
+   "Mr. Skinner",
+   "Mr. Krabs"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "In \"Breaking Bad,\" what is Saul Goodman's real name?",
+  "correct": "Jimmy McGill",
+  "incorrect": [
+   "Chuck McGill",
+   "Howard Hamlin",
+   "Mike Ehrmantraut"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "In \"Game of Thrones,\" what is the name of Arya Stark's sword?",
+  "correct": "Needle",
+  "incorrect": [
+   "Longclaw",
+   "Ice",
+   "Oathkeeper"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "In \"The Office,\" what is the name of Angela's cat that Dwight kills?",
+  "correct": "Sprinkles",
+  "incorrect": [
+   "Bandit",
+   "Princess Lady",
+   "Garbage"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "In \"Seinfeld,\" what is the name of George's fake architecture alias?",
+  "correct": "Art Vandelay",
+  "incorrect": [
+   "Kel Varnsen",
+   "Dr. Van Nostrand",
+   "Buck Naked"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "\"Peaky Blinders\" is set in which English city?",
+  "correct": "Birmingham",
+  "incorrect": [
+   "Manchester",
+   "Liverpool",
+   "London"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "In \"Stranger Things,\" what is the name of the small Indiana town?",
+  "correct": "Hawkins",
+  "incorrect": [
+   "Derry",
+   "Riverdale",
+   "Twin Peaks"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "Which show's friends hang out at MacLaren's Pub?",
+  "correct": "How I Met Your Mother",
+  "incorrect": [
+   "Friends",
+   "New Girl",
+   "Happy Endings"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "In \"Succession,\" what is the Roy family's company called?",
+  "correct": "Waystar Royco",
+  "incorrect": [
+   "Pierce Global",
+   "Roy Holdings",
+   "Gojo"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "What is the name of the princess Mario usually rescues?",
+  "correct": "Peach",
+  "incorrect": [
+   "Daisy",
+   "Zelda",
+   "Rosalina"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "Which game is famous for \"Victory Royale\"?",
+  "correct": "Fortnite",
+  "incorrect": [
+   "PUBG",
+   "Apex Legends",
+   "Warzone"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "Which Pokémon is a fire lizard with a flame on its tail?",
+  "correct": "Charmander",
+  "incorrect": [
+   "Squirtle",
+   "Bulbasaur",
+   "Vulpix"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "What color is Pac-Man?",
+  "correct": "Yellow",
+  "incorrect": [
+   "Red",
+   "Blue",
+   "Green"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "Which falling-block puzzle game was created in the Soviet Union?",
+  "correct": "Tetris",
+  "incorrect": [
+   "Bejeweled",
+   "Dr. Mario",
+   "Columns"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "In \"The Legend of Zelda,\" what is the name of the evil king?",
+  "correct": "Ganondorf",
+  "incorrect": [
+   "Bowser",
+   "Dedede",
+   "Ridley"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "Which game series features the cities Vice City and Liberty City?",
+  "correct": "Grand Theft Auto",
+  "incorrect": [
+   "Saints Row",
+   "Mafia",
+   "Sleeping Dogs"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "What is the name of the main character in \"God of War\"?",
+  "correct": "Kratos",
+  "incorrect": [
+   "Atreus",
+   "Zeus",
+   "Baldur"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "Which Nintendo character is a pink puffball who inhales enemies?",
+  "correct": "Kirby",
+  "incorrect": [
+   "Jigglypuff",
+   "Yoshi",
+   "Toad"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "Which game made \"Press F to pay respects\" a meme?",
+  "correct": "Call of Duty: Advanced Warfare",
+  "incorrect": [
+   "Battlefield 1",
+   "Halo 3",
+   "Gears of War 2"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "What are the fighting monsters in \"Pokémon\" stored in?",
+  "correct": "Poké Balls",
+  "incorrect": [
+   "Capsules",
+   "Cages",
+   "Crystals"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "Which battle royale game launched in 2019 from the makers of \"Titanfall\"?",
+  "correct": "Apex Legends",
+  "incorrect": [
+   "Fortnite",
+   "Warzone",
+   "Spellbreak"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "In \"Red Dead Redemption 2,\" who is the main character?",
+  "correct": "Arthur Morgan",
+  "incorrect": [
+   "John Marston",
+   "Dutch van der Linde",
+   "Micah Bell"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "Which game's fighters include Scorpion and Sub-Zero?",
+  "correct": "Mortal Kombat",
+  "incorrect": [
+   "Street Fighter",
+   "Tekken",
+   "Killer Instinct"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "hard",
+  "question": "In which year was the original Nintendo Switch released?",
+  "correct": "2017",
+  "incorrect": [
+   "2015",
+   "2016",
+   "2018"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "hard",
+  "question": "In \"Dark Souls\" and \"Elden Ring,\" which company is the developer?",
+  "correct": "FromSoftware",
+  "incorrect": [
+   "Capcom",
+   "Square Enix",
+   "Team Ninja"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "hard",
+  "question": "In \"The Legend of Zelda: Breath of the Wild,\" what are the giant machines called?",
+  "correct": "Divine Beasts",
+  "incorrect": [
+   "Guardians",
+   "Titans",
+   "Colossi"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "hard",
+  "question": "In \"Minecraft,\" what do you need to build to reach the Nether?",
+  "correct": "An obsidian portal",
+  "incorrect": [
+   "A diamond gate",
+   "A redstone door",
+   "An end crystal"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "hard",
+  "question": "Which country is the game company Nintendo from?",
+  "correct": "Japan",
+  "incorrect": [
+   "South Korea",
+   "China",
+   "United States"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "easy",
+  "question": "In which sport do you use a puck?",
+  "correct": "Ice hockey",
+  "incorrect": [
+   "Lacrosse",
+   "Curling",
+   "Field hockey"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "easy",
+  "question": "In tennis, what is a score of zero called?",
+  "correct": "Love",
+  "incorrect": [
+   "Nil",
+   "Zip",
+   "Duck"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "easy",
+  "question": "How many bases are on a baseball diamond, counting home plate?",
+  "correct": "4",
+  "incorrect": [
+   "3",
+   "5",
+   "6"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "How many minutes is an NBA game, not counting overtime?",
+  "correct": "48",
+  "incorrect": [
+   "40",
+   "60",
+   "36"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "What is the name of the NFL championship trophy?",
+  "correct": "The Vince Lombardi Trophy",
+  "incorrect": [
+   "The Stanley Cup",
+   "The Larry O'Brien Trophy",
+   "The Heisman Trophy"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "Which sport uses the terms \"birdie\" and \"eagle\"?",
+  "correct": "Golf",
+  "incorrect": [
+   "Badminton",
+   "Archery",
+   "Tennis"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "In bowling, what is it called when you knock down all pins on the first roll?",
+  "correct": "A strike",
+  "incorrect": [
+   "A spare",
+   "A turkey",
+   "A split"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "Which NBA team plays home games in Madison Square Garden?",
+  "correct": "New York Knicks",
+  "incorrect": [
+   "Brooklyn Nets",
+   "Boston Celtics",
+   "Philadelphia 76ers"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "Which boxer was nicknamed \"Iron Mike\"?",
+  "correct": "Mike Tyson",
+  "incorrect": [
+   "Mike Holmes",
+   "Michael Spinks",
+   "Mike McCallum"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "In which sport is the Tour de France?",
+  "correct": "Cycling",
+  "incorrect": [
+   "Running",
+   "Car racing",
+   "Horse racing"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "What does \"MVP\" stand for?",
+  "correct": "Most Valuable Player",
+  "incorrect": [
+   "Most Victorious Player",
+   "Main Varsity Player",
+   "Major Veteran Pick"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "How long is an Olympic swimming pool?",
+  "correct": "50 meters",
+  "incorrect": [
+   "25 meters",
+   "100 meters",
+   "75 meters"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "In golf, what is a score of three under par on one hole called?",
+  "correct": "An albatross",
+  "incorrect": [
+   "An eagle",
+   "A condor",
+   "A birdie"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "Which NFL team has appeared in the most Super Bowls?",
+  "correct": "New England Patriots",
+  "incorrect": [
+   "Dallas Cowboys",
+   "Pittsburgh Steelers",
+   "San Francisco 49ers"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "In which city were the first modern Olympic Games held in 1896?",
+  "correct": "Athens",
+  "incorrect": [
+   "Paris",
+   "London",
+   "Rome"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "In cricket, how many balls are in a standard over?",
+  "correct": "6",
+  "incorrect": [
+   "4",
+   "5",
+   "8"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "easy",
+  "question": "Which sport is played at Wimbledon?",
+  "correct": "Tennis",
+  "incorrect": [
+   "Golf",
+   "Cricket",
+   "Polo"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "In which sport do teams compete for the Ryder Cup?",
+  "correct": "Golf",
+  "incorrect": [
+   "Tennis",
+   "Sailing",
+   "Rugby"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "What is the boiling point of water in Celsius at sea level?",
+  "correct": "100 degrees",
+  "incorrect": [
+   "90 degrees",
+   "212 degrees",
+   "120 degrees"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "Which organ pumps blood around your body?",
+  "correct": "The heart",
+  "incorrect": [
+   "The lungs",
+   "The liver",
+   "The kidneys"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "Ice is water in which state of matter?",
+  "correct": "Solid",
+  "incorrect": [
+   "Liquid",
+   "Gas",
+   "Plasma"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "What do you use to look at things too small to see?",
+  "correct": "A microscope",
+  "incorrect": [
+   "A telescope",
+   "A periscope",
+   "A stethoscope"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "Oranges are famous for having lots of which vitamin?",
+  "correct": "Vitamin C",
+  "incorrect": [
+   "Vitamin A",
+   "Vitamin D",
+   "Vitamin K"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "What process do plants use to make food from sunlight?",
+  "correct": "Photosynthesis",
+  "incorrect": [
+   "Respiration",
+   "Fermentation",
+   "Digestion"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the chemical symbol for iron?",
+  "correct": "Fe",
+  "incorrect": [
+   "Ir",
+   "In",
+   "I"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "How many chromosomes do most humans have?",
+  "correct": "46",
+  "incorrect": [
+   "23",
+   "44",
+   "48"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the largest organ inside the human body?",
+  "correct": "The liver",
+  "incorrect": [
+   "The brain",
+   "The lungs",
+   "The stomach"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the study of earthquakes called?",
+  "correct": "Seismology",
+  "incorrect": [
+   "Volcanology",
+   "Meteorology",
+   "Geodesy"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the unit of force named after a famous scientist?",
+  "correct": "Newton",
+  "incorrect": [
+   "Joule",
+   "Watt",
+   "Pascal"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "Which particle has a negative charge?",
+  "correct": "Electron",
+  "incorrect": [
+   "Proton",
+   "Neutron",
+   "Photon"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "Does sound travel faster through water or through air?",
+  "correct": "Water",
+  "incorrect": [
+   "Air",
+   "The same",
+   "Sound can't travel through water"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the longest bone in the human body?",
+  "correct": "Femur",
+  "incorrect": [
+   "Tibia",
+   "Humerus",
+   "Spine"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What does DNA stand for?",
+  "correct": "Deoxyribonucleic acid",
+  "incorrect": [
+   "Dinitrogen acid",
+   "Double nucleic acid",
+   "Dynamic nuclear array"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the smallest unit of life?",
+  "correct": "The cell",
+  "incorrect": [
+   "The atom",
+   "The molecule",
+   "The gene"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "Which blood vessels carry blood away from the heart?",
+  "correct": "Arteries",
+  "incorrect": [
+   "Veins",
+   "Capillaries",
+   "Lymph nodes"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What was the supercontinent called that broke apart millions of years ago?",
+  "correct": "Pangaea",
+  "incorrect": [
+   "Gondwana Prime",
+   "Atlantis",
+   "Laurasia Major"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "What is the unit of electric current?",
+  "correct": "Ampere",
+  "incorrect": [
+   "Volt",
+   "Ohm",
+   "Watt"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "What is the chemical symbol for tungsten?",
+  "correct": "W",
+  "incorrect": [
+   "Tu",
+   "Tg",
+   "Tn"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Who discovered penicillin?",
+  "correct": "Alexander Fleming",
+  "incorrect": [
+   "Louis Pasteur",
+   "Marie Curie",
+   "Joseph Lister"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "What is absolute zero in Celsius?",
+  "correct": "-273.15 degrees",
+  "incorrect": [
+   "-100 degrees",
+   "-459.67 degrees",
+   "-212 degrees"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Which scientist came up with the uncertainty principle?",
+  "correct": "Werner Heisenberg",
+  "incorrect": [
+   "Niels Bohr",
+   "Max Planck",
+   "Erwin Schrödinger"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "What does a Geiger counter detect?",
+  "correct": "Radiation",
+  "incorrect": [
+   "Earthquakes",
+   "Air pressure",
+   "Magnetic fields"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Which element has the symbol Pb?",
+  "correct": "Lead",
+  "incorrect": [
+   "Platinum",
+   "Phosphorus",
+   "Palladium"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Which layer of the atmosphere do we live in?",
+  "correct": "Troposphere",
+  "incorrect": [
+   "Stratosphere",
+   "Mesosphere",
+   "Thermosphere"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Who worked out the laws of planetary motion?",
+  "correct": "Johannes Kepler",
+  "incorrect": [
+   "Galileo Galilei",
+   "Nicolaus Copernicus",
+   "Tycho Brahe"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Which planet has a moon named Titan?",
+  "correct": "Saturn",
+  "incorrect": [
+   "Jupiter",
+   "Uranus",
+   "Neptune"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "One cell splitting into two identical cells is called what?",
+  "correct": "Mitosis",
+  "incorrect": [
+   "Meiosis",
+   "Osmosis",
+   "Fusion"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "Which country is home to the Great Wall?",
+  "correct": "China",
+  "incorrect": [
+   "Japan",
+   "Mongolia",
+   "India"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "What is the capital of Germany?",
+  "correct": "Berlin",
+  "incorrect": [
+   "Munich",
+   "Frankfurt",
+   "Hamburg"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "Mount Fuji is in which country?",
+  "correct": "Japan",
+  "incorrect": [
+   "China",
+   "South Korea",
+   "Nepal"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "Which city is nicknamed \"the Big Apple\"?",
+  "correct": "New York City",
+  "incorrect": [
+   "Chicago",
+   "Los Angeles",
+   "Boston"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the capital of Turkey?",
+  "correct": "Ankara",
+  "incorrect": [
+   "Istanbul",
+   "Izmir",
+   "Antalya"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the smallest US state?",
+  "correct": "Rhode Island",
+  "incorrect": [
+   "Delaware",
+   "Connecticut",
+   "Vermont"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "Which river flows through London?",
+  "correct": "The Thames",
+  "incorrect": [
+   "The Seine",
+   "The Severn",
+   "The Mersey"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "Machu Picchu is in which country?",
+  "correct": "Peru",
+  "incorrect": [
+   "Bolivia",
+   "Mexico",
+   "Chile"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the capital of South Korea?",
+  "correct": "Seoul",
+  "incorrect": [
+   "Busan",
+   "Pyongyang",
+   "Incheon"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "Which strait separates Spain from Morocco?",
+  "correct": "The Strait of Gibraltar",
+  "incorrect": [
+   "The Bosporus",
+   "The Strait of Hormuz",
+   "The Strait of Messina"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "Which is the largest of the Great Lakes?",
+  "correct": "Lake Superior",
+  "incorrect": [
+   "Lake Michigan",
+   "Lake Huron",
+   "Lake Erie"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "How many of the Great Lakes does Michigan touch?",
+  "correct": "4",
+  "incorrect": [
+   "2",
+   "3",
+   "5"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "The Andes mountains run down which continent?",
+  "correct": "South America",
+  "incorrect": [
+   "Africa",
+   "Asia",
+   "North America"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "Which two countries share the longest border in the world?",
+  "correct": "Canada and the United States",
+  "incorrect": [
+   "Russia and China",
+   "Argentina and Chile",
+   "Russia and Kazakhstan"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the capital of Vietnam?",
+  "correct": "Hanoi",
+  "incorrect": [
+   "Ho Chi Minh City",
+   "Da Nang",
+   "Hue"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "You can float easily in which very salty lake between Israel and Jordan?",
+  "correct": "The Dead Sea",
+  "incorrect": [
+   "The Red Sea",
+   "The Caspian Sea",
+   "Lake Galilee"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "What is the capital of Nigeria?",
+  "correct": "Abuja",
+  "incorrect": [
+   "Lagos",
+   "Kano",
+   "Ibadan"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "What is the capital of Switzerland?",
+  "correct": "Bern",
+  "incorrect": [
+   "Zurich",
+   "Geneva",
+   "Basel"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Which country has the longest coastline?",
+  "correct": "Canada",
+  "incorrect": [
+   "Australia",
+   "Russia",
+   "Indonesia"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Which African country has more pyramids than Egypt?",
+  "correct": "Sudan",
+  "incorrect": [
+   "Libya",
+   "Ethiopia",
+   "Chad"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "What is the deepest known point in the ocean?",
+  "correct": "The Challenger Deep",
+  "incorrect": [
+   "The Java Trench",
+   "The Puerto Rico Trench",
+   "The Kermadec Deep"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "What is the longest river in Europe?",
+  "correct": "The Volga",
+  "incorrect": [
+   "The Danube",
+   "The Rhine",
+   "The Dnieper"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Which country is completely surrounded by South Africa?",
+  "correct": "Lesotho",
+  "incorrect": [
+   "Eswatini",
+   "Botswana",
+   "Namibia"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Which country has three capital cities?",
+  "correct": "South Africa",
+  "incorrect": [
+   "Bolivia",
+   "Netherlands",
+   "Malaysia"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "What is the capital of Morocco?",
+  "correct": "Rabat",
+  "incorrect": [
+   "Casablanca",
+   "Marrakesh",
+   "Fez"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Which US state has the longest coastline?",
+  "correct": "Alaska",
+  "incorrect": [
+   "Florida",
+   "California",
+   "Hawaii"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Who was the 16th president of the United States?",
+  "correct": "Abraham Lincoln",
+  "incorrect": [
+   "George Washington",
+   "Ulysses S. Grant",
+   "Thomas Jefferson"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "In which year did the US declare independence?",
+  "correct": "1776",
+  "incorrect": [
+   "1765",
+   "1789",
+   "1801"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Which ancient people built the Colosseum?",
+  "correct": "The Romans",
+  "incorrect": [
+   "The Greeks",
+   "The Egyptians",
+   "The Persians"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Martin Luther King Jr. gave which famous speech in 1963?",
+  "correct": "\"I Have a Dream\"",
+  "incorrect": [
+   "\"We Shall Overcome\"",
+   "\"The Ballot or the Bullet\"",
+   "\"Ain't I a Woman?\""
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Which ship did Columbus captain on his 1492 voyage?",
+  "correct": "The Santa María",
+  "incorrect": [
+   "The Mayflower",
+   "The Victoria",
+   "The Golden Hind"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "In which year did World War I begin?",
+  "correct": "1914",
+  "incorrect": [
+   "1912",
+   "1916",
+   "1918"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Who was the first human in space?",
+  "correct": "Yuri Gagarin",
+  "incorrect": [
+   "Neil Armstrong",
+   "Alan Shepard",
+   "John Glenn"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "In which year did the French Revolution begin?",
+  "correct": "1789",
+  "incorrect": [
+   "1776",
+   "1799",
+   "1815"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Whose assassination in 1914 helped spark World War I?",
+  "correct": "Archduke Franz Ferdinand",
+  "incorrect": [
+   "Tsar Nicholas II",
+   "Kaiser Wilhelm II",
+   "King Edward VII"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "In which city was President John F. Kennedy assassinated?",
+  "correct": "Dallas",
+  "incorrect": [
+   "Houston",
+   "Washington, D.C.",
+   "Chicago"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Who co-wrote \"The Communist Manifesto\" with Friedrich Engels?",
+  "correct": "Karl Marx",
+  "incorrect": [
+   "Vladimir Lenin",
+   "Leon Trotsky",
+   "Joseph Stalin"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Rosa Parks refused to give up her bus seat in which city?",
+  "correct": "Montgomery, Alabama",
+  "incorrect": [
+   "Selma, Alabama",
+   "Atlanta, Georgia",
+   "Memphis, Tennessee"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Which empire captured Constantinople in 1453?",
+  "correct": "The Ottoman Empire",
+  "incorrect": [
+   "The Mongol Empire",
+   "The Holy Roman Empire",
+   "The Persian Empire"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "In which year is the Western Roman Empire traditionally said to have fallen?",
+  "correct": "476 AD",
+  "incorrect": [
+   "410 AD",
+   "1453 AD",
+   "312 AD"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Napoleon was finally defeated at which battle in 1815?",
+  "correct": "Waterloo",
+  "incorrect": [
+   "Austerlitz",
+   "Trafalgar",
+   "Leipzig"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Whose tomb did Howard Carter discover in 1922?",
+  "correct": "Tutankhamun",
+  "incorrect": [
+   "Ramesses II",
+   "Cleopatra",
+   "Khufu"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Who was the last tsar of Russia?",
+  "correct": "Nicholas II",
+  "incorrect": [
+   "Alexander III",
+   "Peter the Great",
+   "Ivan the Terrible"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "What was the Manhattan Project?",
+  "correct": "The US program to build the atomic bomb",
+  "incorrect": [
+   "A plan to rebuild New York",
+   "A Cold War spy ring",
+   "The first moon mission plan"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Who was the first US president to resign from office?",
+  "correct": "Richard Nixon",
+  "incorrect": [
+   "Andrew Johnson",
+   "Bill Clinton",
+   "Gerald Ford"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Which Roman emperor built a wall across northern England?",
+  "correct": "Hadrian",
+  "incorrect": [
+   "Augustus",
+   "Trajan",
+   "Constantine"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "In which year did the Soviet Union break up?",
+  "correct": "1991",
+  "incorrect": [
+   "1985",
+   "1989",
+   "1993"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Who led the Haitian Revolution?",
+  "correct": "Toussaint Louverture",
+  "incorrect": [
+   "Simón Bolívar",
+   "José de San Martín",
+   "Miguel Hidalgo"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Which French king reigned the longest?",
+  "correct": "Louis XIV",
+  "incorrect": [
+   "Louis XVI",
+   "Charlemagne",
+   "Henry IV"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Which ancient wonder stood in Alexandria?",
+  "correct": "The Lighthouse",
+  "incorrect": [
+   "The Hanging Gardens",
+   "The Colossus",
+   "The Temple of Artemis"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "Which bird can't fly and lives in Antarctica?",
+  "correct": "Penguin",
+  "incorrect": [
+   "Puffin",
+   "Albatross",
+   "Ostrich"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "Which animal is the largest living land animal?",
+  "correct": "African elephant",
+  "incorrect": [
+   "Hippopotamus",
+   "White rhino",
+   "Giraffe"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "Which sea creature has eight arms?",
+  "correct": "Octopus",
+  "incorrect": [
+   "Squid",
+   "Starfish",
+   "Jellyfish"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "Caterpillars turn into what?",
+  "correct": "Butterflies or moths",
+  "incorrect": [
+   "Beetles",
+   "Dragonflies",
+   "Bees"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "Which animal changes color to blend in?",
+  "correct": "Chameleon",
+  "incorrect": [
+   "Iguana",
+   "Gecko",
+   "Salamander"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "What is a group of wolves called?",
+  "correct": "A pack",
+  "incorrect": [
+   "A herd",
+   "A flock",
+   "A school"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Which animal can sleep up to about 20 hours a day?",
+  "correct": "Koala",
+  "incorrect": [
+   "Panda",
+   "Sloth bear",
+   "Rabbit"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "What is a female deer called?",
+  "correct": "A doe",
+  "incorrect": [
+   "A hen",
+   "A mare",
+   "A sow"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Which bird is the fastest animal in a dive?",
+  "correct": "Peregrine falcon",
+  "incorrect": [
+   "Golden eagle",
+   "Swift",
+   "Hawk"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "What is a baby goat called?",
+  "correct": "A kid",
+  "incorrect": [
+   "A calf",
+   "A foal",
+   "A lamb"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "What is the largest bird in the world?",
+  "correct": "Ostrich",
+  "incorrect": [
+   "Emu",
+   "Albatross",
+   "Condor"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "What is a group of owls called?",
+  "correct": "A parliament",
+  "incorrect": [
+   "A murder",
+   "A gaggle",
+   "A colony"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Under its white fur, what color is a polar bear's skin?",
+  "correct": "Black",
+  "incorrect": [
+   "Pink",
+   "White",
+   "Gray"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Which of these animals is a marsupial?",
+  "correct": "Koala",
+  "incorrect": [
+   "Panda",
+   "Sloth",
+   "Raccoon"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Sea otters hold hands while sleeping so they don't do what?",
+  "correct": "Drift apart",
+  "incorrect": [
+   "Sink",
+   "Get cold",
+   "Get eaten by sharks"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Which mammal lays eggs, along with the platypus?",
+  "correct": "Echidna",
+  "incorrect": [
+   "Armadillo",
+   "Pangolin",
+   "Hedgehog"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "What is the largest living reptile?",
+  "correct": "Saltwater crocodile",
+  "incorrect": [
+   "Komodo dragon",
+   "Green anaconda",
+   "Leatherback turtle"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "Which animal has the largest eyes in the animal kingdom?",
+  "correct": "Colossal squid",
+  "incorrect": [
+   "Blue whale",
+   "Ostrich",
+   "Owl"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "Dolphins sleep with how much of their brain at a time?",
+  "correct": "Half",
+  "incorrect": [
+   "None",
+   "A quarter",
+   "All of it"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "What is a group of jellyfish called?",
+  "correct": "A smack",
+  "incorrect": [
+   "A wobble",
+   "A bloom of stings",
+   "A pod"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "Which fish can walk on land using its fins?",
+  "correct": "Mudskipper",
+  "incorrect": [
+   "Clownfish",
+   "Catfish",
+   "Eel"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "Which animal is thought to live the longest of any vertebrate, over 250 years?",
+  "correct": "Greenland shark",
+  "incorrect": [
+   "Galápagos tortoise",
+   "Bowhead whale",
+   "Koi carp"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "What is a male bee called?",
+  "correct": "A drone",
+  "incorrect": [
+   "A worker",
+   "A buzzard",
+   "A soldier"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "Which animal's stripes are unique to each individual, like fingerprints?",
+  "correct": "Zebra",
+  "incorrect": [
+   "Tiger shark",
+   "Okapi",
+   "Skunk"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "Which insect lives only a day or so as an adult?",
+  "correct": "Mayfly",
+  "incorrect": [
+   "Housefly",
+   "Mosquito",
+   "Fruit fly"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "What do you call an animal that is active at dawn and dusk?",
+  "correct": "Crepuscular",
+  "incorrect": [
+   "Nocturnal",
+   "Diurnal",
+   "Vespertine"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "easy",
+  "question": "What does \"yapping\" mean?",
+  "correct": "Talking way too much",
+  "incorrect": [
+   "Laughing too loud",
+   "Eating fast",
+   "Crying for no reason"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "easy",
+  "question": "What does \"lowkey\" mean?",
+  "correct": "Kind of, or secretly",
+  "incorrect": [
+   "Very loudly",
+   "Not at all",
+   "In a sad way"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "medium",
+  "question": "If you're \"glazing\" someone, what are you doing?",
+  "correct": "Hyping them up way too much",
+  "incorrect": [
+   "Ignoring them",
+   "Roasting them",
+   "Copying their style"
+  ]
+ },
+ {
+  "categoryId": 1001,
+  "category": "Brain Rot & Memes",
+  "difficulty": "medium",
+  "question": "In meme talk, what are \"aura points\"?",
+  "correct": "A score for how cool you are",
+  "incorrect": [
+   "Points from a video game",
+   "A crypto coin",
+   "Followers on TikTok"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "easy",
+  "question": "In weed slang, what does \"dank\" mean?",
+  "correct": "Really good, strong weed",
+  "incorrect": [
+   "Old, dried-out weed",
+   "Weed with seeds",
+   "Cheap weed"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "medium",
+  "question": "What is a \"chillum\"?",
+  "correct": "A straight cone-shaped pipe",
+  "incorrect": [
+   "A water pipe",
+   "A rolling machine",
+   "A grinder"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "medium",
+  "question": "What is a \"dugout\" in smoking gear?",
+  "correct": "A box that holds a one-hitter and some weed",
+  "incorrect": [
+   "A homemade bong",
+   "A buried stash",
+   "A big joint"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "Which famous astronomer secretly wrote a pro-cannabis essay as \"Mr. X\"?",
+  "correct": "Carl Sagan",
+  "incorrect": [
+   "Neil deGrasse Tyson",
+   "Stephen Hawking",
+   "Edwin Hubble"
+  ]
+ },
+ {
+  "categoryId": 1002,
+  "category": "420 Culture",
+  "difficulty": "hard",
+  "question": "In 2018, which became the first US state to legalize cannabis through its legislature instead of a ballot?",
+  "correct": "Vermont",
+  "incorrect": [
+   "Maine",
+   "Oregon",
+   "Illinois"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "easy",
+  "question": "What does \"B2B\" mean?",
+  "correct": "Business to business",
+  "incorrect": [
+   "Back to basics",
+   "Buy two, both",
+   "Bank to bank"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What is a company's market cap?",
+  "correct": "Share price times the number of shares",
+  "incorrect": [
+   "Its yearly profit",
+   "Its total debt",
+   "Its number of employees"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "What does \"APR\" stand for?",
+  "correct": "Annual percentage rate",
+  "incorrect": [
+   "Average payment rate",
+   "Annual profit ratio",
+   "Asset price return"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "medium",
+  "question": "Apple was started in a garage in which California town?",
+  "correct": "Los Altos",
+  "incorrect": [
+   "Cupertino",
+   "Palo Alto",
+   "San Jose"
+  ]
+ },
+ {
+  "categoryId": 1003,
+  "category": "Business & Money",
+  "difficulty": "hard",
+  "question": "What does a P/E ratio compare?",
+  "correct": "A stock's price to its earnings per share",
+  "incorrect": [
+   "Profit to expenses",
+   "Price to equity",
+   "Pension to earnings"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which cheese goes on a classic Margherita pizza?",
+  "correct": "Mozzarella",
+  "incorrect": [
+   "Cheddar",
+   "Parmesan",
+   "Provolone"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Which candy says \"Taste the Rainbow\"?",
+  "correct": "Skittles",
+  "incorrect": [
+   "Starburst",
+   "M&M's",
+   "Nerds"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "easy",
+  "question": "Tofu is made from which bean?",
+  "correct": "Soybeans",
+  "incorrect": [
+   "Chickpeas",
+   "Black beans",
+   "Lentils"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Which nut is traditional in pesto?",
+  "correct": "Pine nuts",
+  "incorrect": [
+   "Walnuts",
+   "Almonds",
+   "Cashews"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Sushi rice is seasoned with what?",
+  "correct": "Rice vinegar",
+  "incorrect": [
+   "Soy sauce",
+   "Lime juice",
+   "Sesame oil"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "medium",
+  "question": "Which country grows the most avocados?",
+  "correct": "Mexico",
+  "incorrect": [
+   "Peru",
+   "United States",
+   "Brazil"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "Most \"wasabi\" served outside Japan is actually mostly what?",
+  "correct": "Horseradish",
+  "incorrect": [
+   "Ginger",
+   "Mustard greens",
+   "Green chili"
+  ]
+ },
+ {
+  "categoryId": 1004,
+  "category": "Munchies",
+  "difficulty": "hard",
+  "question": "The croissant comes from an older crescent-shaped bread from which country?",
+  "correct": "Austria",
+  "incorrect": [
+   "Belgium",
+   "Switzerland",
+   "Germany"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "easy",
+  "question": "\"Rick and Morty\" airs on which late-night block?",
+  "correct": "Adult Swim",
+  "incorrect": [
+   "Nick at Nite",
+   "Toonami",
+   "Comedy Central After Dark"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "Who plays Red in \"Pineapple Express\"?",
+  "correct": "Danny McBride",
+  "incorrect": [
+   "Craig Robinson",
+   "Jonah Hill",
+   "Bill Hader"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "In \"Harold & Kumar Go to White Castle,\" Kumar is trying to get into what?",
+  "correct": "Medical school",
+  "incorrect": [
+   "Law school",
+   "The army",
+   "A rock band"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "medium",
+  "question": "Kevin Smith's \"Clerks\" is set in which state?",
+  "correct": "New Jersey",
+  "incorrect": [
+   "New York",
+   "Pennsylvania",
+   "Connecticut"
+  ]
+ },
+ {
+  "categoryId": 1005,
+  "category": "Stoner Movies & TV",
+  "difficulty": "hard",
+  "question": "Who plays Jay in the Jay and Silent Bob movies?",
+  "correct": "Jason Mewes",
+  "incorrect": [
+   "Jason Lee",
+   "Ben Affleck",
+   "Seth Green"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "easy",
+  "question": "Which rapper calls himself \"Mr. Worldwide\"?",
+  "correct": "Pitbull",
+  "incorrect": [
+   "Flo Rida",
+   "Sean Paul",
+   "Akon"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Which rapper runs the label Young Money?",
+  "correct": "Lil Wayne",
+  "incorrect": [
+   "Birdman",
+   "Drake",
+   "Nicki Minaj"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Run-DMC had a famous song about which sneaker brand?",
+  "correct": "Adidas",
+  "incorrect": [
+   "Nike",
+   "Puma",
+   "Reebok"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "medium",
+  "question": "Whose 1996 album was \"All Eyez on Me\"?",
+  "correct": "Tupac",
+  "incorrect": [
+   "The Notorious B.I.G.",
+   "Snoop Dogg",
+   "Nas"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "What does LL Cool J's name stand for?",
+  "correct": "Ladies Love Cool James",
+  "incorrect": [
+   "Long Live Cool J",
+   "Loud Lyrics Cool J",
+   "Life's Lessons Cool James"
+  ]
+ },
+ {
+  "categoryId": 1006,
+  "category": "Hip-Hop",
+  "difficulty": "hard",
+  "question": "Kendrick Lamar's first studio album, from 2011, is called what?",
+  "correct": "Section.80",
+  "incorrect": [
+   "good kid, m.A.A.d city",
+   "Overly Dedicated",
+   "Untitled Unmastered"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "easy",
+  "question": "What do you call a scientist who studies stars and planets?",
+  "correct": "An astronomer",
+  "incorrect": [
+   "An astrologer",
+   "A geologist",
+   "A meteorologist"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "What is a black hole's point of no return called?",
+  "correct": "The event horizon",
+  "incorrect": [
+   "The singularity",
+   "The dark line",
+   "The photon wall"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "What is the closest star system to our Sun?",
+  "correct": "Alpha Centauri",
+  "incorrect": [
+   "Sirius",
+   "Betelgeuse",
+   "Polaris"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "About how old is the universe?",
+  "correct": "13.8 billion years",
+  "incorrect": [
+   "4.5 billion years",
+   "1 trillion years",
+   "6,000 years"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "medium",
+  "question": "Roughly how much of the human body is water?",
+  "correct": "About 60%",
+  "incorrect": [
+   "About 20%",
+   "About 40%",
+   "About 90%"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "Which planet has a giant hexagon-shaped storm at its north pole?",
+  "correct": "Saturn",
+  "incorrect": [
+   "Jupiter",
+   "Neptune",
+   "Uranus"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "About how long does moonlight take to reach Earth?",
+  "correct": "About 1.3 seconds",
+  "incorrect": [
+   "About 8 minutes",
+   "About 1 hour",
+   "Instantly"
+  ]
+ },
+ {
+  "categoryId": 1007,
+  "category": "Mind Blown",
+  "difficulty": "hard",
+  "question": "Scientists think dark matter outweighs normal matter by about how much?",
+  "correct": "About 5 times",
+  "incorrect": [
+   "About half",
+   "About the same",
+   "About 100 times"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which drawing toy did you shake to erase?",
+  "correct": "Etch A Sketch",
+  "incorrect": [
+   "Magna Doodle",
+   "Lite-Brite",
+   "Spirograph"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "In \"Danny Phantom,\" Danny is half human and half what?",
+  "correct": "Ghost",
+  "incorrect": [
+   "Robot",
+   "Vampire",
+   "Alien"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "easy",
+  "question": "Which site had a \"poke\" button?",
+  "correct": "Facebook",
+  "incorrect": [
+   "MySpace",
+   "Tumblr",
+   "Bebo"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Who is Timmy Turner's evil babysitter in \"The Fairly OddParents\"?",
+  "correct": "Vicky",
+  "incorrect": [
+   "Trixie",
+   "Tootie",
+   "Veronica"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Which MTV show had Ashton Kutcher pranking celebrities?",
+  "correct": "Punk'd",
+  "incorrect": [
+   "Jackass",
+   "Scare Tactics",
+   "Boiling Points"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "Which reality show followed Paris Hilton and Nicole Richie living on a farm?",
+  "correct": "The Simple Life",
+  "incorrect": [
+   "The Hills",
+   "Laguna Beach",
+   "Newlyweds"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "medium",
+  "question": "POGs were collectible what?",
+  "correct": "Cardboard discs",
+  "incorrect": [
+   "Trading cards",
+   "Rubber bracelets",
+   "Plastic figurines"
+  ]
+ },
+ {
+  "categoryId": 1008,
+  "category": "Throwback",
+  "difficulty": "hard",
+  "question": "The \"Harlem Shake\" meme song was made by which producer?",
+  "correct": "Baauer",
+  "incorrect": [
+   "Diplo",
+   "Skrillex",
+   "Flosstradamus"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "easy",
+  "question": "How many sides does a pentagon have?",
+  "correct": "5",
+  "incorrect": [
+   "4",
+   "6",
+   "8"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "What do you call a word that reads the same backward, like \"racecar\"?",
+  "correct": "A palindrome",
+  "incorrect": [
+   "An anagram",
+   "An acronym",
+   "A homonym"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "How long is a fortnight?",
+  "correct": "Two weeks",
+  "incorrect": [
+   "Four nights",
+   "One month",
+   "Ten days"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "What is a fear of spiders called?",
+  "correct": "Arachnophobia",
+  "incorrect": [
+   "Agoraphobia",
+   "Claustrophobia",
+   "Acrophobia"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "What is the highest number on a standard dartboard?",
+  "correct": "20",
+  "incorrect": [
+   "25",
+   "50",
+   "18"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "medium",
+  "question": "What is the \"&\" symbol called?",
+  "correct": "Ampersand",
+  "incorrect": [
+   "Asterisk",
+   "Tilde",
+   "Caret"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "Besides Q, which letter is worth 10 points in Scrabble?",
+  "correct": "Z",
+  "incorrect": [
+   "X",
+   "J",
+   "K"
+  ]
+ },
+ {
+  "categoryId": 9,
+  "category": "General Knowledge",
+  "difficulty": "hard",
+  "question": "What is the \"#\" symbol's official name?",
+  "correct": "Octothorpe",
+  "incorrect": [
+   "Pilcrow",
+   "Interrobang",
+   "Solidus"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "Which Pixar movie is about a rat who wants to cook?",
+  "correct": "Ratatouille",
+  "incorrect": [
+   "Flushed Away",
+   "Bolt",
+   "Luca"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "In \"The Lord of the Rings,\" who carries the One Ring to Mordor?",
+  "correct": "Frodo",
+  "incorrect": [
+   "Sam",
+   "Gandalf",
+   "Aragorn"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "easy",
+  "question": "In \"Toy Story,\" what is the name of the boy who owns the toys?",
+  "correct": "Andy",
+  "incorrect": [
+   "Sid",
+   "Bonnie",
+   "Billy"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Who directed \"Barbie\" (2023)?",
+  "correct": "Greta Gerwig",
+  "incorrect": [
+   "Sofia Coppola",
+   "Olivia Wilde",
+   "Kathryn Bigelow"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "Who directed \"Oppenheimer\"?",
+  "correct": "Christopher Nolan",
+  "incorrect": [
+   "Denis Villeneuve",
+   "Steven Spielberg",
+   "David Fincher"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "What is the first Indiana Jones movie called?",
+  "correct": "Raiders of the Lost Ark",
+  "incorrect": [
+   "Temple of Doom",
+   "The Last Crusade",
+   "Kingdom of the Crystal Skull"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "medium",
+  "question": "In \"Fight Club,\" what is the name of the narrator's alter ego?",
+  "correct": "Tyler Durden",
+  "incorrect": [
+   "Marla Singer",
+   "Robert Paulson",
+   "Jack Torrance"
+  ]
+ },
+ {
+  "categoryId": 11,
+  "category": "Film",
+  "difficulty": "hard",
+  "question": "Which film has the line \"You can't handle the truth!\"?",
+  "correct": "A Few Good Men",
+  "incorrect": [
+   "Jerry Maguire",
+   "Top Gun",
+   "The Firm"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Who sang \"Blinding Lights\"?",
+  "correct": "The Weeknd",
+  "incorrect": [
+   "Dua Lipa",
+   "Harry Styles",
+   "Bruno Mars"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "easy",
+  "question": "Which singer released the album \"SOUR\"?",
+  "correct": "Olivia Rodrigo",
+  "incorrect": [
+   "Billie Eilish",
+   "Sabrina Carpenter",
+   "Gracie Abrams"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which country is Shakira from?",
+  "correct": "Colombia",
+  "incorrect": [
+   "Mexico",
+   "Spain",
+   "Argentina"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which band has members called Bono and The Edge?",
+  "correct": "U2",
+  "incorrect": [
+   "Coldplay",
+   "The Killers",
+   "R.E.M."
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "medium",
+  "question": "Which singer is known as the \"Rocket Man\"?",
+  "correct": "Elton John",
+  "incorrect": [
+   "David Bowie",
+   "Rod Stewart",
+   "Billy Joel"
+  ]
+ },
+ {
+  "categoryId": 12,
+  "category": "Music",
+  "difficulty": "hard",
+  "question": "Which band released \"OK Computer\" in 1997?",
+  "correct": "Radiohead",
+  "incorrect": [
+   "Blur",
+   "Oasis",
+   "Muse"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "What color is Marge Simpson's hair?",
+  "correct": "Blue",
+  "incorrect": [
+   "Purple",
+   "Green",
+   "Black"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "easy",
+  "question": "Which show is about a high school show choir?",
+  "correct": "Glee",
+  "incorrect": [
+   "Smash",
+   "Nashville",
+   "Riverdale"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "In \"Friends,\" what is the name of Phoebe's most famous song?",
+  "correct": "Smelly Cat",
+  "incorrect": [
+   "Sticky Shoes",
+   "Ugly Dog",
+   "Grandma's Couch"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "\"Scrubs\" is set at which hospital?",
+  "correct": "Sacred Heart",
+  "incorrect": [
+   "Seattle Grace",
+   "Princeton-Plainsboro",
+   "County General"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "medium",
+  "question": "Which show features the Bluth family?",
+  "correct": "Arrested Development",
+  "incorrect": [
+   "Schitt's Creek",
+   "Succession",
+   "The Middle"
+  ]
+ },
+ {
+  "categoryId": 14,
+  "category": "Television",
+  "difficulty": "hard",
+  "question": "In \"Brooklyn Nine-Nine,\" who is the precinct's captain?",
+  "correct": "Raymond Holt",
+  "incorrect": [
+   "Terry Jeffords",
+   "Jake Peralta",
+   "Charles Boyle"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "What is the name of Sonic's two-tailed fox friend?",
+  "correct": "Tails",
+  "incorrect": [
+   "Knuckles",
+   "Shadow",
+   "Amy"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "easy",
+  "question": "Which game series stars Lara Croft?",
+  "correct": "Tomb Raider",
+  "incorrect": [
+   "Uncharted",
+   "Assassin's Creed",
+   "Far Cry"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "In gaming, what does \"RPG\" stand for?",
+  "correct": "Role-playing game",
+  "incorrect": [
+   "Rapid play game",
+   "Real-player gaming",
+   "Rocket-propelled grenade"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "In \"Super Mario,\" what does a green mushroom give you?",
+  "correct": "An extra life",
+  "incorrect": [
+   "Super speed",
+   "Fireballs",
+   "Invincibility"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "medium",
+  "question": "The Triforce is from which game series?",
+  "correct": "The Legend of Zelda",
+  "incorrect": [
+   "Final Fantasy",
+   "Kingdom Hearts",
+   "Metroid"
+  ]
+ },
+ {
+  "categoryId": 15,
+  "category": "Video Games",
+  "difficulty": "hard",
+  "question": "Which 1972 arcade game is called the first big commercial video game hit?",
+  "correct": "Pong",
+  "incorrect": [
+   "Space Invaders",
+   "Pac-Man",
+   "Asteroids"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "Which sport has scrums and lineouts?",
+  "correct": "Rugby",
+  "incorrect": [
+   "Lacrosse",
+   "Cricket",
+   "Water polo"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "medium",
+  "question": "Which country has won the most men's FIFA World Cups?",
+  "correct": "Brazil",
+  "incorrect": [
+   "Germany",
+   "Italy",
+   "Argentina"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "How many outs are in one full inning of baseball?",
+  "correct": "6",
+  "incorrect": [
+   "3",
+   "9",
+   "4"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "Which golfer is nicknamed \"The Golden Bear\"?",
+  "correct": "Jack Nicklaus",
+  "incorrect": [
+   "Arnold Palmer",
+   "Tiger Woods",
+   "Greg Norman"
+  ]
+ },
+ {
+  "categoryId": 21,
+  "category": "Sports",
+  "difficulty": "hard",
+  "question": "How wide is a regulation basketball hoop?",
+  "correct": "18 inches",
+  "incorrect": [
+   "12 inches",
+   "24 inches",
+   "30 inches"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "What does a thermometer measure?",
+  "correct": "Temperature",
+  "incorrect": [
+   "Pressure",
+   "Weight",
+   "Humidity"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "easy",
+  "question": "Which gas do plants give off that we breathe in?",
+  "correct": "Oxygen",
+  "incorrect": [
+   "Carbon dioxide",
+   "Nitrogen",
+   "Helium"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "medium",
+  "question": "Natural gas is mostly made of which gas?",
+  "correct": "Methane",
+  "incorrect": [
+   "Propane",
+   "Butane",
+   "Hydrogen"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "Which part of the brain mainly controls balance and coordination?",
+  "correct": "Cerebellum",
+  "incorrect": [
+   "Cerebrum",
+   "Hypothalamus",
+   "Brain stem"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "How many bones are in one human hand?",
+  "correct": "27",
+  "incorrect": [
+   "14",
+   "19",
+   "35"
+  ]
+ },
+ {
+  "categoryId": 17,
+  "category": "Science & Nature",
+  "difficulty": "hard",
+  "question": "About how fast does sound travel through air?",
+  "correct": "343 meters per second",
+  "incorrect": [
+   "34 meters per second",
+   "3,430 meters per second",
+   "300,000 kilometers per second"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "What is the capital of Ireland?",
+  "correct": "Dublin",
+  "incorrect": [
+   "Belfast",
+   "Cork",
+   "Galway"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "easy",
+  "question": "Marrakesh is a city in which country?",
+  "correct": "Morocco",
+  "incorrect": [
+   "Egypt",
+   "Tunisia",
+   "Algeria"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "The island of Bali is part of which country?",
+  "correct": "Indonesia",
+  "incorrect": [
+   "Thailand",
+   "Philippines",
+   "Malaysia"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the largest island in the world?",
+  "correct": "Greenland",
+  "incorrect": [
+   "Australia",
+   "Madagascar",
+   "Borneo"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the capital of Iceland?",
+  "correct": "Reykjavík",
+  "incorrect": [
+   "Oslo",
+   "Akureyri",
+   "Nuuk"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "medium",
+  "question": "What is the capital of Kenya?",
+  "correct": "Nairobi",
+  "incorrect": [
+   "Mombasa",
+   "Kampala",
+   "Addis Ababa"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Timbuktu is a city in which country?",
+  "correct": "Mali",
+  "incorrect": [
+   "Niger",
+   "Morocco",
+   "Chad"
+  ]
+ },
+ {
+  "categoryId": 22,
+  "category": "Geography",
+  "difficulty": "hard",
+  "question": "Which river flows through Baghdad?",
+  "correct": "The Tigris",
+  "incorrect": [
+   "The Euphrates",
+   "The Jordan",
+   "The Nile"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Which ancient people started the Olympic Games?",
+  "correct": "The Greeks",
+  "incorrect": [
+   "The Romans",
+   "The Egyptians",
+   "The Chinese"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "easy",
+  "question": "Which queen of Egypt allied with Mark Antony?",
+  "correct": "Cleopatra",
+  "incorrect": [
+   "Nefertiti",
+   "Hatshepsut",
+   "Isis"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Which civilization built Chichén Itzá?",
+  "correct": "The Maya",
+  "incorrect": [
+   "The Aztecs",
+   "The Inca",
+   "The Olmecs"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "medium",
+  "question": "Who invented the printing press in Europe around 1440?",
+  "correct": "Johannes Gutenberg",
+  "incorrect": [
+   "Leonardo da Vinci",
+   "Martin Luther",
+   "Galileo Galilei"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Who was the first US president to live in the White House?",
+  "correct": "John Adams",
+  "incorrect": [
+   "George Washington",
+   "Thomas Jefferson",
+   "James Madison"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Napoleon was born on which island?",
+  "correct": "Corsica",
+  "incorrect": [
+   "Sicily",
+   "Sardinia",
+   "Elba"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "In which year was the Berlin Wall built?",
+  "correct": "1961",
+  "incorrect": [
+   "1949",
+   "1955",
+   "1968"
+  ]
+ },
+ {
+  "categoryId": 23,
+  "category": "History",
+  "difficulty": "hard",
+  "question": "Which explorer first sailed from Europe to India in 1498?",
+  "correct": "Vasco da Gama",
+  "incorrect": [
+   "Christopher Columbus",
+   "Ferdinand Magellan",
+   "Bartolomeu Dias"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "What is a baby cow called?",
+  "correct": "A calf",
+  "incorrect": [
+   "A foal",
+   "A cub",
+   "A kid"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "easy",
+  "question": "Which animal is called the \"ship of the desert\"?",
+  "correct": "Camel",
+  "incorrect": [
+   "Horse",
+   "Elephant",
+   "Donkey"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "How many legs does a lobster have?",
+  "correct": "10",
+  "incorrect": [
+   "6",
+   "8",
+   "12"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "medium",
+  "question": "Which bird lays the biggest eggs?",
+  "correct": "Ostrich",
+  "incorrect": [
+   "Emu",
+   "Albatross",
+   "Eagle"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "Which is the only mammal covered in scales?",
+  "correct": "Pangolin",
+  "incorrect": [
+   "Armadillo",
+   "Anteater",
+   "Hedgehog"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "What is a group of ferrets called?",
+  "correct": "A business",
+  "incorrect": [
+   "A mischief",
+   "A gang",
+   "A troupe"
+  ]
+ },
+ {
+  "categoryId": 27,
+  "category": "Animals",
+  "difficulty": "hard",
+  "question": "What is the fastest fish in the ocean?",
+  "correct": "Sailfish",
+  "incorrect": [
+   "Bluefin tuna",
+   "Mako shark",
+   "Swordfish"
+  ]
  }
 ]

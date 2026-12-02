@@ -168,7 +168,9 @@ function dailyGameScreen(d: DailyPayload, resume: DailyPayload['progress']): Scr
           view.banner('NICE HIT!', 'var(--green)');
         }
         floatText(stage, `+${r.points}`);
+        view.persona.react('correct', { streak: r.streakHit });
       } else {
+        view.persona.react(r.outcome === 'timeout' ? 'timeout' : 'wrong');
         ch.cough(r.meterAfter);
         view.banner(r.outcome === 'timeout' ? "TIME'S UP *COUGH*" : '*COUGH COUGH*', 'var(--red)');
       }

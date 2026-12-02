@@ -13,6 +13,7 @@ import { store } from '../storage';
 import { qid } from '../../../shared/qid';
 import { EVENTS, EVENT_INFO, type GameEvent } from '../../../shared/events';
 import { music } from '../music';
+import { Persona } from '../character/persona';
 
 export interface GameViewOptions {
   look: PlayerLook;
@@ -34,6 +35,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 export class GameView {
   el: HTMLElement;
   card: CharacterCard;
+  persona: Persona;
   private answersEl: HTMLElement;
   private timerFill: HTMLElement;
   private timerNum: HTMLElement;
@@ -84,6 +86,7 @@ export class GameView {
     document.body.appendChild(this.overlayEl);
 
     this.card = new CharacterCard(opts.look, { size: 'big', meter: opts.meter, own: true });
+    this.persona = new Persona(this.card, 'game');
     this.card.listeners.push(charSound);
     $('.stage-char', this.el).appendChild(this.card.el);
     this.answersEl = $('.answers', this.el);
@@ -246,6 +249,7 @@ export class GameView {
     this.setEvent(ev);
     this.setStatus('');
     replayClass($('.question-card', this.el), 'ev-pop');
+    this.persona.event(ev.kind);
     sfx.play(ev.kind === 'munchies' ? 'evMunchies' : ev.kind === 'paranoia' ? 'evParanoia' : 'evLightning');
   }
 
@@ -357,6 +361,7 @@ export class GameView {
 
   destroy() {
     music.stop();
+    this.persona.destroy();
     clearTimeout(this.shuffleTimer);
     removeEventListener('keydown', this.onKey);
     this.confirmEl.remove();

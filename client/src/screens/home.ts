@@ -5,6 +5,7 @@ import { HAT_LABELS, LOOKS, PIECE_LABELS, ROOMS } from '../../../shared/config';
 import { tierFor } from '../../../shared/scoring';
 import type { PlayerLook } from '../../../shared/types';
 import { CharacterCard } from '../character/card';
+import { Persona } from '../character/persona';
 import { show } from '../router';
 import { store } from '../storage';
 import { $, $$, esc, replayClass } from '../ui';
@@ -66,6 +67,7 @@ export function homeScreen(app: HTMLElement) {
     <p class="fineprint">Fictional cartoon. Not an endorsement. Play responsibly.</p>`;
 
   const card = new CharacterCard(look, { size: 'big', meter: 0 });
+  const persona = new Persona(card, 'home');
   card.listeners.push(charSound);
   $('.preview', app).appendChild(card.el);
 
@@ -160,6 +162,7 @@ export function homeScreen(app: HTMLElement) {
   const hitsTimer = window.setInterval(loadHits, 10000);
 
   return () => {
+    persona.destroy();
     clearInterval(hitsTimer);
     card.destroy();
   };

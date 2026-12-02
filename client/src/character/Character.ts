@@ -113,6 +113,8 @@ export class Character {
   private nextIdle = rand(3, 6);
   private hop = 0;
   private snack: (typeof SNACKS)[number] = 'pizza';
+  /** Where the eyes should look when nothing else is going on (-1..1 each way). */
+  gaze: { x: number; y: number } | null = null;
 
   constructor(public canvas: HTMLCanvasElement, private look: PlayerLook, meter = 0) {
     this.buf.width = SPRITE_W;
@@ -153,6 +155,24 @@ export class Character {
   /** Wrong answer or timeout: coughing fit, sober up a bit. */
   cough(newMeter: number) {
     this.enqueue(ACTIONS.cough(), newMeter, false);
+  }
+
+  /**
+   * Somebody poked the character. Plays a quick giggle/flinch fidget unless a
+   * real action (hit, cough) is playing. `level` escalates with rapid pokes.
+   */
+  poke(level: number) {
+    if (this.busy) return;
+    const name: SegName = level >= 6 ? 'dance' : level >= 3 ? 'giggle' : pick(['giggle', 'glance', 'nod'] as SegName[]);
+    this.current = { segs: [{ name, dur: name === 'dance' ? 2.4 : 1.1 }], meter: this.meter, big: false, seg: 0, t: 0, started: false, idle: true };
+    this.nextIdle = this.pose.t + rand(5, 9);
+    this.coughFx.flush = Math.min(1, this.coughFx.flush + 0.25 * Math.min(level, 3)); // blushes
+    // Little "!" sparkle pops off his head
+    if (this.anchors) {
+      for (let i = 0; i < 4; i++) {
+        this.fx.add({ x: this.anchors.head.x + rand(-6, 6), y: this.anchors.head.y - 8, vx: rand(-14, 14), vy: rand(-26, -12), life: rand(0.35, 0.6), color: pick(NEON), fade: 'twinkle' });
+      }
+    }
   }
 
   /** True while an action is playing or waiting. */
@@ -228,6 +248,11 @@ export class Character {
     }
     if (this.current) this.runAction(this.current, dt * speed);
     pose.floatY = this.floatY - this.hop;
+    // Nothing else steering the eyes: follow the pointer.
+    if (this.gaze && pose.lookX === 0 && pose.lookY === 0 && tier < 5) {
+      pose.lookX = this.gaze.x;
+      pose.lookY = this.gaze.y;
+    }
 
     pose.flush = this.coughFx.flush;
     pose.shake = this.coughFx.shake;

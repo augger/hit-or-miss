@@ -9,7 +9,7 @@ import type { CharEvent } from './character/Character';
 export type SfxName =
   | 'inhale' | 'exhale' | 'bigExhale' | 'cough' | 'correct' | 'wrong'
   | 'tierUp' | 'astral' | 'tick' | 'tap' | 'join' | 'go' | 'flick' | 'bubble' | 'greenOut'
-  | 'evMunchies' | 'evParanoia' | 'evLightning';
+  | 'evMunchies' | 'evParanoia' | 'evLightning' | 'boop' | 'giggle';
 
 class Sfx {
   private ctx: AudioContext | null = null;
@@ -151,6 +151,12 @@ class Sfx {
         break;
       case 'go':
         [392, 392, 784].forEach((f, i) => this.tone(t + i * 0.12, i === 2 ? 0.3 : 0.08, 'square', f, f, 0.14));
+        break;
+      case 'boop': // cartoon poke
+        this.tone(t, 0.09, 'sine', 520 + Math.random() * 120, 980, 0.16);
+        break;
+      case 'giggle': // hee-hee-hee
+        for (let i = 0; i < 4; i++) this.tone(t + i * 0.11, 0.08, 'triangle', 880 - i * 40, 1180 - i * 40, 0.1);
         break;
       case 'evMunchies': // stomach growl + "ding" of a microwave
         this.tone(t, 0.5, 'sawtooth', 70, 45, 0.16);

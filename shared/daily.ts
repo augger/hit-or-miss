@@ -22,6 +22,8 @@ export const DAILY = {
    * they're picked, so later additions can't change them either.
    */
   LEGACY_POOL: { until: '2026-11-30', size: 647 },
+  /** A new day's questions skip anything shown in this many previous days. */
+  AVOID_DAYS: 120,
 } as const;
 
 /** YYYY-MM-DD for a moment, in US Eastern time. */

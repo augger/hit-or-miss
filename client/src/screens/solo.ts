@@ -144,7 +144,9 @@ export function soloGameScreen(settings: GameSettings): Screen {
           view.banner(bonus > 1 ? `NICE HIT! ${bonus}X` : 'NICE HIT!', 'var(--green)');
         }
         floatText(stage, `+${res.points}`);
+        view.persona.react('correct', { streak: res.streakHit });
       } else {
+        view.persona.react(outcome === 'timeout' ? 'timeout' : 'wrong');
         ch.cough(res.meterAfter);
         view.banner(outcome === 'timeout' ? "TIME'S UP *COUGH*" : '*COUGH COUGH*', 'var(--red)');
       }
