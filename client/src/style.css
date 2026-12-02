@@ -875,3 +875,6 @@ body.wide #brand-tag { left: calc(var(--s) * 14px); transform: none; bottom: cal
 @media (prefers-reduced-motion: reduce) { .xmas-lights i { animation: none; } }
 body.xmas .icon-btn { top: calc(var(--s) * 20px); }
 body.xmas #app { padding-top: calc(var(--s) * 18px); }
+
+/* Phone home: keep Puff inside the card corner so it never covers TOTAL HITS */
+@media (max-width: 760px) { .persona-home .puff { width: calc(var(--s) * 60px * var(--puff-scale, 1)); left: calc(var(--cv-l, 0px) + var(--cv-w, 100%) - var(--s) * 52px); top: calc(var(--cv-t, 0px) + var(--s) * 14px); } }

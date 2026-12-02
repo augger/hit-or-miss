@@ -178,10 +178,8 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   p.rect(31, 25, 2, 1, skinShade);
   p.px(32, 26, skinShade);
 
-  // Chunky: round cheeks and a little double chin. Skinny: hollow cheek lines.
+  // Chunky: a little double chin. Skinny: hollow cheek lines.
   if (bw > 0) {
-    p.orect(20, 26, 2, 4, skin, OUT);
-    p.orect(42, 26, 2, 4, skin, OUT);
     p.rect(27, 33, 10, 1, skinShade);
   } else if (bw < 0) {
     p.rect(24, 28, 1, 2, skinShade);
