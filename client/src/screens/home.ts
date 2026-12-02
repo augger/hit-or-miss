@@ -6,6 +6,14 @@ import { tierFor } from '../../../shared/scoring';
 import type { PlayerLook } from '../../../shared/types';
 import { CharacterCard } from '../character/card';
 import { Persona } from '../character/persona';
+import { isXmas, santaHatSvg } from '../holiday';
+
+/** Swatch colors for the smoke picker. */
+const SMOKE_SWATCH: Record<PlayerLook['smoke'], string> = {
+  classic: '#ece9f5', green: '#a8ff8a', pink: '#ffa6d8', blue: '#9bdcff', purple: '#cdb0ff', gold: '#ffdc78',
+  rainbow: 'linear-gradient(135deg, #ff4d6d, #ffd23f, #39ff14, #3fd0ff, #b388ff)',
+};
+const BODY_LABEL: Record<PlayerLook['body'], string> = { skinny: 'Skinny', regular: 'Regular', chunky: 'Chunky' };
 import { show } from '../router';
 import { store } from '../storage';
 import { $, $$, esc, replayClass } from '../ui';
@@ -19,8 +27,8 @@ export function homeScreen(app: HTMLElement) {
   const best = store.best();
   app.className = 'home';
   app.innerHTML = `
-    <h1 class="logo"><img class="emblem" src="/logo.svg" alt="" /><span class="word"><span class="l1">STONED</span><span class="l3">LE</span></span></h1>
-    <p class="tagline">trivia that hits different</p>
+    <h1 class="logo"><span class="emblem-wrap"><img class="emblem" src="/logo.svg" alt="" />${isXmas() ? santaHatSvg() : ''}</span><span class="word"><span class="l1">STONED</span><span class="l3">LE</span></span></h1>
+    <p class="tagline">trivia that hits different${isXmas() ? ' · <span class="holidaze">happy holidaze</span>' : ''}</p>
     <p class="credit">cooked up by oscar</p>
     <p class="total-hits" aria-live="polite">TOTAL HITS: <b class="hits-num">&middot;&middot;&middot;</b></p>
     <div class="home-grid">
@@ -37,6 +45,15 @@ export function homeScreen(app: HTMLElement) {
         </div>
         <div class="field f-skin"><span>Skin</span>
           <div class="swatches skins">${LOOKS.SKINS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Skin tone ${i + 1}"></button>`).join('')}</div>
+        </div>
+        <div class="field f-eyes"><span>Eyes</span>
+          <div class="swatches eyes">${LOOKS.EYES.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Eye color ${i + 1}"></button>`).join('')}</div>
+        </div>
+        <div class="field f-smoke"><span>Smoke</span>
+          <div class="swatches smokes">${LOOKS.SMOKES.map((k) => `<button type="button" class="swatch" data-v="${k}" style="--c:${SMOKE_SWATCH[k]}" aria-label="${k} smoke"></button>`).join('')}</div>
+        </div>
+        <div class="field f-body"><span>Body</span>
+          <div class="seg seg-body">${LOOKS.BODIES.map((b) => `<button type="button" data-v="${b}">${BODY_LABEL[b]}</button>`).join('')}</div>
         </div>
         <div class="field f-hair"><span>Hair</span>
           <div class="swatches hairs">${LOOKS.HAIRS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hair color ${i + 1}"></button>`).join('')}</div>
@@ -77,6 +94,9 @@ export function homeScreen(app: HTMLElement) {
     $$('.skins .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.skin));
     $$('.hairs .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.hair));
     $$('.seg-build button', app).forEach((b) => b.classList.toggle('on', b.dataset.v === look.build));
+    $$('.eyes .swatch', app).forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === look.eyes));
+    $$('.smokes .swatch', app).forEach((b) => b.classList.toggle('on', b.dataset.v === look.smoke));
+    $$('.seg-body button', app).forEach((b) => b.classList.toggle('on', b.dataset.v === look.body));
     $('.hat-name', app).textContent = HAT_LABELS[look.hat];
     $('.piece-name', app).textContent = PIECE_LABELS[look.piece];
     card.character.setLook(look);
@@ -94,13 +114,31 @@ export function homeScreen(app: HTMLElement) {
     const i = (e.target as HTMLElement).closest<HTMLElement>('.swatch')?.dataset.i;
     if (i !== undefined) { look.hair = Number(i); sync(); }
   });
+  $('.eyes', app).addEventListener('click', (e) => {
+    const i = (e.target as HTMLElement).closest<HTMLElement>('.swatch')?.dataset.i;
+    if (i !== undefined) { look.eyes = Number(i); sync(); }
+  });
+  $('.smokes', app).addEventListener('click', (e) => {
+    const v = (e.target as HTMLElement).closest<HTMLElement>('.swatch')?.dataset.v;
+    if (v) {
+      look.smoke = v as PlayerLook['smoke'];
+      sync();
+      if (!card.character.busy) card.character.hit(card.character.meter); // show off the new color
+    }
+  });
+  $('.seg-body', app).addEventListener('click', (e) => {
+    const v = (e.target as HTMLElement).closest<HTMLElement>('button')?.dataset.v;
+    if (v) { look.body = v as PlayerLook['body']; sync(); }
+  });
   $('.seg-build', app).addEventListener('click', (e) => {
     const v = (e.target as HTMLElement).closest<HTMLElement>('button')?.dataset.v;
     if (v) { look.build = v as PlayerLook['build']; sync(); }
   });
+  // The Santa hat only shows up during the Christmas season.
+  const hats = LOOKS.HATS.filter((h) => h !== 'santa' || isXmas());
   const cycleHat = (dir: number) => {
-    const i = LOOKS.HATS.indexOf(look.hat);
-    look.hat = LOOKS.HATS[(i + dir + LOOKS.HATS.length) % LOOKS.HATS.length];
+    const i = Math.max(0, hats.indexOf(look.hat));
+    look.hat = hats[(i + dir + hats.length) % hats.length];
     sync();
   };
   const cyclePiece = (dir: number) => {

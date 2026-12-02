@@ -9,6 +9,7 @@ import { show } from './router';
 import { store } from './storage';
 import { initAudio, sfx } from './audio';
 import { initMusic, music } from './music';
+import { initHoliday } from './holiday';
 import { startFx } from './bgfx';
 import { isMobile, track } from './track';
 import { ageGateScreen } from './screens/ageGate';
@@ -26,6 +27,7 @@ hooks.join = (code?: string) => show(joinScreen(code ?? ''));
 
 initAudio();
 initMusic();
+initHoliday();
 startFx();
 
 /**

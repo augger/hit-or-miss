@@ -95,6 +95,10 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   const skinShade = darken(skin, 0.18);
   const hair = LOOKS.HAIRS[look.hair] ?? LOOKS.HAIRS[0];
   const girl = look.build === 'girl';
+  const iris = LOOKS.EYES[look.eyes] ?? LOOKS.EYES[0];
+  // Body type: how many pixels wider (or narrower) each side of the torso is.
+  const bw = look.body === 'chunky' ? 3 : look.body === 'skinny' ? -2 : 0;
+  const lg = Math.sign(bw); // legs step out (or in) a pixel
 
   const shakeX = pose.shake ? Math.round((Math.random() - 0.5) * 2 * pose.shake) : 0;
   const baseX = 0;
@@ -112,14 +116,14 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   // ---- Legs + shoes (no sway, so the upper body sways over planted feet) ----
   p.ox = baseX + shakeX;
   p.oy = baseY;
-  p.orect(21, 63, 9, 3, SHOE, OUT);
-  p.orect(34, 63, 9, 3, SHOE, OUT);
-  p.rect(21, 65, 9, 1, SOLE);
-  p.rect(34, 65, 9, 1, SOLE);
-  p.orect(23, 56, 7, 7, PANTS, OUT);
-  p.orect(34, 56, 7, 7, PANTS, OUT);
-  p.rect(28, 56, 2, 7, darken(PANTS, 0.25));
-  p.rect(39, 56, 2, 7, darken(PANTS, 0.25));
+  p.orect(21 - lg, 63, 9, 3, SHOE, OUT);
+  p.orect(34 + lg, 63, 9, 3, SHOE, OUT);
+  p.rect(21 - lg, 65, 9, 1, SOLE);
+  p.rect(34 + lg, 65, 9, 1, SOLE);
+  p.orect(23 - lg, 56, 7, 7, PANTS, OUT);
+  p.orect(34 + lg, 56, 7, 7, PANTS, OUT);
+  p.rect(28 - lg, 56, 2, 7, darken(PANTS, 0.25));
+  p.rect(39 + lg, 56, 2, 7, darken(PANTS, 0.25));
 
   // ---- Upper body offset ----
   const ux = baseX + Math.round(pose.sway) + shakeX;
@@ -128,22 +132,23 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   p.oy = uy;
 
   // Hips
-  p.orect(22, 53, 20, 4, PANTS, OUT);
+  p.orect(22 - Math.max(0, bw - 1), 53, 20 + 2 * Math.max(0, bw - 1), 4, PANTS, OUT);
 
   // Left arm (resting, behind torso edge)
-  p.orect(16, 39, 5, 13, hoodie, OUT);
-  p.rect(16, 39, 1, 13, hoodLight);
-  p.rect(16, 49, 5, 2, hoodShade); // cuff
-  p.orect(16, 52, 5, 3, skin, OUT);
+  p.orect(16 - bw, 39, 5, 13, hoodie, OUT);
+  p.rect(16 - bw, 39, 1, 13, hoodLight);
+  p.rect(16 - bw, 49, 5, 2, hoodShade); // cuff
+  p.orect(16 - bw, 52, 5, 3, skin, OUT);
 
   // Torso (hoodie)
-  p.oround(20, 36, 24, 19, hoodie, OUT, 2);
-  p.rect(21, 38, 2, 15, hoodLight);
-  p.rect(40, 38, 3, 16, hoodShade);
-  p.rect(20, 52, 24, 2, hoodShade); // waistband
+  p.oround(20 - bw, 36, 24 + 2 * bw, 19, hoodie, OUT, 2);
+  if (bw > 0) p.oround(22 - bw, 44, 20 + 2 * bw, 12, hoodie, OUT, 4); // belly
+  p.rect(21 - bw, 38, 2, 15, hoodLight);
+  p.rect(40 + bw, 38, 3, 16, hoodShade);
+  p.rect(20 - bw, 52, 24 + 2 * bw, 2, hoodShade); // waistband
   // Kangaroo pocket
-  p.rect(26, 45, 12, 6, hoodShade);
-  p.rect(27, 46, 10, 5, darken(hoodie, 0.18));
+  p.rect(26 - Math.max(0, bw - 1), 45, 12 + 2 * Math.max(0, bw - 1), 6, hoodShade);
+  p.rect(27 - Math.max(0, bw - 1), 46, 10 + 2 * Math.max(0, bw - 1), 5, darken(hoodie, 0.18));
   // Hood collar + drawstrings
   p.rect(25, 35, 14, 3, hoodShade);
   p.rect(29, 37, 1, 5, '#f1f1f6');
@@ -173,6 +178,16 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   p.rect(31, 25, 2, 1, skinShade);
   p.px(32, 26, skinShade);
 
+  // Chunky: round cheeks and a little double chin. Skinny: hollow cheek lines.
+  if (bw > 0) {
+    p.orect(20, 26, 2, 4, skin, OUT);
+    p.orect(42, 26, 2, 4, skin, OUT);
+    p.rect(27, 33, 10, 1, skinShade);
+  } else if (bw < 0) {
+    p.rect(24, 28, 1, 2, skinShade);
+    p.rect(39, 28, 1, 2, skinShade);
+  }
+
   // Cheeks puffed while holding a hit in
   if (pose.mouth === 'hold') {
     p.orect(19, 27, 2, 3, skin, OUT);
@@ -196,7 +211,7 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
     p.rect(23, 14 + d2, 1, 2, '#9fe3ff');
   }
 
-  drawEyes(p, pose, skin, skinShade, hair, girl);
+  drawEyes(p, pose, skin, skinShade, hair, girl, iris);
   drawMouth(p, pose, girl);
   drawHat(p, look.hat, pose.t);
   if (pose.bubble && pose.bubbleK > 0) drawBubble(p, pose.bubble, pose.bubbleK);
@@ -207,10 +222,10 @@ export function drawCharacter(p: Painter, look: PlayerLook, pose: Pose): Anchors
   const a = easeInOut(pose.armT);
   const piece = look.piece ?? 'joint';
   const bong = piece === 'beaker' || piece === 'tube';
-  const shoulder = { x: 43, y: 39 };
+  const shoulder = { x: 43 + bw, y: 39 };
   // Bongs are held lower down the tube so the mouthpiece reaches the lips.
-  const elbow = { x: lerp(46, 49, a), y: lerp(46, bong ? 39 : 35, a) };
-  const hand = { x: lerp(47, bong ? 37 : 39, a), y: lerp(52, bong ? 33 : 29, a) };
+  const elbow = { x: lerp(46 + bw, 49 + Math.max(0, bw - 1), a), y: lerp(46, bong ? 39 : 35, a) };
+  const hand = { x: lerp(47 + bw, bong ? 37 : 39, a), y: lerp(52, bong ? 33 : 29, a) };
   // Sleeve: outline pass then color pass
   p.line(shoulder.x, shoulder.y, elbow.x, elbow.y, OUT, 6);
   p.line(elbow.x, elbow.y, hand.x, hand.y, OUT, 5);
@@ -430,7 +445,7 @@ function drawBubble(p: Painter, kind: NonNullable<Pose['bubble']>, k: number) {
 
 // ---------- Face ----------
 
-function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair: string, girl: boolean) {
+function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair: string, girl: boolean, iris: string) {
   const lid = darken(skin, 0.1);
   const eyes = [25, 35];
   const lx = Math.max(-1, Math.min(1, Math.round(pose.lookX)));
@@ -470,14 +485,15 @@ function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair:
     switch (pose.tier) {
       case 0: // Sober: wide open
         p.rect(x, 20, 4, 4, EYE_WHITE);
-        p.rect(x + 1 + lx, 21 + ly, 2, 2, PUPIL);
+        p.rect(x + 1 + lx, 21 + ly, 2, 2, iris);
+        if (iris !== PUPIL) p.px(x + 2 + lx, 22 + ly, PUPIL);
         p.px(x + 1 + lx, 21 + ly, '#ffffff');
         break;
       case 1: // Buzzed: half-lidded
         p.rect(x, 20, 4, 1, lid);
         p.rect(x, 21, 4, 1, OUT);
         p.rect(x, 22, 4, 2, EYE_WHITE);
-        p.rect(x + 1 + lx, 22, 2, 2, PUPIL);
+        p.rect(x + 1 + lx, 22, 2, 2, iris);
         break;
       case 2: // Geeked: red, half-lidded, bags
         p.rect(x, 20, 4, 1, lid);
@@ -485,14 +501,14 @@ function drawEyes(p: Painter, pose: Pose, skin: string, skinShade: string, hair:
         p.rect(x, 22, 4, 2, RED_EYE);
         p.px(x, 23, VEIN);
         p.px(x + 3, 22, VEIN);
-        p.rect(x + 1 + lx, 22, 2, 2, PUPIL);
+        p.rect(x + 1 + lx, 22, 2, 2, iris);
         p.rect(x, 24, 4, 1, skinShade);
         break;
       case 3: // Baked: heavy squint
         p.rect(x, 20, 4, 2, lid);
         p.rect(x, 22, 4, 1, OUT);
         p.rect(x, 23, 4, 1, RED_EYE);
-        p.rect(x + 1 + lx, 23, 2, 1, PUPIL);
+        p.rect(x + 1 + lx, 23, 2, 1, iris);
         p.rect(x, 24, 4, 1, skinShade);
         break;
       case 4: // Cooked: barely open slits, droopy, one lower than the other
@@ -670,6 +686,23 @@ function spike(p: Painter, cx: number, top: number, h: number, c: string, slope 
 
 function drawHat(p: Painter, hat: PlayerLook['hat'], t: number) {
   switch (hat) {
+    case 'santa': {
+      const c = '#e8293b';
+      p.oround(21, 5, 22, 11, c, OUT, 4);
+      // Floppy tip hanging off to the right, swinging a little
+      const sw = Math.round(Math.sin(t * 2.2));
+      p.line(38, 7, 46, 10 + sw, OUT, 5);
+      p.line(38, 7, 46, 10 + sw, c, 3);
+      p.rect(24, 7, 4, 2, lighten(c, 0.3));
+      p.rect(36, 9, 5, 2, darken(c, 0.2));
+      // Fluffy white trim and pom-pom
+      p.round(18, 12, 28, 5, OUT, 2);
+      p.round(19, 13, 26, 3, '#f4f4f8', 1);
+      for (let x = 20; x < 44; x += 3) p.px(x, 15, '#d6d6e2');
+      p.disc(47, 12 + sw, 2.8, OUT);
+      p.disc(47, 12 + sw, 2, '#f4f4f8');
+      break;
+    }
     case 'beanie': {
       const c = '#ff4d6d';
       p.oround(20, 6, 24, 10, c, OUT, 3);

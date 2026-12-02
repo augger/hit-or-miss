@@ -1,4 +1,5 @@
 /** localStorage wrapper. Every access is guarded (private mode can throw). */
+import { isXmas } from './holiday';
 import { LOOKS } from '../../shared/config';
 import type { PlayerLook } from '../../shared/types';
 
@@ -107,10 +108,14 @@ export const store = {
     return {
       color: typeof l.color === 'number' && l.color < LOOKS.COLORS.length ? l.color : Math.floor(Math.random() * LOOKS.COLORS.length),
       skin: typeof l.skin === 'number' && l.skin < LOOKS.SKINS.length ? l.skin : 0,
-      hat: LOOKS.HATS.includes(l.hat as never) ? (l.hat as PlayerLook['hat']) : 'beanie',
+      // The Santa hat is a Christmas-season item; out of season it falls back to the beanie.
+      hat: LOOKS.HATS.includes(l.hat as never) && !(l.hat === 'santa' && !isXmas()) ? (l.hat as PlayerLook['hat']) : 'beanie',
       hair: typeof l.hair === 'number' && l.hair < LOOKS.HAIRS.length ? l.hair : 0,
       build: LOOKS.BUILDS.includes(l.build as never) ? (l.build as PlayerLook['build']) : 'guy',
       piece: LOOKS.PIECES.includes(l.piece as never) ? (l.piece as PlayerLook['piece']) : 'joint',
+      eyes: typeof l.eyes === 'number' && l.eyes < LOOKS.EYES.length ? l.eyes : 0,
+      smoke: LOOKS.SMOKES.includes(l.smoke as never) ? (l.smoke as PlayerLook['smoke']) : 'classic',
+      body: LOOKS.BODIES.includes(l.body as never) ? (l.body as PlayerLook['body']) : 'regular',
     };
   },
   setLook: (l: PlayerLook) => write(KEYS.look, l),

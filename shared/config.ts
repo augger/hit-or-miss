@@ -145,12 +145,18 @@ export const DIFFICULTY_INFO: Record<Difficulty, { label: string; allow: readonl
 export const LOOKS = {
   /** Hoodie colors players can pick. */
   COLORS: ['#39ff14', '#b388ff', '#ff6ec7', '#ffd23f', '#3fd0ff', '#ff7a3f', '#f4f4f4', '#ff4d6d', '#2b2540', '#7a4a2a'],
-  SKINS: ['#ffd9b8', '#f1c27d', '#c68642', '#8d5524', '#5c3a1e'],
+  /** Real skin tones, then the fun ones (alien green, smurf blue, grape, bubblegum, moon gray). */
+  SKINS: ['#ffd9b8', '#f1c27d', '#c68642', '#8d5524', '#5c3a1e', '#8fe07a', '#7cc4ff', '#c79bff', '#ff9ecb', '#b9c1cc'],
+  /** Eye (iris) colors. First is the classic dark look. */
+  EYES: ['#14101c', '#6b3e1f', '#3f8cff', '#2fbf4a', '#a0782c', '#8a93a6', '#e23b3b', '#a35cff', '#ffc83f'],
+  /** Smoke colors; 'rainbow' cycles neon colors. */
+  SMOKES: ['classic', 'green', 'pink', 'blue', 'purple', 'gold', 'rainbow'] as const,
+  BODIES: ['skinny', 'regular', 'chunky'] as const,
   HAIRS: ['#3a2516', '#141018', '#e8c36a', '#b5452a', '#ff6ec7', '#3fd0ff', '#b388ff', '#39ff14', '#e8e8f0'],
   BUILDS: ['guy', 'girl'] as const,
   HATS: [
     'beanie', 'cap', 'bucket', 'headband', 'wizard', 'flowers', 'crown', 'cowboy', 'tophat', 'propeller',
-    'party', 'viking', 'halo', 'chef', 'cone', 'frog', 'headphones', 'mushroom', 'bow', 'none',
+    'party', 'viking', 'halo', 'chef', 'cone', 'frog', 'headphones', 'mushroom', 'bow', 'santa', 'none',
   ] as const,
   /** What your character smokes out of. */
   PIECES: ['joint', 'blunt', 'beaker', 'tube', 'spoon', 'sherlock', 'pen', 'disposable'] as const,
@@ -160,7 +166,7 @@ export const HAT_LABELS: Record<(typeof LOOKS.HATS)[number], string> = {
   none: 'No hat', beanie: 'Beanie', cap: 'Cap', bucket: 'Bucket', headband: 'Headband', wizard: 'Wizard',
   flowers: 'Flower crown', crown: 'Crown', cowboy: 'Cowboy', tophat: 'Top hat', propeller: 'Propeller',
   party: 'Party hat', viking: 'Viking', halo: 'Halo', chef: 'Chef', cone: 'Traffic cone', frog: 'Froggy',
-  headphones: 'Headphones', mushroom: 'Shroom cap', bow: 'Bow',
+  headphones: 'Headphones', mushroom: 'Shroom cap', bow: 'Bow', santa: 'Santa hat',
 };
 
 export const PIECE_LABELS: Record<(typeof LOOKS.PIECES)[number], string> = {

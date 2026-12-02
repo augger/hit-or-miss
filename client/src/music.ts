@@ -13,6 +13,9 @@
  */
 import { sfx } from './audio';
 import { store } from './storage';
+import { isXmas } from './holiday';
+
+const XMAS = isXmas();
 
 const mtof = (m: number) => 440 * 2 ** ((m - 69) / 12);
 
@@ -250,6 +253,8 @@ class Music {
       if (s === 2 || s === 6) this.snare(at, 0.2 * d);
       if (Math.random() > 0.08) this.hat(at, (s % 2 ? 0.035 : 0.055) * d);
     }
+    // Christmas: sleigh bells shaking on the off-beats
+    if (XMAS && !breakdown && s % 2 === 1) this.bells(at, f.drums);
     if (s !== 0 && Math.random() < 0.2) {
       const m = MELODY[Math.floor(Math.random() * MELODY.length)];
       this.keys(at, beat * 1.4, m, f);
@@ -363,6 +368,19 @@ class Music {
     o.connect(e).connect(g.bus);
     o.start(t);
     o.stop(t + 0.15);
+  }
+
+  private bells(t: number, vol: number) {
+    const g = this.g!;
+    for (const [freq, v] of [[2637, 0.03], [3520, 0.02], [4186, 0.012]] as const) {
+      const o = g.ctx.createOscillator();
+      o.frequency.value = freq * (1 + (Math.random() - 0.5) * 0.01);
+      const e = this.env(t, 0.002, 0.01, 0.22, v * vol);
+      o.connect(e).connect(g.bus);
+      o.start(t);
+      o.stop(t + 0.3);
+    }
+    this.noiseHit(t, 'highpass', 8000, 0.06, 0.04 * vol);
   }
 
   private hat(t: number, vol: number) {

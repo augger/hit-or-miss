@@ -710,11 +710,13 @@ body[data-tier='5'] .game .timer-fill { background: #7bd36a; box-shadow: 0 0 cal
 body.wide .credit { font-size: calc(var(--s) * 10px); }
 
 /* Home: compact two-column customizer on big screens */
-body.wide .customize { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--s) * 16px); grid-template-areas: 'name build' 'hoodie hoodie' 'hair hair' 'skin skin' 'hat piece'; }
+body.wide .customize { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--s) * 16px); grid-template-areas: 'name build' 'hoodie skin' 'hair eyes' 'smoke body' 'hat piece'; }
+body.wide .f-eyes { grid-area: eyes; } body.wide .f-smoke { grid-area: smoke; } body.wide .f-body { grid-area: body; }
 body.wide .customize .field { margin-bottom: calc(var(--s) * 8px); }
 body.wide .f-name { grid-area: name; } body.wide .f-build { grid-area: build; } body.wide .f-hoodie { grid-area: hoodie; }
 body.wide .f-skin { grid-area: skin; } body.wide .f-hair { grid-area: hair; } body.wide .f-hat { grid-area: hat; } body.wide .f-piece { grid-area: piece; }
-body.wide .customize .swatch { width: calc(var(--s) * 32px); height: calc(var(--s) * 32px); }
+body.wide .customize .swatch { width: calc(var(--s) * 22px); height: calc(var(--s) * 22px); border-width: calc(var(--s) * 2px); }
+body.wide .customize .swatches { gap: calc(var(--s) * 5px); flex-wrap: nowrap; }
 body.wide .home .logo { font-size: calc(var(--s) * 50px); margin-top: 0; }
 body.wide .home .credit { margin-top: calc(var(--s) * -8px); }
 .credit { margin-top: -6px; }
@@ -856,3 +858,20 @@ body.wide .home .daily-btn small { font-size: calc(var(--s) * 6px); }
 body.wide #app { padding-bottom: calc(var(--s) * 40px); }
 body.wide #brand-tag { left: calc(var(--s) * 14px); transform: none; bottom: calc(var(--s) * 12px); }
 .persona-home .puff { width: calc(var(--s) * 80px * var(--puff-scale, 1)); left: calc(var(--cv-l, 0px) + var(--cv-w, 100%) - var(--s) * 46px); top: calc(var(--cv-t, 0px) - var(--s) * 26px); }
+
+/* ---------- Christmas theme (Dec 1-25 only, body.xmas) ---------- */
+.snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.snow i { position: absolute; top: -10px; width: calc(var(--s) * var(--sz) * 2px); height: calc(var(--s) * var(--sz) * 2px); background: #fff; box-shadow: 0 0 calc(var(--s) * 4px) rgba(255, 255, 255, 0.6); animation: snowfall var(--dur) linear var(--delay) infinite; }
+@keyframes snowfall { to { transform: translate(var(--drift), 105vh); } }
+.xmas-lights { position: fixed; top: 0; left: 0; right: 0; height: calc(var(--s) * 14px); display: flex; justify-content: space-around; pointer-events: none; z-index: 40; border-top: calc(var(--s) * 2px) solid #1d3b1d; }
+.xmas-lights i { width: calc(var(--s) * 7px); height: calc(var(--s) * 9px); margin-top: calc(var(--s) * 2px); border: calc(var(--s) * 2px) solid #000; border-radius: 0 0 calc(var(--s) * 4px) calc(var(--s) * 4px); animation: bulb 1.6s steps(1) infinite; }
+.xmas-lights i.b0 { background: #ff3b4e; } .xmas-lights i.b1 { background: #39ff14; animation-delay: -0.4s; } .xmas-lights i.b2 { background: #ffd23f; animation-delay: -0.8s; } .xmas-lights i.b3 { background: #3fd0ff; animation-delay: -1.2s; }
+@keyframes bulb { 0%, 49% { filter: brightness(1.25); box-shadow: 0 0 calc(var(--s) * 9px) currentColor; } 50%, 100% { filter: brightness(0.55); box-shadow: none; } }
+.xmas-lights i.b0 { color: #ff3b4e; } .xmas-lights i.b1 { color: #39ff14; } .xmas-lights i.b2 { color: #ffd23f; } .xmas-lights i.b3 { color: #3fd0ff; }
+.emblem-wrap { position: relative; display: inline-block; }
+.emblem-wrap .santa-hat { position: absolute; width: 0.9em; left: -0.18em; top: -0.42em; transform: rotate(-18deg); filter: drop-shadow(calc(var(--s) * 2px) calc(var(--s) * 2px) 0 #000); pointer-events: none; }
+.puff .santa-hat { position: absolute; width: 62%; left: 22%; top: -30%; transform: rotate(14deg); }
+.holidaze { color: #ff3b4e; text-shadow: 0 0 calc(var(--s) * 8px) rgba(255, 59, 78, 0.6); }
+@media (prefers-reduced-motion: reduce) { .xmas-lights i { animation: none; } }
+body.xmas .icon-btn { top: calc(var(--s) * 20px); }
+body.xmas #app { padding-top: calc(var(--s) * 18px); }

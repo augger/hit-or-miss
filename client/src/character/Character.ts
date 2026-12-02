@@ -87,6 +87,16 @@ const SNACKS = ['pizza', 'donut', 'taco', 'chips'] as const;
 /** Haze puffs kept around the character per tier. */
 const HAZE_BY_TIER = [0, 0, 4, 7, 10, 13, 7];
 const SICK_SMOKE = ['#d4eccb', '#bde0ae', '#a6d495'];
+/** Smoke color choices (LOOKS.SMOKES). */
+const SMOKE_COLORS: Record<PlayerLook['smoke'], readonly string[]> = {
+  classic: SMOKE,
+  green: ['#d4ffc6', '#a8ff8a', '#7fe861'],
+  pink: ['#ffd6ec', '#ffa6d8', '#ff7fc4'],
+  blue: ['#d9f2ff', '#9bdcff', '#64c2ff'],
+  purple: ['#ecdfff', '#cdb0ff', '#a983ff'],
+  gold: ['#fff3c8', '#ffdc78', '#ffc24a'],
+  rainbow: NEON,
+};
 
 export class Character {
   /** Current (applied) meter value. */
@@ -173,6 +183,13 @@ export class Character {
         this.fx.add({ x: this.anchors.head.x + rand(-6, 6), y: this.anchors.head.y - 8, vx: rand(-14, 14), vy: rand(-26, -12), life: rand(0.35, 0.6), color: pick(NEON), fade: 'twinkle' });
       }
     }
+  }
+
+  /** A color from the player's smoke palette (sick green when greened out, unless they picked a color). */
+  private smoke(tier?: TierId) {
+    const kind = this.look.smoke ?? 'classic';
+    if (kind === 'classic') return pick(tier === 5 ? SICK_SMOKE : SMOKE);
+    return pick(SMOKE_COLORS[kind] ?? SMOKE);
   }
 
   /** True while an action is playing or waiting. */
@@ -393,7 +410,7 @@ export class Character {
         if (inBurst && anchors && Math.random() < dt * 25) {
           this.fx.add({
             x: anchors.mouth.x + rand(-1, 3), y: anchors.mouth.y, vx: rand(4, 14), vy: rand(-6, 2),
-            life: rand(0.5, 0.9), r0: 0.8, r1: 2.2, color: pick(SMOKE), alpha: 0.7, drag: 2,
+            life: rand(0.5, 0.9), r0: 0.8, r1: 2.2, color: this.smoke(), alpha: 0.7, drag: 2,
           });
         }
         break;
@@ -443,7 +460,7 @@ export class Character {
       vx: rand(2, big ? 14 : 9), vy: rand(-16, -8),
       life: rand(1.8, big ? 3.6 : 2.8),
       r0: rand(1, 2), r1: rand(big ? 5 : 3.5, big ? 8 : 6),
-      color: isVape(this.look.piece) ? pick(['#ffffff', '#f4f2ff']) : pick(tierIdFor(this.meter) === 5 ? SICK_SMOKE : SMOKE),
+      color: isVape(this.look.piece) && (this.look.smoke ?? 'classic') === 'classic' ? pick(['#ffffff', '#f4f2ff']) : this.smoke(tierIdFor(this.meter)),
       alpha: rand(0.55, 0.85), wob: rand(2, 5), drag: 0.35,
     });
   }
@@ -458,7 +475,7 @@ export class Character {
       this.wispTimer = 0.16;
       this.fx.add({
         x: a.ember.x, y: a.ember.y, vx: rand(-1, 1), vy: rand(-9, -6), life: rand(1.2, 1.9),
-        color: pick(SMOKE), alpha: 0.55, wob: 4,
+        color: this.smoke(), alpha: 0.55, wob: 4,
       });
     }
     // Haze hanging around once you're lifted
@@ -467,7 +484,7 @@ export class Character {
     if (have < want && Math.random() < dt * 3) {
       this.fx.add({
         x: rand(6, SPRITE_W - 6), y: rand(10, SPRITE_H - 14), vx: rand(-2, 2), vy: rand(-2.5, -0.5),
-        life: rand(4, 7), r0: rand(3, 5), r1: rand(6, 9), color: pick(tier === 5 ? SICK_SMOKE : SMOKE),
+        life: rand(4, 7), r0: rand(3, 5), r1: rand(6, 9), color: this.smoke(tier),
         alpha: tier >= 4 ? 0.22 : 0.16, fade: 'inout', wob: 1.5,
       });
     }

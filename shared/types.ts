@@ -13,6 +13,10 @@ export interface PlayerLook {
   hair: number;
   build: (typeof LOOKS.BUILDS)[number];
   piece: (typeof LOOKS.PIECES)[number];
+  /** Index into LOOKS.EYES. */
+  eyes: number;
+  smoke: (typeof LOOKS.SMOKES)[number];
+  body: (typeof LOOKS.BODIES)[number];
 }
 
 /** A normalized trivia question (always 4 options). */

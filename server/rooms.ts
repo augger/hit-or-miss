@@ -59,6 +59,9 @@ function cleanLook(raw: unknown): PlayerLook {
     hair: idx(l.hair, LOOKS.HAIRS.length),
     build: LOOKS.BUILDS.includes(l.build as never) ? (l.build as PlayerLook['build']) : 'guy',
     piece: LOOKS.PIECES.includes(l.piece as never) ? (l.piece as PlayerLook['piece']) : 'joint',
+    eyes: idx(l.eyes, LOOKS.EYES.length),
+    smoke: LOOKS.SMOKES.includes(l.smoke as never) ? (l.smoke as PlayerLook['smoke']) : 'classic',
+    body: LOOKS.BODIES.includes(l.body as never) ? (l.body as PlayerLook['body']) : 'regular',
   };
 }
 

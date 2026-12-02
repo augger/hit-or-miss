@@ -16,6 +16,14 @@ import type { EventKind } from '../../../shared/events';
 import { TIERS } from '../../../shared/config';
 import { sfx } from '../audio';
 import { esc } from '../ui';
+import { XMAS_LINES, isXmas, santaHatSvg } from '../holiday';
+
+/**
+ * He's a man of few words: unprompted lines are rare and spaced out, so
+ * when he does say something it lands.
+ */
+const QUIET_MS = 30_000;
+const CHANCE = { correct: 0.14, streak: 0.3, wrong: 0.14, timeout: 0.3, event: 0.5, tierUpLow: 0.35, tierDown: 0.15, homeChat: 0.6 };
 
 const pickOne = <T>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
 
@@ -108,6 +116,9 @@ export class Persona {
   private moodTimer = 0;
   private chatTimer = 0;
   private lastSaid = 0;
+  /** Last time he spoke without being poked. */
+  private lastUnprompted = -QUIET_MS;
+  private lastPokeLine = 0;
   private pokes: number[] = [];
   private gazeTimer = 0;
   private listener: (e: CharEvent) => void;
@@ -144,8 +155,9 @@ export class Persona {
       const prev = this.tier;
       this.tier = e.tier;
       this.setPuff(TIER_MOOD[e.tier]);
-      if (e.tier > prev && LINES.tierUp[e.tier]) this.say(LINES.tierUp[e.tier], 3200, true);
-      else if (e.tier < prev && Math.random() < 0.5) this.say(fresh(LINES.tierDown, this.last), 2400);
+      // Big tiers always get a line (if he hasn't spoken in a bit); early ones only sometimes.
+      if (e.tier > prev && LINES.tierUp[e.tier] && this.chatty(e.tier >= 4 ? 1 : CHANCE.tierUpLow, 15_000)) this.say(LINES.tierUp[e.tier], 3200, true);
+      else if (e.tier < prev && this.chatty(CHANCE.tierDown)) this.say(fresh(LINES.tierDown, this.last), 2400);
     };
     card.listeners.push(this.listener);
 
@@ -154,7 +166,7 @@ export class Persona {
     document.addEventListener('pointermove', this.onMove, { passive: true });
     document.addEventListener('pointerdown', this.onMove, { passive: true });
 
-    if (mode === 'home') this.scheduleChat(2200);
+    if (mode === 'home') this.scheduleChat(18_000 + Math.random() * 12_000);
   }
 
   /** Show a line in the speech bubble. Low-priority lines don't interrupt. */
@@ -175,19 +187,19 @@ export class Persona {
   react(kind: 'correct' | 'wrong' | 'timeout', opts: { streak?: boolean } = {}) {
     if (kind === 'correct') {
       const band = this.tier >= 6 ? 3 : this.tier === 5 ? 2 : this.tier >= 3 ? 1 : 0;
-      const line = opts.streak && Math.random() < 0.6 ? fresh(LINES.streak, this.last) : fresh(LINES.correct[band], this.last);
       this.mood('happy', 1800);
-      if (Math.random() < 0.75) this.say(line, 2200);
+      if (opts.streak && this.chatty(CHANCE.streak)) this.say(fresh(LINES.streak, this.last), 2200);
+      else if (this.chatty(CHANCE.correct)) this.say(fresh(LINES.correct[band], this.last), 2200);
     } else {
       this.mood('sad', 2000);
-      if (Math.random() < 0.7) this.say(fresh(kind === 'timeout' ? LINES.timeout : LINES.wrong, this.last), 2400);
+      if (this.chatty(kind === 'timeout' ? CHANCE.timeout : CHANCE.wrong)) this.say(fresh(kind === 'timeout' ? LINES.timeout : LINES.wrong, this.last), 2400);
     }
   }
 
   /** Random event announced (Munchies, Paranoia, Lightning). */
   event(kind: EventKind) {
     this.mood('woah', 2400);
-    this.say(fresh(LINES.event[kind], this.last), 2600, true);
+    if (this.chatty(CHANCE.event, 12_000)) this.say(fresh(LINES.event[kind], this.last), 2600, true);
   }
 
   destroy() {
@@ -206,11 +218,22 @@ export class Persona {
 
   // ---------- internals ----------
 
+  /** Roll the dice for an unprompted line, respecting the quiet time between lines. */
+  private chatty(chance: number, quiet = QUIET_MS) {
+    const now = performance.now();
+    if (now - this.lastUnprompted < quiet || Math.random() >= chance) return false;
+    this.lastUnprompted = now;
+    return true;
+  }
+
   private scheduleChat(ms: number) {
     clearTimeout(this.chatTimer);
     this.chatTimer = window.setTimeout(() => {
-      if (!document.hidden) this.say(fresh(LINES.home, this.last), 3400);
-      this.scheduleChat(9000 + Math.random() * 7000);
+      if (!document.hidden && this.chatty(CHANCE.homeChat)) {
+        const pool = isXmas() && Math.random() < 0.5 ? XMAS_LINES : LINES.home;
+        this.say(fresh(pool, this.last), 3400);
+      }
+      this.scheduleChat(45_000 + Math.random() * 45_000);
     }, ms);
   }
 
@@ -230,12 +253,16 @@ export class Persona {
       sfx.play('giggle');
     } else {
       ch.poke(n);
-      const band = n >= 6 ? 2 : n >= 3 ? 1 : 0;
       this.mood(n >= 6 ? 'mad' : 'woah', 1200);
-      this.say(fresh(LINES.poke[band], this.last), 1800, true);
       sfx.play('boop');
+      // Only speaks at the escalation points, so poking stays fun without a wall of text.
+      const first = n === 1 && now - this.lastPokeLine > 8000;
+      if (first || n === 4 || n === 7) {
+        this.lastPokeLine = now;
+        this.say(fresh(LINES.poke[n >= 7 ? 2 : n >= 4 ? 1 : 0], this.last), 1800, true);
+      }
     }
-    if (this.mode === 'home') this.scheduleChat(12000);
+    if (this.mode === 'home') this.scheduleChat(45_000 + Math.random() * 30_000);
   };
 
   private onPuff = (e: PointerEvent) => {
@@ -272,7 +299,7 @@ export class Persona {
   }
 
   private setPuff(m: Mood) {
-    this.puff.innerHTML = puffSvg(m);
+    this.puff.innerHTML = puffSvg(m) + (isXmas() ? santaHatSvg() : '');
     this.puff.style.setProperty('--puff-tint', TIERS[this.tier].color);
     this.puff.dataset.tier = String(this.tier);
   }
