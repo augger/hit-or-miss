@@ -40,23 +40,29 @@ export function homeScreen(app: HTMLElement) {
         <div class="field f-build"><span>Character</span>
           <div class="seg seg-build">${LOOKS.BUILDS.map((b) => `<button type="button" data-v="${b}">${b === 'guy' ? 'Guy' : 'Girl'}</button>`).join('')}</div>
         </div>
-        <div class="field f-hoodie"><span>Hoodie</span>
-          <div class="swatches colors">${LOOKS.COLORS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hoodie color ${i + 1}"></button>`).join('')}</div>
+        <div class="field dd f-hoodie"><span>Hoodie</span>
+          <button type="button" class="dd-head" aria-haspopup="true" aria-expanded="false" aria-label="Hoodie"><i class="dd-chip"></i><em class="dd-val"></em><b class="dd-caret">&#9662;</b></button>
+          <div class="dd-pop">          <div class="swatches colors">${LOOKS.COLORS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hoodie color ${i + 1}"></button>`).join('')}</div></div>
         </div>
-        <div class="field f-skin"><span>Skin</span>
-          <div class="swatches skins">${LOOKS.SKINS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Skin tone ${i + 1}"></button>`).join('')}</div>
+        <div class="field dd f-skin dd-r"><span>Skin</span>
+          <button type="button" class="dd-head" aria-haspopup="true" aria-expanded="false" aria-label="Skin"><i class="dd-chip"></i><em class="dd-val"></em><b class="dd-caret">&#9662;</b></button>
+          <div class="dd-pop">          <div class="swatches skins">${LOOKS.SKINS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Skin tone ${i + 1}"></button>`).join('')}</div></div>
         </div>
-        <div class="field f-eyes"><span>Eyes</span>
-          <div class="swatches eyes">${LOOKS.EYES.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Eye color ${i + 1}"></button>`).join('')}</div>
+        <div class="field dd f-eyes dd-r"><span>Eyes</span>
+          <button type="button" class="dd-head" aria-haspopup="true" aria-expanded="false" aria-label="Eyes"><i class="dd-chip"></i><em class="dd-val"></em><b class="dd-caret">&#9662;</b></button>
+          <div class="dd-pop">          <div class="swatches eyes">${LOOKS.EYES.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Eye color ${i + 1}"></button>`).join('')}</div></div>
         </div>
-        <div class="field f-smoke"><span>Smoke</span>
-          <div class="swatches smokes">${LOOKS.SMOKES.map((k) => `<button type="button" class="swatch" data-v="${k}" style="--c:${SMOKE_SWATCH[k]}" aria-label="${k} smoke"></button>`).join('')}</div>
+        <div class="field dd f-smoke"><span>Smoke</span>
+          <button type="button" class="dd-head" aria-haspopup="true" aria-expanded="false" aria-label="Smoke"><i class="dd-chip"></i><em class="dd-val"></em><b class="dd-caret">&#9662;</b></button>
+          <div class="dd-pop">          <div class="swatches smokes">${LOOKS.SMOKES.map((k) => `<button type="button" class="swatch" data-v="${k}" style="--c:${SMOKE_SWATCH[k]}" aria-label="${k} smoke"></button>`).join('')}</div></div>
         </div>
-        <div class="field f-body"><span>Body</span>
-          <div class="seg seg-body">${LOOKS.BODIES.map((b) => `<button type="button" data-v="${b}">${BODY_LABEL[b]}</button>`).join('')}</div>
+        <div class="field dd f-body dd-r"><span>Body</span>
+          <button type="button" class="dd-head" aria-haspopup="true" aria-expanded="false" aria-label="Body"><i class="dd-chip"></i><em class="dd-val"></em><b class="dd-caret">&#9662;</b></button>
+          <div class="dd-pop">          <div class="seg seg-body">${LOOKS.BODIES.map((b) => `<button type="button" data-v="${b}">${BODY_LABEL[b]}</button>`).join('')}</div></div>
         </div>
-        <div class="field f-hair"><span>Hair</span>
-          <div class="swatches hairs">${LOOKS.HAIRS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hair color ${i + 1}"></button>`).join('')}</div>
+        <div class="field dd f-hair"><span>Hair</span>
+          <button type="button" class="dd-head" aria-haspopup="true" aria-expanded="false" aria-label="Hair"><i class="dd-chip"></i><em class="dd-val"></em><b class="dd-caret">&#9662;</b></button>
+          <div class="dd-pop">          <div class="swatches hairs">${LOOKS.HAIRS.map((c, i) => `<button type="button" class="swatch" data-i="${i}" style="--c:${c}" aria-label="Hair color ${i + 1}"></button>`).join('')}</div></div>
         </div>
         <div class="field f-hat"><span>Hat</span>
           <div class="cycler">
@@ -99,6 +105,16 @@ export function homeScreen(app: HTMLElement) {
     $$('.seg-body button', app).forEach((b) => b.classList.toggle('on', b.dataset.v === look.body));
     $('.hat-name', app).textContent = HAT_LABELS[look.hat];
     $('.piece-name', app).textContent = PIECE_LABELS[look.piece];
+    const chip = (k: string, bg: string, txt = '') => {
+      $<HTMLElement>(`.f-${k} .dd-chip`, app).style.background = bg;
+      $(`.f-${k} .dd-val`, app).textContent = txt;
+    };
+    chip('hoodie', LOOKS.COLORS[look.color]);
+    chip('skin', LOOKS.SKINS[look.skin]);
+    chip('hair', LOOKS.HAIRS[look.hair]);
+    chip('eyes', LOOKS.EYES[look.eyes]);
+    chip('smoke', SMOKE_SWATCH[look.smoke], look.smoke === 'classic' ? 'Classic' : look.smoke[0].toUpperCase() + look.smoke.slice(1));
+    chip('body', '', BODY_LABEL[look.body]);
     card.character.setLook(look);
     store.setLook(look);
   };
@@ -157,6 +173,31 @@ export function homeScreen(app: HTMLElement) {
   $('.next', app).addEventListener('click', () => cycleHat(1));
   sync();
 
+  // Dropdowns: one open at a time; picking an option, tapping outside or Escape closes it.
+  const dds = $$<HTMLElement>('.dd', app);
+  const closeAll = (except?: HTMLElement) => dds.forEach((d) => {
+    if (d === except) return;
+    d.classList.remove('open');
+    $('.dd-head', d).setAttribute('aria-expanded', 'false');
+  });
+  dds.forEach((d) => {
+    $('.dd-head', d).addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !d.classList.contains('open');
+      closeAll(d);
+      d.classList.toggle('open', open);
+      $('.dd-head', d).setAttribute('aria-expanded', String(open));
+      if (open) sfx.play('tap');
+    });
+    $('.dd-pop', d).addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('button')) window.setTimeout(() => closeAll(), 120);
+    });
+  });
+  const outside = (e: Event) => { if (!(e.target as HTMLElement).closest('.dd')) closeAll(); };
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeAll(); };
+  document.addEventListener('click', outside);
+  document.addEventListener('keydown', onKey);
+
   const nameInput = $<HTMLInputElement>('.name-input', app);
   nameInput.addEventListener('input', () => store.setName(nameInput.value.trim()));
 
@@ -200,6 +241,8 @@ export function homeScreen(app: HTMLElement) {
   const hitsTimer = window.setInterval(loadHits, 10000);
 
   return () => {
+    document.removeEventListener('click', outside);
+    document.removeEventListener('keydown', onKey);
     persona.destroy();
     clearInterval(hitsTimer);
     card.destroy();

@@ -878,3 +878,26 @@ body.xmas #app { padding-top: calc(var(--s) * 18px); }
 
 /* Phone home: keep Puff inside the card corner so it never covers TOTAL HITS */
 @media (max-width: 760px) { .persona-home .puff { width: calc(var(--s) * 60px * var(--puff-scale, 1)); left: calc(var(--cv-l, 0px) + var(--cv-w, 100%) - var(--s) * 52px); top: calc(var(--cv-t, 0px) + var(--s) * 14px); } }
+
+/* Customizer dropdowns: compact heads, options in a popover */
+.customize { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--s) * 12px); grid-template-areas: 'name name' 'build build' 'hoodie skin' 'hair eyes' 'smoke body' 'hat hat' 'piece piece'; }
+.f-name { grid-area: name; } .f-build { grid-area: build; } .f-hoodie { grid-area: hoodie; } .f-skin { grid-area: skin; } .f-hair { grid-area: hair; } .f-eyes { grid-area: eyes; } .f-smoke { grid-area: smoke; } .f-body { grid-area: body; } .f-hat { grid-area: hat; } .f-piece { grid-area: piece; }
+.customize .field.dd { position: relative; margin-bottom: calc(var(--s) * 10px); }
+.dd-head { display: flex; align-items: center; gap: calc(var(--s) * 8px); width: 100%; min-height: calc(var(--s) * 36px); padding: calc(var(--s) * 6px) calc(var(--s) * 10px); background: var(--bg, #0e0a1a); border: calc(var(--s) * 3px) solid #3a2f5c; color: var(--text); font: inherit; font-size: calc(var(--s) * 10px); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.dd-head:hover, .dd.open .dd-head { border-color: var(--green); }
+.dd-chip { flex: none; width: calc(var(--s) * 20px); height: calc(var(--s) * 20px); border: calc(var(--s) * 2px) solid #000; box-shadow: inset 0 0 0 calc(var(--s) * 1px) rgba(255,255,255,0.25); }
+.f-body .dd-chip { display: none; }
+.dd-val { flex: 1; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dd-caret { flex: none; margin-left: auto; color: var(--muted); font-weight: normal; transition: transform 0.15s; }
+.dd.open .dd-caret { transform: rotate(180deg); color: var(--green); }
+.dd-pop { display: none; position: absolute; top: 100%; left: 0; z-index: 30; margin-top: calc(var(--s) * 4px); padding: calc(var(--s) * 10px); background: #1a1430; border: calc(var(--s) * 3px) solid var(--green); box-shadow: calc(var(--s) * 4px) calc(var(--s) * 4px) 0 #000; width: max-content; max-width: min(calc(var(--s) * 260px), 86vw); }
+.dd.dd-r .dd-pop { left: auto; right: 0; }
+.dd.open .dd-pop { display: block; animation: ddIn 0.12s ease-out; }
+@keyframes ddIn { from { opacity: 0; transform: translateY(calc(var(--s) * -4px)); } to { opacity: 1; transform: none; } }
+.dd-pop .swatches, body.wide .customize .dd-pop .swatches { flex-wrap: wrap; gap: calc(var(--s) * 8px); }
+.dd-pop .swatch, body.wide .customize .dd-pop .swatch { width: calc(var(--s) * 30px); height: calc(var(--s) * 30px); }
+.dd-pop .seg { grid-auto-flow: row; grid-auto-columns: auto; min-width: calc(var(--s) * 130px); }
+body:has(.dd.open) #brand-tag { opacity: 0; pointer-events: none; }
+.customize { grid-template-areas: 'name name' 'build build' 'hoodie skin' 'hair eyes' 'smoke body' 'hat piece'; }
+.f-hat .cycler, .f-piece .cycler { gap: calc(var(--s) * 4px); }
+.f-hat .hat-name, .f-piece .hat-name { font-size: calc(var(--s) * 9px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-align: center; flex: 1; }
