@@ -66,9 +66,9 @@ export function homeScreen(app: HTMLElement) {
         </div>
         <div class="field f-hat"><span>Hat</span>
           <div class="cycler">
-            <button type="button" class="btn small prev" aria-label="Previous hat">&lt;</button>
+            <button type="button" class="btn small hprev" aria-label="Previous hat">&lt;</button>
             <span class="hat-name"></span>
-            <button type="button" class="btn small next" aria-label="Next hat">&gt;</button>
+            <button type="button" class="btn small hnext" aria-label="Next hat">&gt;</button>
           </div>
         </div>
         <div class="field f-piece"><span>Piece</span>
@@ -169,8 +169,8 @@ export function homeScreen(app: HTMLElement) {
   };
   $('.pprev', app).addEventListener('click', () => cyclePiece(-1));
   $('.pnext', app).addEventListener('click', () => cyclePiece(1));
-  $('.prev', app).addEventListener('click', () => cycleHat(-1));
-  $('.next', app).addEventListener('click', () => cycleHat(1));
+  $('.hprev', app).addEventListener('click', () => cycleHat(-1));
+  $('.hnext', app).addEventListener('click', () => cycleHat(1));
   sync();
 
   // Dropdowns: one open at a time; picking an option, tapping outside or Escape closes it.

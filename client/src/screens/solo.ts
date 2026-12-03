@@ -4,6 +4,7 @@ import { scoreAnswer, tierFor } from '../../../shared/scoring';
 import type { AnswerOutcome, GameSettings, Question } from '../../../shared/types';
 import { CharacterCard } from '../character/card';
 import { loadSoloQuestions } from '../questions';
+import { swapIn } from '../../../shared/trivia';
 import { show, type Screen } from '../router';
 import { store } from '../storage';
 import { $, floatText } from '../ui';
@@ -72,12 +73,10 @@ export function soloGameScreen(settings: GameSettings): Screen {
       // Munchies Hit: swap those questions for food ones.
       const munch = events.flatMap((e, i) => (e?.kind === 'munchies' ? [i] : []));
       if (munch.length) {
-        const food = await loadSoloQuestions({ ...settings, category: EVENTS.MUNCHIES_CATEGORY, count: munch.length }).catch(() => null);
-        munch.forEach((i, k) => {
-          const q = food?.questions[k];
-          if (q && q.category === 'Munchies') questions[i] = q;
-          else events[i] = null; // couldn't get a food question: just play it normally
-        });
+        // Grab a few spares so we can skip any that repeat or give away another question.
+        const food = await loadSoloQuestions({ ...settings, category: EVENTS.MUNCHIES_CATEGORY, count: Math.min(20, munch.length + 4) }).catch(() => null);
+        const swapped = swapIn(questions, munch, food?.questions ?? [], (q) => q.category === 'Munchies');
+        for (const i of munch) if (!swapped.has(i)) events[i] = null; // no food question fit: just play it normally
       }
       track('solo_start', { category: settings.category, difficulty: settings.difficulty });
       // Dev-only hook so automated tests can find the right answers.

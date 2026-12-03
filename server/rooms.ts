@@ -11,7 +11,7 @@ import { scoreAnswer } from '../shared/scoring';
 import { addHits } from './hits';
 import { bump, bumpGame } from './stats';
 import { cleanSeen, qid } from '../shared/qid';
-import { loadQuestions } from '../shared/trivia';
+import { loadQuestions, swapIn } from '../shared/trivia';
 import { EVENTS, eventBonus, planEvents, questionMs, startsEvent, type GameEvent } from '../shared/events';
 import type {
   AnswerResult, ClientToServer, GameSettings, JoinAck, PlayerLook, Question, RevealInfo, RoomPhase, RoomSnapshot, ServerToClient,
@@ -161,6 +161,16 @@ export class Room {
 
   async start() {
     if (this.phase !== 'lobby') return;
+    const gameId = this.gameId + 1;
+    try {
+      await this.load();
+    } catch (err) {
+      console.error(`[rooms] ${this.code} failed to start`, err);
+      if (gameId === this.gameId && (this.phase as RoomPhase) === 'loading') this.setPhase('lobby'); // never leave a room stuck on loading
+    }
+  }
+
+  private async load() {
     const gameId = ++this.gameId;
     this.resetScores();
     this.reveal = null;
@@ -175,13 +185,10 @@ export class Room {
     this.introduced.clear();
     const munch = this.events.flatMap((e, i) => (e?.kind === 'munchies' ? [i] : []));
     if (munch.length) {
-      const food = await loadQuestions(munch.length, EVENTS.MUNCHIES_CATEGORY, this.settings.difficulty, undefined, this.seen).catch(() => null);
+      const food = await loadQuestions(Math.min(20, munch.length + 4), EVENTS.MUNCHIES_CATEGORY, this.settings.difficulty, undefined, this.seen).catch(() => null);
       if (gameId !== this.gameId || (this.phase as RoomPhase) !== 'loading') return;
-      munch.forEach((i, k) => {
-        const q = food?.questions[k];
-        if (q && q.category === 'Munchies') this.questions[i] = q;
-        else this.events[i] = null;
-      });
+      const swapped = swapIn(this.questions, munch, food?.questions ?? [], (q) => q.category === 'Munchies');
+      for (const i of munch) if (!swapped.has(i)) this.events[i] = null; // no food question fit: play it normally
       this.addSeen(this.questions.map((q) => qid(q.question)));
     }
     bump('party_start');

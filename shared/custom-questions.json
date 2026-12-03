@@ -4503,12 +4503,12 @@
   "categoryId": 1003,
   "category": "Business & Money",
   "difficulty": "easy",
-  "question": "Which company makes the Big Mac?",
-  "correct": "McDonald's",
+  "question": "Which company makes Galaxy phones?",
+  "correct": "Samsung",
   "incorrect": [
-   "Burger King",
-   "Wendy's",
-   "Jack in the Box"
+   "LG",
+   "Google",
+   "Sony"
   ]
  },
  {
@@ -5444,7 +5444,7 @@
   "incorrect": [
    "Rob Mariano",
    "Sandra Diaz-Twine",
-   "Boston Rob"
+   "Tina Wesson"
   ]
  },
  {
@@ -6543,12 +6543,12 @@
   "categoryId": 1002,
   "category": "420 Culture",
   "difficulty": "medium",
-  "question": "Snoop Dogg and Martha Stewart co-hosted a show about what?",
-  "correct": "Cooking",
+  "question": "What is a \"one-hitter\"?",
+  "correct": "A small pipe that holds one hit",
   "incorrect": [
-   "Gardening",
-   "Home makeovers",
-   "Travel"
+   "A really strong strain",
+   "A joint rolled with one paper",
+   "A bong with one chamber"
   ]
  },
  {
@@ -7503,12 +7503,12 @@
   "categoryId": 1005,
   "category": "Stoner Movies & TV",
   "difficulty": "easy",
-  "question": "Who directed and played Silent Bob?",
-  "correct": "Kevin Smith",
+  "question": "In \"Scooby-Doo,\" what are Scooby's favorite treats called?",
+  "correct": "Scooby Snacks",
   "incorrect": [
-   "Seth Rogen",
-   "Jason Mewes",
-   "Judd Apatow"
+   "Bone Bites",
+   "Mystery Munchies",
+   "Doggy Donuts"
   ]
  },
  {
@@ -7539,12 +7539,12 @@
   "categoryId": 1005,
   "category": "Stoner Movies & TV",
   "difficulty": "medium",
-  "question": "Who stars as Thurgood Jenkins in \"Half Baked\"?",
-  "correct": "Dave Chappelle",
+  "question": "In \"Half Baked,\" what is the name of Jim Breuer's always-high character?",
+  "correct": "Brian",
   "incorrect": [
-   "Chris Rock",
-   "Jamie Foxx",
-   "Martin Lawrence"
+   "Kenny",
+   "Scarface",
+   "Thurgood"
   ]
  },
  {
@@ -9231,24 +9231,24 @@
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "medium",
-  "question": "Ballerina Cappuccina has what for a head?",
-  "correct": "A cappuccino cup",
+  "question": "What does \"GRWM\" stand for on TikTok?",
+  "correct": "Get ready with me",
   "incorrect": [
-   "A croissant",
-   "A pizza",
-   "A gelato cone"
+   "Gonna rest while moving",
+   "Go run with me",
+   "Good riddance, win more"
   ]
  },
  {
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "medium",
-  "question": "The purple 2023 McDonald's shake trend was named after which character?",
-  "correct": "Grimace",
+  "question": "Which app's yearly \"Wrapped\" recap floods feeds every December?",
+  "correct": "Spotify",
   "incorrect": [
-   "Hamburglar",
-   "Birdie",
-   "Officer Big Mac"
+   "Apple Music",
+   "YouTube",
+   "TikTok"
   ]
  },
  {
@@ -9267,12 +9267,12 @@
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "hard",
-  "question": "Tung Tung Tung Sahur is a wooden figure holding what?",
-  "correct": "A bat",
+  "question": "In which year did Italian brain rot characters take over TikTok?",
+  "correct": "2025",
   "incorrect": [
-   "A drum",
-   "A broom",
-   "A sword"
+   "2021",
+   "2022",
+   "2023"
   ]
  },
  {
@@ -9507,12 +9507,12 @@
   "categoryId": 11,
   "category": "Film",
   "difficulty": "medium",
-  "question": "In \"The Matrix,\" which pill does Neo take?",
-  "correct": "The red pill",
+  "question": "Who plays Morpheus in \"The Matrix\"?",
+  "correct": "Laurence Fishburne",
   "incorrect": [
-   "The blue pill",
-   "The green pill",
-   "Both pills"
+   "Samuel L. Jackson",
+   "Keanu Reeves",
+   "Hugo Weaving"
   ]
  },
  {
@@ -9627,12 +9627,12 @@
   "categoryId": 14,
   "category": "Television",
   "difficulty": "medium",
-  "question": "Which paper company is \"The Office\" set at?",
-  "correct": "Dunder Mifflin",
+  "question": "In \"The Office,\" who is the usual target of Jim's pranks?",
+  "correct": "Dwight",
   "incorrect": [
-   "Wernham Hogg",
-   "Sabre",
-   "Staples"
+   "Michael",
+   "Andy",
+   "Kevin"
   ]
  },
  {
@@ -9663,12 +9663,12 @@
   "categoryId": 15,
   "category": "Video Games",
   "difficulty": "medium",
-  "question": "What is the name of the city in GTA V?",
-  "correct": "Los Santos",
+  "question": "In Fortnite, what is the shrinking danger zone called?",
+  "correct": "The Storm",
   "incorrect": [
-   "Vice City",
-   "Liberty City",
-   "San Fierro"
+   "The Fog",
+   "The Wall",
+   "The Void"
   ]
  },
  {
@@ -9699,12 +9699,12 @@
   "categoryId": 15,
   "category": "Video Games",
   "difficulty": "hard",
-  "question": "Who originally created Minecraft?",
-  "correct": "Markus \"Notch\" Persson",
+  "question": "What is the name of Minecraft's final boss?",
+  "correct": "The Ender Dragon",
   "incorrect": [
-   "Jens Bergensten",
-   "Gabe Newell",
-   "Toby Fox"
+   "The Wither",
+   "The Warden",
+   "The Elder Guardian"
   ]
  },
  {
@@ -9915,12 +9915,12 @@
   "categoryId": 21,
   "category": "Sports",
   "difficulty": "hard",
-  "question": "How many Olympic gold medals did Michael Phelps win?",
-  "correct": "23",
+  "question": "How many Olympic gold medals did Usain Bolt win?",
+  "correct": "8",
   "incorrect": [
-   "18",
-   "20",
-   "28"
+   "6",
+   "9",
+   "11"
   ]
  },
  {
@@ -10299,12 +10299,12 @@
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "easy",
-  "question": "If someone tells you to \"touch grass,\" what do they want?",
-  "correct": "For you to log off and go outside",
+  "question": "What does \"POV\" stand for in a TikTok caption?",
+  "correct": "Point of view",
   "incorrect": [
-   "For you to start gardening",
-   "For you to calm down and nap",
-   "For you to try yoga"
+   "Piece of video",
+   "Post of the day",
+   "Power overload"
   ]
  },
  {
@@ -10347,12 +10347,12 @@
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "medium",
-  "question": "In the \"Bing chilling\" clip, John Cena is eating what?",
-  "correct": "Ice cream",
+  "question": "Which YouTuber launched the snack brand Feastables?",
+  "correct": "MrBeast",
   "incorrect": [
-   "Dumplings",
-   "Noodles",
-   "A popsicle"
+   "Logan Paul",
+   "KSI",
+   "Kai Cenat"
   ]
  },
  {
@@ -10371,36 +10371,36 @@
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "medium",
-  "question": "Harambe, the meme legend, was what kind of animal?",
-  "correct": "Gorilla",
+  "question": "Which two YouTubers launched the drink brand Prime?",
+  "correct": "Logan Paul and KSI",
   "incorrect": [
-   "Chimpanzee",
-   "Orangutan",
-   "Baboon"
+   "MrBeast and Karl",
+   "Dude Perfect",
+   "The Sidemen"
   ]
  },
  {
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "hard",
-  "question": "What was the real name of the dog in the \"Doge\" meme?",
-  "correct": "Kabosu",
+  "question": "Who sang the 2007 viral song \"Chocolate Rain\"?",
+  "correct": "Tay Zonday",
   "incorrect": [
-   "Kumo",
-   "Mochi",
-   "Hachi"
+   "Chris Crocker",
+   "Gary Brolsma",
+   "Antoine Dodson"
   ]
  },
  {
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "hard",
-  "question": "In the \"Success Kid\" photo, what is the baby clutching?",
-  "correct": "A fistful of sand",
+  "question": "Who made the 2007 viral video \"Leave Britney alone!\"?",
+  "correct": "Chris Crocker",
   "incorrect": [
-   "A cookie",
-   "A toy truck",
-   "A dollar bill"
+   "Tay Zonday",
+   "Gary Brolsma",
+   "Antoine Dodson"
   ]
  },
  {
@@ -10455,12 +10455,12 @@
   "categoryId": 1002,
   "category": "420 Culture",
   "difficulty": "easy",
-  "question": "What is \"cottonmouth\"?",
-  "correct": "A super dry mouth",
+  "question": "If someone is \"blazed\", they are...",
+  "correct": "High",
   "incorrect": [
-   "A cough that won't stop",
-   "A fluffy joint",
-   "A sore throat from a bong"
+   "Hungry",
+   "Sleepy",
+   "Sober"
   ]
  },
  {
@@ -10683,12 +10683,12 @@
   "categoryId": 1003,
   "category": "Business & Money",
   "difficulty": "hard",
-  "question": "What does \"EBITDA\" leave out of earnings?",
-  "correct": "Interest, taxes, depreciation and amortization",
+  "question": "When a company spends cash to buy its own shares back from the market, it's called a what?",
+  "correct": "Share repurchase",
   "incorrect": [
-   "Only taxes",
-   "Revenue and costs",
-   "Dividends and buybacks"
+   "Dividend",
+   "Spin-off",
+   "Stock split"
   ]
  },
  {
@@ -12663,12 +12663,12 @@
   "categoryId": 12,
   "category": "Music",
   "difficulty": "easy",
-  "question": "Who is known as the \"Queen of Pop\"?",
-  "correct": "Madonna",
+  "question": "Who sang the 2015 hit \"Hello\"?",
+  "correct": "Adele",
   "incorrect": [
+   "Sia",
    "Lady Gaga",
-   "Britney Spears",
-   "Cher"
+   "Rihanna"
   ]
  },
  {
@@ -12699,12 +12699,12 @@
   "categoryId": 12,
   "category": "Music",
   "difficulty": "easy",
-  "question": "Which singer is known as \"the King of Rock and Roll\"?",
-  "correct": "Elvis Presley",
+  "question": "Whose fans are called \"Little Monsters\"?",
+  "correct": "Lady Gaga",
   "incorrect": [
-   "Chuck Berry",
-   "Little Richard",
-   "Buddy Holly"
+   "Katy Perry",
+   "Rihanna",
+   "Ariana Grande"
   ]
  },
  {
@@ -12735,12 +12735,12 @@
   "categoryId": 12,
   "category": "Music",
   "difficulty": "medium",
-  "question": "Which singer's fans are called the \"BeyHive\"?",
-  "correct": "Beyoncé",
+  "question": "Whose fans are called \"Arianators\"?",
+  "correct": "Ariana Grande",
   "incorrect": [
-   "Rihanna",
-   "Ariana Grande",
-   "Lizzo"
+   "Selena Gomez",
+   "Demi Lovato",
+   "Camila Cabello"
   ]
  },
  {
@@ -12831,12 +12831,12 @@
   "categoryId": 12,
   "category": "Music",
   "difficulty": "hard",
-  "question": "Who was the drummer of The Beatles?",
-  "correct": "Ringo Starr",
+  "question": "Who was the lead singer of The Doors?",
+  "correct": "Jim Morrison",
   "incorrect": [
-   "George Harrison",
-   "Pete Townshend",
-   "Keith Moon"
+   "Robert Plant",
+   "Roger Daltrey",
+   "Mick Jagger"
   ]
  },
  {
@@ -13203,12 +13203,12 @@
   "categoryId": 15,
   "category": "Video Games",
   "difficulty": "easy",
-  "question": "What is the name of the princess Mario usually rescues?",
-  "correct": "Peach",
+  "question": "What is the name of the green dinosaur Mario rides?",
+  "correct": "Yoshi",
   "incorrect": [
-   "Daisy",
-   "Zelda",
-   "Rosalina"
+   "Bowser",
+   "Birdo",
+   "Rex"
   ]
  },
  {
@@ -13407,12 +13407,12 @@
   "categoryId": 15,
   "category": "Video Games",
   "difficulty": "hard",
-  "question": "In \"Minecraft,\" what do you need to build to reach the Nether?",
-  "correct": "An obsidian portal",
+  "question": "In Minecraft, which blind mob lurks in the Deep Dark?",
+  "correct": "The Warden",
   "incorrect": [
-   "A diamond gate",
-   "A redstone door",
-   "An end crystal"
+   "The Wither",
+   "The Ravager",
+   "The Piglin Brute"
   ]
  },
  {
@@ -13431,12 +13431,12 @@
   "categoryId": 21,
   "category": "Sports",
   "difficulty": "easy",
-  "question": "In which sport do you use a puck?",
-  "correct": "Ice hockey",
+  "question": "Which sport has you hit a ball over a net with your hands, often on a beach?",
+  "correct": "Volleyball",
   "incorrect": [
-   "Lacrosse",
-   "Curling",
-   "Field hockey"
+   "Tennis",
+   "Badminton",
+   "Handball"
   ]
  },
  {
@@ -13647,24 +13647,24 @@
   "categoryId": 17,
   "category": "Science & Nature",
   "difficulty": "easy",
-  "question": "What is the boiling point of water in Celsius at sea level?",
-  "correct": "100 degrees",
+  "question": "Which part of a plant soaks up water from the soil?",
+  "correct": "The roots",
   "incorrect": [
-   "90 degrees",
-   "212 degrees",
-   "120 degrees"
+   "The leaves",
+   "The petals",
+   "The flowers"
   ]
  },
  {
   "categoryId": 17,
   "category": "Science & Nature",
   "difficulty": "easy",
-  "question": "Which organ pumps blood around your body?",
-  "correct": "The heart",
+  "question": "What do bees collect from flowers to make honey?",
+  "correct": "Nectar",
   "incorrect": [
-   "The lungs",
-   "The liver",
-   "The kidneys"
+   "Pollen",
+   "Sap",
+   "Dew"
   ]
  },
  {
@@ -13899,12 +13899,12 @@
   "categoryId": 17,
   "category": "Science & Nature",
   "difficulty": "hard",
-  "question": "What is absolute zero in Celsius?",
-  "correct": "-273.15 degrees",
+  "question": "Which scientist created the first widely used periodic table?",
+  "correct": "Dmitri Mendeleev",
   "incorrect": [
-   "-100 degrees",
-   "-459.67 degrees",
-   "-212 degrees"
+   "Antoine Lavoisier",
+   "John Dalton",
+   "Niels Bohr"
   ]
  },
  {
@@ -14463,12 +14463,12 @@
   "categoryId": 23,
   "category": "History",
   "difficulty": "hard",
-  "question": "In which year is the Western Roman Empire traditionally said to have fallen?",
-  "correct": "476 AD",
+  "question": "Which pharaoh had the Great Pyramid of Giza built?",
+  "correct": "Khufu",
   "incorrect": [
-   "410 AD",
-   "1453 AD",
-   "312 AD"
+   "Tutankhamun",
+   "Ramesses II",
+   "Djoser"
   ]
  },
  {
@@ -14631,12 +14631,12 @@
   "categoryId": 27,
   "category": "Animals",
   "difficulty": "easy",
-  "question": "Caterpillars turn into what?",
-  "correct": "Butterflies or moths",
+  "question": "What is a baby horse called?",
+  "correct": "A foal",
   "incorrect": [
-   "Beetles",
-   "Dragonflies",
-   "Bees"
+   "A calf",
+   "A kid",
+   "A cub"
   ]
  },
  {
@@ -14907,12 +14907,12 @@
   "categoryId": 1001,
   "category": "Brain Rot & Memes",
   "difficulty": "easy",
-  "question": "What does \"yapping\" mean?",
-  "correct": "Talking way too much",
+  "question": "What does \"FOMO\" stand for?",
+  "correct": "Fear of missing out",
   "incorrect": [
-   "Laughing too loud",
-   "Eating fast",
-   "Crying for no reason"
+   "Friends over money, obviously",
+   "Follow or move on",
+   "Fun on my own"
   ]
  },
  {
@@ -15063,12 +15063,12 @@
   "categoryId": 1003,
   "category": "Business & Money",
   "difficulty": "hard",
-  "question": "What does a P/E ratio compare?",
-  "correct": "A stock's price to its earnings per share",
+  "question": "In finance, what does \"CAGR\" stand for?",
+  "correct": "Compound annual growth rate",
   "incorrect": [
-   "Profit to expenses",
-   "Price to equity",
-   "Pension to earnings"
+   "Capital asset gain ratio",
+   "Current account growth rate",
+   "Cumulative average gross return"
   ]
  },
  {
@@ -15951,12 +15951,12 @@
   "categoryId": 21,
   "category": "Sports",
   "difficulty": "hard",
-  "question": "How wide is a regulation basketball hoop?",
-  "correct": "18 inches",
+  "question": "How high off the floor is a regulation NBA hoop?",
+  "correct": "10 feet",
   "incorrect": [
-   "12 inches",
-   "24 inches",
-   "30 inches"
+   "9 feet",
+   "11 feet",
+   "12 feet"
   ]
  },
  {

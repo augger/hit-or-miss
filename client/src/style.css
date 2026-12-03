@@ -901,3 +901,16 @@ body:has(.dd.open) #brand-tag { opacity: 0; pointer-events: none; }
 .customize { grid-template-areas: 'name name' 'build build' 'hoodie skin' 'hair eyes' 'smoke body' 'hat piece'; }
 .f-hat .cycler, .f-piece .cycler { gap: calc(var(--s) * 4px); }
 .f-hat .hat-name, .f-piece .hat-name { font-size: calc(var(--s) * 9px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-align: center; flex: 1; }
+
+/* Corner buttons scroll with the page so they never sit on top of content mid-scroll. */
+.icon-btn { position: absolute; }
+/* The site tag is a watermark: it never blocks taps, and pages leave room for it at the bottom. */
+#brand-tag { pointer-events: none; }
+body:not(.wide) #app { padding-bottom: calc(var(--s) * 40px + env(safe-area-inset-bottom)); }
+/* Phones: the site tag sits at the very bottom of the page (below the last button) instead of floating over it. */
+body { position: relative; }
+body:not(.wide) #brand-tag { position: absolute; bottom: calc(var(--s) * 8px + env(safe-area-inset-bottom)); }
+/* Narrow phones: screen titles start below the music/sound buttons instead of running into them. */
+@media (max-width: 560px) {
+  body:not(.wide) .screen-title { margin-top: calc(var(--s) * 48px); }
+}

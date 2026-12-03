@@ -106,6 +106,34 @@ const SOCCER = new RegExp(
 );
 export const isSoccer = (q: Pick<Question, 'question' | 'answers'>) => SOCCER.test(`${q.question} ${q.answers.join(' ')}`);
 
+// ---------- Giveaways ----------
+
+/** A question's right answer, simplified for comparing ("The Beatles" -> "beatles"). */
+const answerKey = (q: Question) =>
+  decodeEntities(q.answers[q.correctIndex] ?? '')
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/^\s*(the|a|an)\s+/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const textKey = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ')} `;
+
+/**
+ * Two questions clash when one gives the other away (its answer is named in the
+ * other's question) or they share the same answer. Numbers are left alone:
+ * "1969" answering two different questions gives nothing away.
+ */
+export function clashes(a: Question, b: Question): boolean {
+  const ka = answerKey(a);
+  const kb = answerKey(b);
+  const words = (k: string) => k.length >= 3 && /[a-z]/.test(k);
+  if (words(ka) && ka === kb) return true;
+  if (words(ka) && ka.length >= 4 && textKey(b.question).includes(` ${ka} `)) return true;
+  if (words(kb) && kb.length >= 4 && textKey(a.question).includes(` ${kb} `)) return true;
+  return false;
+}
+const clashesAny = (q: Question, list: Question[]) => list.some((c) => c !== q && clashes(q, c));
+
 const isLocalCategory = (id: number) => CATEGORIES.some((c) => c.id === id && 'local' in c && c.local);
 
 /**
@@ -113,7 +141,14 @@ const isLocalCategory = (id: number) => CATEGORIES.some((c) => c.id === id && 'l
  * (Chill = easy only, Normal = mostly easy with up to 40% medium) and the
  * Sports soccer cap. May return fewer than `count` if the pool is thin.
  */
-export function selectQuestions<T extends Question>(pool: T[], count: number, category: number, difficulty: Difficulty): T[] {
+export function selectQuestions<T extends Question>(
+  pool: T[],
+  count: number,
+  category: number,
+  difficulty: Difficulty,
+  avoid: Question[] = [],
+  fillWithClashes = true,
+): T[] {
   const allow = DIFFICULTY_INFO[difficulty]?.allow ?? DIFFICULTY_INFO.chill.allow;
   const soccerCap = category === SPORTS.ID ? Math.max(1, Math.floor(count * SPORTS.MAX_SOCCER_SHARE)) : Infinity;
   const buckets = new Map(allow.map((d) => [d, shuffle(pool.filter((q) => q.difficulty === d))]));
@@ -133,8 +168,10 @@ export function selectQuestions<T extends Question>(pool: T[], count: number, ca
   }
   const chosen: T[] = [];
   let soccer = 0;
+  let strict = true;
   const take = (q: T) => {
     if (chosen.length >= count || chosen.includes(q)) return false;
+    if (strict && clashesAny(q, [...avoid, ...chosen])) return false;
     if (isSoccer(q)) {
       if (soccer >= soccerCap) return false;
       soccer++;
@@ -149,6 +186,11 @@ export function selectQuestions<T extends Question>(pool: T[], count: number, ca
   }
   const easiest = [...allow].sort((a, b) => EASIEST_FIRST.indexOf(a) - EASIEST_FIRST.indexOf(b));
   for (const d of easiest) for (const q of buckets.get(d) ?? []) take(q);
+  // Pool too small to avoid every giveaway: fill up anyway rather than come up short.
+  if (fillWithClashes) {
+    strict = false;
+    for (const d of easiest) for (const q of buckets.get(d) ?? []) take(q);
+  }
   return shuffle(chosen);
 }
 
@@ -163,29 +205,35 @@ export function pickFallback(
   difficulty: Difficulty = 'chill',
   exclude: Set<string> = new Set(),
   seen: Set<string> = new Set(),
+  avoid: Question[] = [],
 ): Question[] {
   const everything = FALLBACK.map(normalizeTagged).filter((q): q is TaggedQuestion => q !== null && !exclude.has(q.question));
   // Questions this player/room hasn't seen yet come first; seen ones only if we run out.
   const all = everything.filter((q) => !seen.has(qid(q.question)));
   const inCat = all.filter((q) => category === 0 || q.categoryId === category);
-  const chosen = selectQuestions(inCat, count, category, difficulty);
-  const relax = (pool: TaggedQuestion[]) => {
+  // Giveaway-free first, even if that means a harder (or off-category) question; clashes only as a last resort.
+  const chosen = selectQuestions(inCat, count, category, difficulty, avoid, false);
+  const fits = (q: TaggedQuestion, strict: boolean) =>
+    !chosen.some((c) => c.question === q.question) && (!strict || !clashesAny(q, [...avoid, ...chosen]));
+  const relax = (pool: TaggedQuestion[], strict = true) => {
     const sorted = shuffle(pool).sort((a, b) => EASIEST_FIRST.indexOf(a.difficulty) - EASIEST_FIRST.indexOf(b.difficulty));
     for (const q of sorted) {
       if (chosen.length >= count) break;
-      if (!chosen.some((c) => c.question === q.question)) chosen.push(q);
+      if (fits(q, strict)) chosen.push(q);
     }
   };
   relax(inCat.filter((q) => category !== SPORTS.ID || !isSoccer(q)));
   relax(inCat);
+  relax(inCat, false);
   // Ran out of new ones in this category: repeat the ones seen longest ago (stay on topic).
   const order = new Map([...seen].map((id, i) => [id, i]));
   const oldestFirst = (pool: TaggedQuestion[]) => {
     const sorted = [...pool].sort((a, b) => (order.get(qid(a.question)) ?? -1) - (order.get(qid(b.question)) ?? -1));
-    for (const q of sorted) {
-      if (chosen.length >= count) break;
-      if (!chosen.some((c) => c.question === q.question)) chosen.push(q);
-    }
+    for (const strict of [true, false])
+      for (const q of sorted) {
+        if (chosen.length >= count) break;
+        if (fits(q, strict)) chosen.push(q);
+      }
   };
   if (category !== 0) oldestFirst(everything.filter((q) => q.categoryId === category));
   relax(all.filter((q) => !isLocalCategory(q.categoryId ?? 0)));
@@ -321,10 +369,10 @@ export async function loadQuestions(
     difficulty,
   );
   const used = new Set(ours.map((q) => q.question));
-  const fetched = selectQuestions(pool.filter((q) => !used.has(q.question)), count - ours.length, category, difficulty);
+  const fetched = selectQuestions(pool.filter((q) => !used.has(q.question)), count - ours.length, category, difficulty, ours);
   const mixed = [...ours, ...fetched];
   if (mixed.length >= count) return { questions: shuffle(mixed).slice(0, count), source: fetched.length ? 'mixed' : 'fallback' };
-  const topUp = pickFallback(count - mixed.length, category, difficulty, new Set([...mixed.map((q) => q.question)]), seen);
+  const topUp = pickFallback(count - mixed.length, category, difficulty, new Set([...mixed.map((q) => q.question)]), seen, mixed);
   return { questions: shuffle([...mixed, ...topUp]), source: fetched.length ? 'mixed' : 'fallback' };
 }
 
@@ -336,3 +384,20 @@ function bundledIn(category: number): Question[] {
 }
 
 export const categoryName = (id: number) => CATEGORIES.find((c) => c.id === id)?.name ?? 'Anything Goes';
+
+/**
+ * Swap the questions at `slots` for questions from `pool` (Munchies events), skipping any
+ * that repeat or give away another question in the game. Returns the slots that got a swap.
+ */
+export function swapIn(questions: Question[], slots: number[], pool: Question[], accept: (q: Question) => boolean = () => true): Set<number> {
+  const done = new Set<number>();
+  const left = pool.filter(accept);
+  for (const i of slots) {
+    const others = questions.filter((_, k) => k !== i);
+    const at = left.findIndex((q) => !others.some((o) => o.question === q.question || clashes(o, q)));
+    if (at < 0) continue;
+    questions[i] = left.splice(at, 1)[0];
+    done.add(i);
+  }
+  return done;
+}

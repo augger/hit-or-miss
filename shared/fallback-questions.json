@@ -15,12 +15,12 @@
   "categoryId": 9,
   "category": "General Knowledge",
   "difficulty": "easy",
-  "question": "What color do you get when you mix blue and yellow paint?",
-  "correct": "Green",
+  "question": "How many letters are in the English alphabet?",
+  "correct": "26",
   "incorrect": [
-   "Purple",
-   "Orange",
-   "Brown"
+   "24",
+   "25",
+   "28"
   ]
  },
  {
@@ -39,24 +39,24 @@
   "categoryId": 9,
   "category": "General Knowledge",
   "difficulty": "easy",
-  "question": "How many cards are in a standard deck, not counting jokers?",
-  "correct": "52",
+  "question": "How many months of the year have 31 days?",
+  "correct": "7",
   "incorrect": [
-   "48",
-   "54",
-   "56"
+   "5",
+   "6",
+   "8"
   ]
  },
  {
   "categoryId": 9,
   "category": "General Knowledge",
   "difficulty": "easy",
-  "question": "Which country gifted the Statue of Liberty to the United States?",
-  "correct": "France",
+  "question": "What color are school buses in the US?",
+  "correct": "Yellow",
   "incorrect": [
-   "England",
-   "Spain",
-   "Italy"
+   "Orange",
+   "Red",
+   "White"
   ]
  },
  {
@@ -99,12 +99,12 @@
   "categoryId": 17,
   "category": "Science & Nature",
   "difficulty": "easy",
-  "question": "Which gas do plants absorb from the air for photosynthesis?",
-  "correct": "Carbon dioxide",
+  "question": "What force slows things down when two surfaces rub together?",
+  "correct": "Friction",
   "incorrect": [
-   "Oxygen",
-   "Nitrogen",
-   "Hydrogen"
+   "Gravity",
+   "Magnetism",
+   "Inertia"
   ]
  },
  {
@@ -135,12 +135,12 @@
   "categoryId": 17,
   "category": "Science & Nature",
   "difficulty": "medium",
-  "question": "What is the most abundant gas in Earth&#039;s atmosphere?",
-  "correct": "Nitrogen",
+  "question": "What is the chemical symbol for silver?",
+  "correct": "Ag",
   "incorrect": [
-   "Oxygen",
-   "Argon",
-   "Carbon dioxide"
+   "Au",
+   "Si",
+   "Sv"
   ]
  },
  {
@@ -207,12 +207,12 @@
   "categoryId": 22,
   "category": "Geography",
   "difficulty": "easy",
-  "question": "Which is the largest ocean on Earth?",
-  "correct": "Pacific",
+  "question": "Which is the smallest continent by area?",
+  "correct": "Australia",
   "incorrect": [
-   "Atlantic",
-   "Indian",
-   "Arctic"
+   "Europe",
+   "Antarctica",
+   "South America"
   ]
  },
  {
@@ -243,12 +243,12 @@
   "categoryId": 22,
   "category": "Geography",
   "difficulty": "medium",
-  "question": "What is the smallest country in the world by area?",
-  "correct": "Vatican City",
+  "question": "What is the capital of Argentina?",
+  "correct": "Buenos Aires",
   "incorrect": [
-   "Monaco",
-   "San Marino",
-   "Liechtenstein"
+   "Santiago",
+   "Lima",
+   "Montevideo"
   ]
  },
  {
@@ -339,12 +339,12 @@
   "categoryId": 23,
   "category": "History",
   "difficulty": "medium",
-  "question": "In which year did the Berlin Wall fall?",
-  "correct": "1989",
+  "question": "The US bought Alaska from which country in 1867?",
+  "correct": "Russia",
   "incorrect": [
-   "1987",
-   "1991",
-   "1985"
+   "Canada",
+   "Britain",
+   "Spain"
   ]
  },
  {
@@ -375,12 +375,12 @@
   "categoryId": 23,
   "category": "History",
   "difficulty": "medium",
-  "question": "In which year did the Titanic sink?",
-  "correct": "1912",
+  "question": "Which ocean liner was sunk by a German U-boat in 1915?",
+  "correct": "Lusitania",
   "incorrect": [
-   "1905",
-   "1915",
-   "1920"
+   "Titanic",
+   "Britannic",
+   "Queen Mary"
   ]
  },
  {
@@ -471,24 +471,24 @@
   "categoryId": 11,
   "category": "Film",
   "difficulty": "easy",
-  "question": "What was Cheech &amp; Chong&#039;s first feature film?",
-  "correct": "Up in Smoke",
+  "question": "In \"Toy Story,\" what kind of toy is Rex?",
+  "correct": "A dinosaur",
   "incorrect": [
-   "Half Baked",
-   "Friday",
-   "Dazed and Confused"
+   "A dragon",
+   "A lizard",
+   "A robot"
   ]
  },
  {
   "categoryId": 11,
   "category": "Film",
   "difficulty": "medium",
-  "question": "Who plays Smokey in &quot;Friday&quot; (1995)?",
-  "correct": "Chris Tucker",
+  "question": "Who plays Craig in \"Friday\" (1995)?",
+  "correct": "Ice Cube",
   "incorrect": [
-   "Ice Cube",
+   "Chris Tucker",
    "Mike Epps",
-   "John Witherspoon"
+   "Nia Long"
   ]
  },
  {
@@ -507,35 +507,35 @@
   "categoryId": 12,
   "category": "Music",
   "difficulty": "medium",
-  "question": "In which year was Pink Floyd&#039;s &quot;The Dark Side of the Moon&quot; released?",
-  "correct": "1973",
+  "question": "Which band released the 1970 album \"Paranoid\"?",
+  "correct": "Black Sabbath",
   "incorrect": [
-   "1969",
-   "1977",
-   "1979"
+   "Deep Purple",
+   "Led Zeppelin",
+   "Judas Priest"
   ]
  },
  {
   "categoryId": 12,
   "category": "Music",
   "difficulty": "easy",
-  "question": "Which artist is known as the &quot;King of Pop&quot;?",
-  "correct": "Michael Jackson",
+  "question": "Who sang \"Uptown Funk\" with Mark Ronson?",
+  "correct": "Bruno Mars",
   "incorrect": [
-   "Elvis Presley",
-   "Prince",
-   "Justin Timberlake"
+   "Pharrell Williams",
+   "Justin Timberlake",
+   "The Weeknd"
   ]
  },
  {
   "categoryId": 12,
   "category": "Music",
   "difficulty": "easy",
-  "question": "Bob Marley was from which country?",
-  "correct": "Jamaica",
+  "question": "Rihanna is from which country?",
+  "correct": "Barbados",
   "incorrect": [
+   "Jamaica",
    "Trinidad and Tobago",
-   "Barbados",
    "The Bahamas"
   ]
  },
@@ -603,12 +603,12 @@
   "categoryId": 21,
   "category": "Sports",
   "difficulty": "easy",
-  "question": "How many holes are played in a standard round of golf?",
-  "correct": "18",
+  "question": "In which sport do players score touchdowns?",
+  "correct": "American football",
   "incorrect": [
-   "9",
-   "12",
-   "21"
+   "Rugby",
+   "Soccer",
+   "Lacrosse"
   ]
  },
  {
@@ -627,12 +627,12 @@
   "categoryId": 21,
   "category": "Sports",
   "difficulty": "medium",
-  "question": "In bowling, what are three strikes in a row called?",
-  "correct": "A turkey",
+  "question": "In bowling, knocking down all 10 pins with two rolls in one frame is called a what?",
+  "correct": "A spare",
   "incorrect": [
-   "A hambone",
-   "A triple",
-   "A hat trick"
+   "A strike",
+   "A split",
+   "A turkey"
   ]
  },
  {
@@ -651,12 +651,12 @@
   "categoryId": 15,
   "category": "Video Games",
   "difficulty": "easy",
-  "question": "Which company created the PlayStation?",
-  "correct": "Sony",
+  "question": "In the Pokémon anime, what is Ash's first Pokémon?",
+  "correct": "Pikachu",
   "incorrect": [
-   "Nintendo",
-   "Microsoft",
-   "Sega"
+   "Bulbasaur",
+   "Charmander",
+   "Squirtle"
   ]
  },
  {
@@ -711,12 +711,12 @@
   "categoryId": 15,
   "category": "Video Games",
   "difficulty": "medium",
-  "question": "Which game series stars Master Chief?",
-  "correct": "Halo",
+  "question": "Which game series stars the stealthy soldier Solid Snake?",
+  "correct": "Metal Gear",
   "incorrect": [
-   "Gears of War",
-   "Destiny",
-   "Call of Duty"
+   "Splinter Cell",
+   "Hitman",
+   "Far Cry"
   ]
  },
  {
@@ -759,12 +759,12 @@
   "categoryId": 27,
   "category": "Animals",
   "difficulty": "medium",
-  "question": "Which mammal is capable of true flight?",
-  "correct": "Bat",
+  "question": "Which animal is famous for building dams in rivers?",
+  "correct": "Beaver",
   "incorrect": [
-   "Flying squirrel",
-   "Sugar glider",
-   "Colugo"
+   "Otter",
+   "Muskrat",
+   "Badger"
   ]
  },
  {
@@ -819,12 +819,12 @@
   "categoryId": 14,
   "category": "Television",
   "difficulty": "easy",
-  "question": "In &quot;Friends&quot;, what is the name of the coffee shop?",
-  "correct": "Central Perk",
+  "question": "What is the name of the Simpsons' dog?",
+  "correct": "Santa's Little Helper",
   "incorrect": [
-   "Java Joe&#039;s",
-   "Monica&#039;s",
-   "The Grind"
+   "Snowball",
+   "Scratchy",
+   "Brian"
   ]
  },
  {

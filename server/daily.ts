@@ -11,7 +11,7 @@
  *     daily:<day>:res    hash uid -> your result JSON (so it survives restarts)
  */
 import { DAILY, dailyDay, dailyNumber, type DailyAnswerResult, type DailyQuestion, type DailySummary } from '../shared/daily';
-import { bundledQuestions } from '../shared/trivia';
+import { bundledQuestions, clashes } from '../shared/trivia';
 import { scoreAnswer } from '../shared/scoring';
 import { TIMING } from '../shared/config';
 import type { Question } from '../shared/types';
@@ -81,11 +81,13 @@ function legacyUsed() {
 /** Pick a day's questions from the bank (pure, no storage). */
 export function pickQuestions(day: string, avoid: Set<string> = new Set()): Question[] {
   const n = dailyNumber(day);
-  const b = getBuckets(day <= DAILY.LEGACY_POOL.until ? DAILY.LEGACY_POOL.size : undefined);
+  const legacy = day <= DAILY.LEGACY_POOL.until;
+  const b = getBuckets(legacy ? DAILY.LEGACY_POOL.size : undefined);
   const perDay: Record<string, number> = {};
   for (const d of DAILY.PLAN) perDay[d] = (perDay[d] ?? 0) + 1;
   const used: Record<string, number> = {};
   const chosen = new Set<string>();
+  const picked: Question[] = [];
   const out = DAILY.PLAN.map((d) => {
     const k = used[d] ?? 0;
     used[d] = k + 1;
@@ -93,8 +95,23 @@ export function pickQuestions(day: string, avoid: Set<string> = new Set()): Ques
     let at = (((n - 1) * perDay[d] + k) % list.length + list.length) % list.length;
     // Skip anything shown recently (or already picked today), unless the bucket is exhausted.
     for (let tries = 0; tries < list.length && (avoid.has(list[at].question) || chosen.has(list[at].question)); tries++) at = (at + 1) % list.length;
+    // Gives away (or is given away by) another of today's questions: borrow one from about half a
+    // cycle ahead instead of tomorrow's slot, so the walk doesn't repeat it the next day.
+    // (Legacy days stay exactly as they were served.)
+    if (!legacy && picked.some((p) => clashes(p, list[at]))) {
+      const half = Math.floor(list.length / 2);
+      for (let j = 0; j < list.length; j++) {
+        const alt = (at + half + j) % list.length;
+        const c = list[alt];
+        if (!avoid.has(c.question) && !chosen.has(c.question) && !picked.some((p) => clashes(p, c))) {
+          at = alt;
+          break;
+        }
+      }
+    }
     const q = list[at];
     chosen.add(q.question);
+    picked.push(q);
     // Same answer order for everyone: correct + wrong answers in a seeded order.
     const correct = q.answers[q.correctIndex];
     const answers = seededShuffle([...q.answers].sort(), hash(day + q.question));
